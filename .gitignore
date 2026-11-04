@@ -1,0 +1,57 @@
+# Local assistant tooling, notes, and external reference checkouts.
+.claude/
+notes/
+ext/
+references/
+agent_runs/
+prompt.md
+undone.md
+*.log
+
+# Python / Node build artifacts.
+**/__pycache__/
+*.egg-info/
+chatbot/.venv/
+chatbot/.pytest_cache/
+chatbot/.ruff_cache/
+chatbot/.mypy_cache/
+chatbot/ui/node_modules/
+chatbot/ui/dist/
+chatbot/ui/*.tsbuildinfo
+
+# Secrets and local configuration.
+chatbot/.env
+chatbot/.env.bak-*
+offline/.env
+
+# Generated datasets, evaluation runs, and reports (regenerable).
+chatbot/data/generated/
+chatbot/data/reviewed/
+chatbot/data/splits/
+chatbot/data/models/
+chatbot/reports/*
+!chatbot/reports/demo/
+chatbot/reports/demo/*
+!chatbot/reports/demo/atlas.png
+!chatbot/reports/demo/real_trace.jsonl
+!chatbot/reports/demo/summary.json
+
+# Pipeline caches and regenerable intermediates. The curated metrics summary
+# is versioned; raw evaluation workpapers stay local.
+offline/data/cache/
+offline/data/raw/
+offline/data/rejected/
+offline/data/enriched/
+offline/data/enriched_empirio_4b/
+offline/data/**/llm_cache/
+offline/data/**/enrichment_stats.json
+offline/logs/
+offline/reports/
+offline/evaluation/*
+offline/output/analysis/small_world*
+
+# Local-only reports and analysis views.
+docs/chatbot_10_questions.md
+docs/chatbot_10_questions.json
+offline/output/analysis/paper_citation_network.json
+offline/output/analysis/paper_metrics.csv
