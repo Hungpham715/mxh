@@ -1,5 +1,8 @@
 import csv
 import json
+import re
+from collections import Counter
+from pathlib import Path
 
 import pytest
 
@@ -11,7 +14,7 @@ from datasets.export_review import export_review, select_review_cases
 from datasets.generate_from_graph import _unique_name_entities, generate
 from datasets.generate_negative import build_negative_cases
 from datasets.import_review import import_review
-from datasets.io import write_models
+from datasets.io import read_models, write_models
 from datasets.schema import QuestionCase, ReviewStatus
 from datasets.split import assert_no_entity_leakage, assign_splits
 from evaluation.run_eval import _label_level
@@ -227,6 +230,32 @@ def test_question_case_json_schema_is_serializable() -> None:
     schema = QuestionCase.model_json_schema()
     json.dumps(schema)
     assert schema["title"] == "QuestionCase"
+
+
+def test_humanlike_hop_dataset_has_exactly_thirty_natural_questions() -> None:
+    root = Path(__file__).resolve().parents[1]
+    cases = read_models(root / "data/splits/humanlike_hop_eval_v1.jsonl", QuestionCase)
+    query_lines = (root / "query.txt").read_text(encoding="utf-8").splitlines()
+    assert len(cases) == len(query_lines) == 30
+    assert Counter(case.provenance["interaction_class"] for case in cases) == {
+        "normal": 3,
+        "out_of_scope": 3,
+        "in_scope": 24,
+    }
+    assert Counter(case.provenance.get("hop_type") for case in cases) == {
+        None: 6,
+        "single_hop": 8,
+        "explicit_multi_hop": 8,
+        "implicit_multi_hop": 8,
+    }
+    assert all(case.review_status == ReviewStatus.SILVER_APPROVED for case in cases)
+    assert all(
+        case.provenance["label_boundary"] == "source_validated_silver_not_human_gold" for case in cases
+    )
+    extracted = [re.sub(r"^\d{2}\.\s+", "", line) for line in query_lines]
+    assert extracted == [case.question for case in cases]
+    machine_like = ("đường kết nối từ", "truy vấn cypher", "node id", "oa:")
+    assert all(not any(marker in case.question.casefold() for marker in machine_like) for case in cases)
 
 
 @pytest.mark.asyncio

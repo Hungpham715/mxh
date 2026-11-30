@@ -86,6 +86,14 @@ export interface AtlasNode {
   pagerank: number;
   community: number | null;
   core_number: number;
+  papers: AtlasPaperEvidence[];
+}
+
+export interface AtlasPaperEvidence {
+  paper_id: string;
+  title: string;
+  year: number;
+  source_url: string;
 }
 
 export interface AtlasEdge {
@@ -94,6 +102,22 @@ export interface AtlasEdge {
   target: string;
   shared_count: number;
   evidence_paper_ids: string[];
+}
+
+export interface AtlasPaperNode {
+  id: string;
+  title: string;
+  year: number;
+  in_degree: number;
+  out_degree: number;
+  pagerank: number;
+  source_url: string;
+}
+
+export interface AtlasPaperEdge {
+  id: string;
+  source: string;
+  target: string;
 }
 
 export interface AtlasSnapshot {
@@ -152,6 +176,22 @@ export interface AtlasSnapshot {
     conclusion: string;
   } | null;
   graph: { nodes: AtlasNode[]; edges: AtlasEdge[]; bounded: boolean; max_nodes: number };
+  paper_graph: {
+    nodes: AtlasPaperNode[];
+    edges: AtlasPaperEdge[];
+    stats: {
+      papers_total: number;
+      citation_edges: number;
+      papers_with_incoming_citations: number;
+      papers_with_outgoing_citations: number;
+      isolates: number;
+      weakly_connected_components: number;
+    };
+    projection: string;
+    bounded: boolean;
+    max_nodes: number;
+    caveats: string[];
+  };
   caveats: string[];
 }
 

@@ -39,8 +39,8 @@ def precision_recall_f1(predicted: set[str], expected: set[str]) -> dict[str, fl
 
 
 def token_f1(prediction: str, expected: str) -> float:
-    predicted_tokens = re.findall(r"\w+", prediction.casefold())
-    expected_tokens = re.findall(r"\w+", expected.casefold())
+    predicted_tokens = _answer_tokens(prediction)
+    expected_tokens = _answer_tokens(expected)
     if not predicted_tokens and not expected_tokens:
         return 1.0
     overlap = sum((Counter(predicted_tokens) & Counter(expected_tokens)).values())
@@ -50,6 +50,72 @@ def token_f1(prediction: str, expected: str) -> float:
     if isinstance(precision, str) or isinstance(recall, str) or isinstance(f1, str):
         return 0.0
     return f1
+
+
+def _answer_tokens(text: str) -> list[str]:
+    return re.findall(r"\w+", unicodedata.normalize("NFKC", text).casefold())
+
+
+def _micro_answer_scores(rows: list[dict[str, Any]]) -> dict[str, float | str]:
+    true_positive = false_positive = false_negative = 0
+    scored = 0
+    for row in rows:
+        expected = row.get("expected_answer") or ""
+        if not expected:
+            continue
+        predicted_counts = Counter(_answer_tokens(row["prediction"].get("answer") or ""))
+        expected_counts = Counter(_answer_tokens(expected))
+        overlap = predicted_counts & expected_counts
+        true_positive += sum(overlap.values())
+        false_positive += sum((predicted_counts - overlap).values())
+        false_negative += sum((expected_counts - overlap).values())
+        scored += 1
+    if not scored:
+        return {
+            "cases": 0,
+            "accuracy_jaccard": NOT_MEASURED,
+            "precision": NOT_MEASURED,
+            "recall": NOT_MEASURED,
+            "f1": NOT_MEASURED,
+        }
+    accuracy = safe_divide(true_positive, true_positive + false_positive + false_negative)
+    precision = safe_divide(true_positive, true_positive + false_positive)
+    recall = safe_divide(true_positive, true_positive + false_negative)
+    if isinstance(precision, str) or isinstance(recall, str):
+        f1: float | str = NOT_MEASURED
+    else:
+        f1 = safe_divide(2 * precision * recall, precision + recall)
+    return {
+        "cases": scored,
+        "accuracy_jaccard": accuracy,
+        "precision": precision,
+        "recall": recall,
+        "f1": f1,
+    }
+
+
+def _add_hop_metrics(summary: dict[str, Any], rows: list[dict[str, Any]]) -> None:
+    for hop_type in ("single_hop", "explicit_multi_hop", "implicit_multi_hop"):
+        group = [row for row in rows if row.get("hop_type") == hop_type]
+        prefix = f"hop_{hop_type}"
+        answer_scores = _micro_answer_scores(group)
+        summary[f"{prefix}_cases"] = len(group)
+        for key in ("accuracy_jaccard", "precision", "recall", "f1"):
+            summary[f"{prefix}_{key}"] = answer_scores[key]
+        summary[f"{prefix}_route_accuracy"] = (
+            safe_divide(sum(_route_match(row) for row in group), len(group)) if group else NOT_MEASURED
+        )
+        summary[f"{prefix}_intent_accuracy"] = (
+            safe_divide(
+                sum(row["prediction"].get("parsed_intent") == row.get("expected_intent") for row in group),
+                len(group),
+            )
+            if group
+            else NOT_MEASURED
+        )
+        summary[f"{prefix}_status_accuracy"] = (
+            safe_divide(sum(row["status_match"] for row in group), len(group)) if group else NOT_MEASURED
+        )
 
 
 def factual_value_set(text: str) -> set[str]:
@@ -288,4 +354,5 @@ def summarize(rows: list[dict[str, Any]], label_level: str) -> dict[str, Any]:
         "factual_correctness_llm_judge": NOT_MEASURED,
         "hallucination_rate_llm_judge": NOT_MEASURED,
     }
+    _add_hop_metrics(summary, rows)
     return summary

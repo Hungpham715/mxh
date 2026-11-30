@@ -34,6 +34,11 @@ async def test_atlas_serves_real_snapshot_even_when_chat_profile_is_fake(client)
     assert payload["source_kind"] == "real_offline_snapshot"
     assert payload["counts"]["nodes"]["Paper"] == 1091
     assert payload["graph"]["nodes"] and payload["graph"]["edges"]
+    assert payload["paper_graph"]["stats"]["citation_edges"] == 26
+    assert payload["paper_graph"]["nodes"] and payload["paper_graph"]["edges"]
+    maosong = next(node for node in payload["graph"]["nodes"] if node["id"] == "oa:A5046448314")
+    assert len(maosong["papers"]) == 9
+    assert all(paper["source_url"].startswith("https://") for paper in maosong["papers"])
     assert "watermark" not in payload
 
 

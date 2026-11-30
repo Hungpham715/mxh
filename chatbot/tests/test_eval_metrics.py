@@ -11,6 +11,7 @@ from evaluation.metrics import (
     factual_set_score,
     percentile,
     precision_recall_f1,
+    summarize,
     token_f1,
 )
 from evaluation.run_eval import evaluate, write_report
@@ -28,6 +29,52 @@ def test_metric_formulas() -> None:
     assert factual_set_score("Alpha", "Alpha; Beta")["recall"] == 0.5
     assert percentile([1, 2, 3, 4, 5], 0.95) == 5
     assert "nonhuman_source_review" in GOLD_LEVELS
+
+
+def test_hop_metrics_are_separate_and_use_jaccard_accuracy() -> None:
+    rows = []
+    for hop_type in ("single_hop", "explicit_multi_hop", "implicit_multi_hop"):
+        rows.append(
+            {
+                "hop_type": hop_type,
+                "latency_ms": 10,
+                "status_match": True,
+                "query_template_match": True,
+                "expected_status": "answered",
+                "expected_route": "graph_qa",
+                "expected_intent": "author_papers",
+                "expected_entity_mentions": [],
+                "expected_entity_ids": [],
+                "expected_paper_ids": [],
+                "expected_source_urls": [],
+                "expected_answer": "alpha beta",
+                "predicted_paper_ids": [],
+                "answer_exact_match": False,
+                "answer_token_f1": 0.5,
+                "template_id": f"humanlike.{hop_type}.v1",
+                "prediction": {
+                    "answer": "alpha gamma",
+                    "status": "answered",
+                    "route": "graph_qa",
+                    "parsed_intent": "author_papers",
+                    "parse_source": "llm",
+                    "parsed_entities": [],
+                    "linked_entities": [],
+                    "sources": [],
+                    "stop_reason": "sufficient",
+                    "iterations_used": 1,
+                    "truncated": False,
+                },
+            }
+        )
+    metrics = summarize(rows, label_level="silver")
+    for hop_type in ("single_hop", "explicit_multi_hop", "implicit_multi_hop"):
+        prefix = f"hop_{hop_type}"
+        assert metrics[f"{prefix}_cases"] == 1
+        assert metrics[f"{prefix}_accuracy_jaccard"] == pytest.approx(1 / 3)
+        assert metrics[f"{prefix}_precision"] == 0.5
+        assert metrics[f"{prefix}_recall"] == 0.5
+        assert metrics[f"{prefix}_f1"] == 0.5
 
 
 @pytest.mark.asyncio

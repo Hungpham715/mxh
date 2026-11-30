@@ -1,0 +1,256 @@
+{
+  "schema_version": "paper-citation-pagerank-v1",
+  "projection": "Paper-CITES-Paper only (directed, citing -> cited, in-corpus edges only)",
+  "source": "local_derived_edges",
+  "status": "computed",
+  "algorithm": {
+    "name": "networkx.pagerank",
+    "alpha": 0.85,
+    "weight": null,
+    "edge_direction": "citing -> cited"
+  },
+  "stats": {
+    "papers_total": 1091,
+    "citation_edges": 26,
+    "papers_with_incoming_citations": 22,
+    "papers_with_outgoing_citations": 22,
+    "isolates": 1049,
+    "weakly_connected_components": 1066
+  },
+  "top10_pagerank": [
+    {
+      "paper_id": "oa:W4385572602",
+      "title": "ColD Fusion: Collaborative Descent for Distributed Multitask Finetuning",
+      "year": 2023,
+      "score": 0.0046023374,
+      "internal_citations_received": 1,
+      "internal_references_outgoing": 1,
+      "citing_paper_ids": [
+        "oa:W4389532453"
+      ],
+      "source_url": "https://aclanthology.org/2023.acl-long.46/"
+    },
+    {
+      "paper_id": "oa:W4389532453",
+      "title": "Where to start? Analyzing the potential value of intermediate models",
+      "year": 2023,
+      "score": 0.0046023374,
+      "internal_citations_received": 1,
+      "internal_references_outgoing": 1,
+      "citing_paper_ids": [
+        "oa:W4385572602"
+      ],
+      "source_url": "https://aclanthology.org/2023.emnlp-main.90/"
+    },
+    {
+      "paper_id": "oa:W4385571140",
+      "title": "Revisiting the Gold Standard: Grounding Summarization Evaluation with Robust Human Evaluation",
+      "year": 2023,
+      "score": 0.003943134,
+      "internal_citations_received": 4,
+      "internal_references_outgoing": 0,
+      "citing_paper_ids": [
+        "oa:W4385572068",
+        "oa:W4389519598",
+        "oa:W4389520127",
+        "oa:W4389520773"
+      ],
+      "source_url": "https://aclanthology.org/2023.acl-long.228/"
+    },
+    {
+      "paper_id": "oa:W4385569744",
+      "title": "DiffusionBERT: Improving Generative Masked Language Models with Diffusion Models",
+      "year": 2023,
+      "score": 0.0016576559,
+      "internal_citations_received": 1,
+      "internal_references_outgoing": 0,
+      "citing_paper_ids": [
+        "oa:W4385571159"
+      ],
+      "source_url": "https://aclanthology.org/2023.acl-long.248/"
+    },
+    {
+      "paper_id": "oa:W4385570154",
+      "title": "CMOT: Cross-modal Mixup via Optimal Transport for Speech Translation",
+      "year": 2023,
+      "score": 0.0016576559,
+      "internal_citations_received": 1,
+      "internal_references_outgoing": 0,
+      "citing_paper_ids": [
+        "oa:W4389523842"
+      ],
+      "source_url": "https://aclanthology.org/2023.acl-long.436/"
+    },
+    {
+      "paper_id": "oa:W4385570498",
+      "title": "Tailoring Instructions to Student’s Learning Levels Boosts Knowledge Distillation",
+      "year": 2023,
+      "score": 0.0016576559,
+      "internal_citations_received": 1,
+      "internal_references_outgoing": 0,
+      "citing_paper_ids": [
+        "oa:W4389524052"
+      ],
+      "source_url": "https://aclanthology.org/2023.acl-long.111/"
+    },
+    {
+      "paper_id": "oa:W4385570848",
+      "title": "How poor is the stimulus? Evaluating hierarchical generalization in neural networks trained on child-directed speech",
+      "year": 2023,
+      "score": 0.0016576559,
+      "internal_citations_received": 1,
+      "internal_references_outgoing": 0,
+      "citing_paper_ids": [
+        "oa:W4410985640"
+      ],
+      "source_url": "https://aclanthology.org/2023.acl-long.521/"
+    },
+    {
+      "paper_id": "oa:W4385570940",
+      "title": "Better Simultaneous Translation with Monotonic Knowledge Distillation",
+      "year": 2023,
+      "score": 0.0016576559,
+      "internal_citations_received": 1,
+      "internal_references_outgoing": 0,
+      "citing_paper_ids": [
+        "oa:W4389519477"
+      ],
+      "source_url": "https://aclanthology.org/2023.acl-long.131/"
+    },
+    {
+      "paper_id": "oa:W4385572024",
+      "title": "Consistency Regularization Training for Compositional Generalization",
+      "year": 2023,
+      "score": 0.0016576559,
+      "internal_citations_received": 1,
+      "internal_references_outgoing": 0,
+      "citing_paper_ids": [
+        "oa:W4389523895"
+      ],
+      "source_url": "https://aclanthology.org/2023.acl-long.72/"
+    },
+    {
+      "paper_id": "oa:W4385572136",
+      "title": "Facilitating Fine-grained Detection of Chinese Toxic Language: Hierarchical Taxonomy, Resources, and Benchmarks",
+      "year": 2023,
+      "score": 0.0016576559,
+      "internal_citations_received": 1,
+      "internal_references_outgoing": 0,
+      "citing_paper_ids": [
+        "oa:W4407749357"
+      ],
+      "source_url": "https://aclanthology.org/2023.acl-long.898/"
+    }
+  ],
+  "edges": [
+    {
+      "source": "oa:W4385571159",
+      "target": "oa:W4385569744"
+    },
+    {
+      "source": "oa:W4385572068",
+      "target": "oa:W4385571140"
+    },
+    {
+      "source": "oa:W4385572225",
+      "target": "oa:W4404783577"
+    },
+    {
+      "source": "oa:W4385572602",
+      "target": "oa:W4389532453"
+    },
+    {
+      "source": "oa:W4389518718",
+      "target": "oa:W4385572232"
+    },
+    {
+      "source": "oa:W4389518819",
+      "target": "oa:W4402671871"
+    },
+    {
+      "source": "oa:W4389519477",
+      "target": "oa:W4385570940"
+    },
+    {
+      "source": "oa:W4389519598",
+      "target": "oa:W4385571140"
+    },
+    {
+      "source": "oa:W4389519605",
+      "target": "oa:W4389519258"
+    },
+    {
+      "source": "oa:W4389519605",
+      "target": "oa:W4389519352"
+    },
+    {
+      "source": "oa:W4389520127",
+      "target": "oa:W4385571140"
+    },
+    {
+      "source": "oa:W4389520398",
+      "target": "oa:W4389518686"
+    },
+    {
+      "source": "oa:W4389520398",
+      "target": "oa:W4390035079"
+    },
+    {
+      "source": "oa:W4389520773",
+      "target": "oa:W4385571140"
+    },
+    {
+      "source": "oa:W4389523842",
+      "target": "oa:W4385570154"
+    },
+    {
+      "source": "oa:W4389523895",
+      "target": "oa:W4385572024"
+    },
+    {
+      "source": "oa:W4389523946",
+      "target": "oa:W4385572438"
+    },
+    {
+      "source": "oa:W4389524052",
+      "target": "oa:W4385570498"
+    },
+    {
+      "source": "oa:W4389524529",
+      "target": "oa:W4389519066"
+    },
+    {
+      "source": "oa:W4389532453",
+      "target": "oa:W4385572602"
+    },
+    {
+      "source": "oa:W4407749357",
+      "target": "oa:W4385572136"
+    },
+    {
+      "source": "oa:W4410985640",
+      "target": "oa:W4385570848"
+    },
+    {
+      "source": "oa:W4411301046",
+      "target": "oa:W4385572194"
+    },
+    {
+      "source": "oa:W7125916535",
+      "target": "oa:W4389519352"
+    },
+    {
+      "source": "oa:W7125916535",
+      "target": "oa:W4402667059"
+    },
+    {
+      "source": "oa:W7125916535",
+      "target": "oa:W4402671005"
+    }
+  ],
+  "caveats": [
+    "CITES contains only citations whose source and target papers are both in this sampled corpus",
+    "citation PageRank is structural prominence in this snapshot, not paper quality or total scholarly impact",
+    "papers without an in-corpus citation edge cannot be compared as if complete citation coverage were available"
+  ]
+}

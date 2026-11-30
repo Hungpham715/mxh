@@ -1,0 +1,30 @@
+01. Xin chào, hôm nay bạn thế nào?
+02. Cảm ơn nhé, bạn có thể giúp mình một chút được không?
+03. Trước khi bắt đầu, bạn giới thiệu ngắn gọn về mình được chứ?
+04. Bạn hiểu gì về AI cho y tế? Mình muốn nghe một bức tranh tổng quan.
+05. Ngày mai Hà Nội có mưa không nhỉ?
+06. Mình có ba ngày ở Đà Nẵng, bạn gợi ý lịch trình giúp mình nhé?
+07. Maosong Sun đã công bố những bài báo nào trong corpus này?
+08. Trong tập dữ liệu này, Xipeng Qiu từng viết bài cùng những ai?
+09. Bài “CoLLiE: Collaborative Training of Large Language Models in an Efficient Way” do những ai viết vậy?
+10. Mình muốn biết bài “AlignBench: Benchmarking Chinese Alignment of Large Language Models” được đăng ở hội nghị nào.
+11. Trong corpus, có bài nào trích dẫn hoặc được trích dẫn bởi “ColD Fusion: Collaborative Descent for Distributed Multitask Finetuning” không?
+12. Bạn tìm giúp mình các bài thuộc chủ đề Retrieval and RAG nhé.
+13. Bài “Pitfalls of Evaluating Language Models with Open Benchmarks” có nhắc đến những phương pháp nào?
+14. Những bộ dữ liệu nào được dùng để đánh giá trong bài “Pitfalls of Evaluating Language Models with Open Benchmarks”?
+15. Xipeng Qiu và Tao Gui có mối liên hệ gián tiếp nào qua mạng đồng tác giả không?
+16. Nếu lần theo các bài viết chung, Maosong Sun liên hệ với Damai Dai qua ai?
+17. Furu Wei và Yuxiao Dong được nối với nhau qua cộng sự nào trong corpus?
+18. Mối liên hệ nghiên cứu gián tiếp giữa Ji-Rong Wen và Minlie Huang đi qua ai?
+19. Diyi Yang và Mor Geva có chung một cầu nối đồng tác giả nào không?
+20. Nanyun Peng liên hệ với Yejin Choi qua người cộng tác nào?
+21. Trong mạng đồng tác giả, ai là người nối Dacheng Tao với Zhiliang Tian?
+22. Yuxiao Dong và Zhiliang Tian được kết nối gián tiếp qua tác giả nào?
+23. Những người từng viết bài cùng Xipeng Qiu thuộc các trường đại học hoặc tổ chức nào?
+24. Các cộng sự của Maosong Sun khai báo cơ quan nào trên chính những bài họ viết chung?
+25. Cho mình biết cơ quan của các đồng tác giả từng làm việc cùng Furu Wei trong corpus.
+26. Tao Gui từng cộng tác với những người thuộc tổ chức nào?
+27. Cho mình xem các bài của Xipeng Qiu, kèm cơ quan được ghi nhận theo từng bài.
+28. Mình muốn xem hồ sơ công bố của Furu Wei: có những bài nào và mỗi bài gắn với cơ quan nào?
+29. Maosong Sun có các công trình nào trong tập dữ liệu, và thông tin cơ quan đi kèm là gì?
+30. Bạn tổng hợp giúp các bài của Diyi Yang cùng tổ chức được ghi trên từng bài nhé.

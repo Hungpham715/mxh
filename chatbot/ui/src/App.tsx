@@ -1,4 +1,4 @@
-import { LayoutDashboard, MessageSquare, Moon, Network, PanelRight, Sun } from "lucide-react";
+import { LayoutDashboard, MessageSquare, Moon, Network, Sun } from "lucide-react";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { ChatMessage } from "./components/ChatMessage";
 import { Composer } from "./components/Composer";
@@ -14,6 +14,7 @@ import type {
 } from "./lib/types";
 
 const STORAGE_KEY = "mxh-graphrag-conversations-v1";
+const THEME_KEY = "mxh-graphrag-theme";
 const AtlasDashboard = lazy(() =>
   import("./components/AtlasDashboard").then((module) => ({ default: module.AtlasDashboard })),
 );
@@ -83,7 +84,11 @@ export default function App() {
   const [config, setConfig] = useState<PublicConfig>(DEFAULT_CONFIG);
   const [health, setHealth] = useState<HealthStatus | null>(null);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [theme, setTheme] = useState<"light" | "dark">(() => {
+    const stored = localStorage.getItem(THEME_KEY);
+    if (stored === "light" || stored === "dark") return stored;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  });
   const [busy, setBusy] = useState(false);
   const [pendingEvent, setPendingEvent] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -104,6 +109,7 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
+    localStorage.setItem(THEME_KEY, theme);
   }, [theme]);
 
   useEffect(() => {
@@ -276,9 +282,6 @@ export default function App() {
             </span>
             <button className="icon-button" onClick={() => setTheme((value) => (value === "light" ? "dark" : "light"))} aria-label="Đổi giao diện sáng tối">
               {theme === "light" ? <Moon aria-hidden="true" /> : <Sun aria-hidden="true" />}
-            </button>
-            <button className="icon-button icon-button--desktop" aria-label="Mở bảng bằng chứng" onClick={() => document.querySelector(".detail-panel")?.scrollIntoView({ behavior: "smooth" })}>
-              <PanelRight aria-hidden="true" />
             </button>
           </div>
         </header>

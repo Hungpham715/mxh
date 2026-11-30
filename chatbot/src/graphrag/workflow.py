@@ -146,6 +146,11 @@ class GraphRAGWorkflow:
                     intent = repaired
                     state.entity_rescue = "catalog_verified_llm"
 
+        reconciled = self.parser.reconcile_catalog_relation_cues(request.question, intent, catalog_mentions)
+        if reconciled != intent:
+            intent = reconciled
+            state.entity_rescue = "catalog_relation_cues"
+
         if intent.route in {RouteName.GRAPH_QA, RouteName.CLARIFY} and intent.intent.value != "unknown":
             count_fields, field_calls = await self.parser.classify_requested_fields(
                 request.question, intent.intent.value

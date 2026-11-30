@@ -235,6 +235,52 @@ async def test_catalog_verifier_cannot_drop_satisfied_two_entity_contract() -> N
     assert repaired == prior
 
 
+@pytest.mark.parametrize(
+    ("question", "mentions", "expected"),
+    [
+        (
+            "Alice và Bob có mối liên hệ gián tiếp nào qua mạng đồng tác giả không?",
+            [EntityMention(text="Alice", type="Author"), EntityMention(text="Bob", type="Author")],
+            IntentName.AUTHOR_PATH,
+        ),
+        (
+            "Alice và Bob được nối với nhau qua cộng sự nào trong corpus?",
+            [EntityMention(text="Alice", type="Author"), EntityMention(text="Bob", type="Author")],
+            IntentName.AUTHOR_PATH,
+        ),
+        (
+            "Trong corpus, Alice từng viết bài cùng những ai?",
+            [EntityMention(text="Alice", type="Author")],
+            IntentName.COAUTHORS,
+        ),
+        (
+            "Các cộng sự của Alice thuộc tổ chức nào?",
+            [EntityMention(text="Alice", type="Author")],
+            IntentName.COAUTHOR_AFFILIATIONS,
+        ),
+        (
+            "Cho mình các bài của Alice, kèm cơ quan trên từng bài.",
+            [EntityMention(text="Alice", type="Author")],
+            IntentName.AUTHOR_PAPERS,
+        ),
+        (
+            "Bài Paper X do những ai viết?",
+            [EntityMention(text="Paper X", type="Paper")],
+            IntentName.PAPER_AUTHORS,
+        ),
+    ],
+)
+def test_catalog_relation_cues_reconcile_humanlike_questions(
+    question: str, mentions: list[EntityMention], expected: IntentName
+) -> None:
+    prior = QueryIntent(route="graph_qa", intent=IntentName.UNKNOWN, entities=[])
+    reconciled = IntentParser.reconcile_catalog_relation_cues(question, prior, mentions)
+    assert reconciled.intent == expected
+    assert reconciled.entities == mentions
+    if expected == IntentName.AUTHOR_PAPERS:
+        assert reconciled.requested_fields == ["affiliations"]
+
+
 @pytest.mark.asyncio
 async def test_answer_mode_classifier_defaults_to_values_and_accepts_explicit_quantity() -> None:
     # Explicit quantity interrogatives are decided in code (same list as ANSWER_MODE_SYSTEM):

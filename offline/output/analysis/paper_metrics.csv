@@ -1,0 +1,1092 @@
+paper_id,title,year,in_degree,out_degree,pagerank,source_url
+acl:2023.emnlp-main.771,Multi-Source Multi-Type Knowledge Exploration and Exploitation for Dialogue Generation,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.771/
+arxiv:2507.02982,We Need Knowledge Distillation for Solving Math Word Problems,2025,0,0,0.0008958299,https://arxiv.org/abs/2507.02982
+oa:W4313483670,Relevance Classification of Flood-related Twitter Posts via Multiple Transformers,2023,0,0,0.0008958299,https://arxiv.org/abs/2301.00320
+oa:W4313483698,Floods Relevancy and Identification of Location from Twitter Posts using NLP Techniques,2023,0,0,0.0008958299,https://arxiv.org/abs/2301.00321
+oa:W4313483868,Semantic Operator Prediction and Applications,2023,0,0,0.0008958299,https://arxiv.org/abs/2301.00399
+oa:W4313483959,Inflected Forms Are Redundant in Question Generation Models,2023,0,0,0.0008958299,https://arxiv.org/abs/2301.00397
+oa:W4313483977,CORGI-PM: A Chinese Corpus For Gender Bias Probing and Mitigation,2023,0,0,0.0008958299,https://arxiv.org/abs/2301.00395
+oa:W4319049805,Attention Link: An Efficient Attention-Based Low Resource Machine Translation Architecture,2023,0,0,0.0008958299,https://arxiv.org/abs/2302.00340
+oa:W4320513433,An Evaluation of Persian-English Machine Translation Datasets with Transformers,2023,0,0,0.0008958299,https://arxiv.org/abs/2302.00321
+oa:W4322832067,DIFFQG: Generating Questions to Summarize Factual Changes,2023,0,0,0.0008958299,https://arxiv.org/abs/2303.00242
+oa:W4322832215,Hidden Markov Transformer for Simultaneous Machine Translation,2023,0,0,0.0008958299,https://arxiv.org/abs/2303.00257
+oa:W4322832290,How Robust is GPT-3.5 to Predecessors? A Comprehensive Study on Language Understanding Tasks,2023,0,0,0.0008958299,https://arxiv.org/abs/2303.00293
+oa:W4322832397,Modeling Multiple User Interests using Hierarchical Knowledge for Conversational Recommender System,2023,0,0,0.0008958299,https://arxiv.org/abs/2303.00311
+oa:W4323076364,Almanac: Retrieval-Augmented Language Models for Clinical Medicine,2023,0,0,0.0008958299,https://arxiv.org/abs/2303.01229
+oa:W4353111756,Grading Conversational Responses Of Chatbots,2023,0,0,0.0008958299,https://arxiv.org/abs/2303.12038
+oa:W4362598121,What Does the Indian Parliament Discuss? An Exploratory Analysis of the Question Hour in the Lok Sabha,2023,0,0,0.0008958299,https://arxiv.org/abs/2304.00235
+oa:W4362598191,When Crowd Meets Persona: Creating a Large-Scale Open-Domain Persona Dialogue Corpus,2023,0,0,0.0008958299,https://arxiv.org/abs/2304.00350
+oa:W4362598378,LLMMaps -- A Visual Metaphor for Stratified Evaluation of Large Language Models,2023,0,0,0.0008958299,https://arxiv.org/abs/2304.00457
+oa:W4362643488,Words that Matter: The Impact of Negative Words on News Sentiment and Stock Market Index,2023,0,0,0.0008958299,https://arxiv.org/abs/2304.00468
+oa:W4367701241,Poisoning Language Models During Instruction Tuning,2023,0,0,0.0008958299,https://arxiv.org/abs/2305.00944
+oa:W4372269222,Joint Modelling of Spoken Language Understanding Tasks with Integrated Dialog History,2023,0,0,0.0008958299,https://arxiv.org/abs/2305.00926
+oa:W4375868922,Inductive Relation Prediction from Relational Paths and Context with Hierarchical Transformers,2023,0,0,0.0008958299,https://arxiv.org/abs/2304.00215
+oa:W4379255829,"AfriNames: Most ASR models ""butcher"" African Names",2023,0,0,0.0008958299,https://arxiv.org/abs/2306.00253
+oa:W4379256062,Focused Prefix Tuning for Controllable Text Generation,2023,0,0,0.0008958299,https://arxiv.org/abs/2306.00369
+oa:W4383175808,How far is Language Model from 100% Few-shot Named Entity Recognition in Medical Domain,2023,0,0,0.0008958299,https://arxiv.org/abs/2307.00186
+oa:W4383175986,Hierarchical Pretraining for Biomedical Term Embeddings,2023,0,0,0.0008958299,https://arxiv.org/abs/2307.00266
+oa:W4383468644,Automatic Counterfactual Augmentation for Robust Text Classification Based on Word-Group Search,2023,0,0,0.0008958299,https://arxiv.org/abs/2307.01214
+oa:W4383468645,Discovering Patterns of Definitions and Methods from Scientific Documents,2023,0,0,0.0008958299,https://arxiv.org/abs/2307.01216
+oa:W4385564926,"Multi-Row, Multi-Span Distant Supervision For Table+Text Question Answering",2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.449/
+oa:W4385565099,Generic Temporal Reasoning with Differential Analysis and Explanation,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.671/
+oa:W4385565260,Songs Across Borders: Singable and Controllable Neural Lyric Translation,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.27/
+oa:W4385565267,Factual or Contextual? Disentangling Error Types in Entity Description Generation,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.463/
+oa:W4385565400,NatLogAttack: A Framework for Attacking Natural Language Inference Models with Natural Logic,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.554/
+oa:W4385565413,DSEE: Dually Sparsity-embedded Efficient Tuning of Pre-trained Language Models,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.456/
+oa:W4385565419,NEUROSTRUCTURAL DECODING: Neural Text Generation with Structural Constraints,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.528/
+oa:W4385565471,Neural Machine Translation for Mathematical Formulae,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.645/
+oa:W4385565522,One Cannot Stand for Everyone! Leveraging Multiple User Simulators to train Task-oriented Dialogue Systems,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.1/
+oa:W4385567133,An Empirical Study on the Transferability of Transformer Modules in Parameter-Efficient Fine-Tuning,2023,0,0,0.0008958299,https://arxiv.org/abs/2302.00378
+oa:W4385569624,Why Aren’t We NER Yet? Artifacts of ASR Errors in Named Entity Recognition in Spontaneous Speech Transcripts,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.98/
+oa:W4385569686,ConvGQR: Generative Query Reformulation for Conversational Search,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.274/
+oa:W4385569706,miCSE: Mutual Information Contrastive Learning for Low-shot Sentence Embeddings,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.339/
+oa:W4385569721,Incorporating Distributions of Discourse Structure for Long Document Abstractive Summarization,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.306/
+oa:W4385569726,Understanding and Improving the Robustness of Terminology Constraints in Neural Machine Translation,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.332/
+oa:W4385569744,DiffusionBERT: Improving Generative Masked Language Models with Diffusion Models,2023,1,0,0.0016576559,https://aclanthology.org/2023.acl-long.248/
+oa:W4385569751,Mixture-of-Domain-Adapters: Decoupling and Injecting Domain Knowledge to Pre-trained Language Models’ Memories,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.280/
+oa:W4385569785,Pre-Training to Learn in Context,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.267/
+oa:W4385569851,Tackling Modality Heterogeneity with Multi-View Calibration Network for Multimodal Sentiment Detection,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.287/
+oa:W4385569873,What is the best recipe for character-level encoder-only modelling?,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.326/
+oa:W4385569885,DITTO: Data-efficient and Fair Targeted Subset Selection for ASR Accent Adaptation,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.319/
+oa:W4385569933,Can LMs Learn New Entities from Descriptions? Challenges in Propagating Injected Knowledge,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.300/
+oa:W4385570015,Do Question Answering Modeling Improvements Hold Across Benchmarks?,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.736/
+oa:W4385570049,Towards Identifying Fine-Grained Depression Symptoms from Memes,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.495/
+oa:W4385570079,Improving Self-training for Cross-lingual Named Entity Recognition with Contrastive and Prototype Learning,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.222/
+oa:W4385570090,Parallel Context Windows for Large Language Models,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.352/
+oa:W4385570095,What’s the Meaning of Superhuman Performance in Today’s NLU?,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.697/
+oa:W4385570119,WhitenedCSE: Whitening-based Contrastive Learning of Sentence Embeddings,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.677/
+oa:W4385570131,A Probabilistic Framework for Discovering New Intents,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.209/
+oa:W4385570147,CFL: Causally Fair Language Models Through Token-level Attribute Controlled Generation,2023,0,0,0.0008958299,https://arxiv.org/abs/2306.00374
+oa:W4385570154,CMOT: Cross-modal Mixup via Optimal Transport for Speech Translation,2023,1,0,0.0016576559,https://aclanthology.org/2023.acl-long.436/
+oa:W4385570184,On Prefix-tuning for Lightweight Out-of-distribution Detection,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.85/
+oa:W4385570201,DisorBERT: A Double Domain Adaptation Model for Detecting Signs of Mental Disorders in Social Media,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.853/
+oa:W4385570202,A Diverse Set of Freely Available Linguistic Resources for Turkish,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.768/
+oa:W4385570218,Interpretable Word Sense Representations via Definition Generation: The Case of Semantic Change Analysis,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.176/
+oa:W4385570234,To Adapt or to Annotate: Challenges and Interventions for Domain Adaptation in Open-Domain Question Answering,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.807/
+oa:W4385570262,Are You Copying My Model? Protecting the Copyright of Large Language Models for EaaS via Backdoor Watermark,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.423/
+oa:W4385570306,Ranking-Enhanced Unsupervised Sentence Representation Learning,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.879/
+oa:W4385570311,TAGPRIME: A Unified Framework for Relational Structure Extraction,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.723/
+oa:W4385570319,Decoder Tuning: Efficient Language Understanding as Decoding,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.840/
+oa:W4385570356,infoVerse: A Universal Framework for Dataset Characterization with Multidimensional Meta-information,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.547/
+oa:W4385570360,XDailyDialog: A Multilingual Parallel Dialogue Corpus,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.684/
+oa:W4385570421,Learning Action Conditions from Instructional Manuals for Instruction Understanding,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.170/
+oa:W4385570422,Adaptive and Personalized Exercise Generation for Online Language Learning,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.567/
+oa:W4385570458,"KALM: Knowledge-Aware Integration of Local, Document, and Global Contexts for Long Document Understanding",2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.118/
+oa:W4385570480,Multi-modal Action Chain Abductive Reasoning,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.254/
+oa:W4385570486,kNN-TL: k-Nearest-Neighbor Transfer Learning for Low-Resource Neural Machine Translation,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.105/
+oa:W4385570494,Improving Gradient Trade-offs between Tasks in Multi-task Text Classification,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.144/
+oa:W4385570498,Tailoring Instructions to Student’s Learning Levels Boosts Knowledge Distillation,2023,1,0,0.0016576559,https://aclanthology.org/2023.acl-long.111/
+oa:W4385570499,Dense-ATOMIC: Towards Densely-connected ATOMIC with High Knowledge Coverage and Massive Multi-hop Paths,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.742/
+oa:W4385570513,MPCHAT: Towards Multimodal Persona-Grounded Conversation,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.189/
+oa:W4385570534,DIP: Dead code Insertion based Black-box Attack for Programming Language Model,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.430/
+oa:W4385570550,UnitY: Two-pass Direct Speech-to-speech Translation with Discrete Units,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.872/
+oa:W4385570557,Multilingual Knowledge Graph Completion with Language-Sensitive Multi-Graph Attention,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.586/
+oa:W4385570675,Compounding Geometric Operations for Knowledge Graph Completion,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.384/
+oa:W4385570687,DaMSTF: Domain Adversarial Learning Enhanced Meta Self-Training for Domain Adaptation,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.92/
+oa:W4385570713,Denoising Bottleneck with Mutual Information Maximization for Video Multimodal Fusion,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.124/
+oa:W4385570780,Span-level Aspect-based Sentiment Analysis via Table Filling,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.515/
+oa:W4385570814,A New Direction in Stance Detection: Target-Stance Extraction in the Wild,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.560/
+oa:W4385570844,Target-Side Augmentation for Document-Level Machine Translation,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.599/
+oa:W4385570848,How poor is the stimulus? Evaluating hierarchical generalization in neural networks trained on child-directed speech,2023,1,0,0.0016576559,https://aclanthology.org/2023.acl-long.521/
+oa:W4385570866,ACCENT: An Automatic Event Commonsense Evaluation Metric for Open-Domain Dialogue Systems,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.241/
+oa:W4385570881,Contrastive Novelty-Augmented Learning: Anticipating Outliers with Large Language Models,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.658/
+oa:W4385570910,Measuring Inductive Biases of In-Context Learning with Underspecified Demonstrations,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.632/
+oa:W4385570940,Better Simultaneous Translation with Monotonic Knowledge Distillation,2023,1,0,0.0016576559,https://aclanthology.org/2023.acl-long.131/
+oa:W4385570942,UniEvent: Unified Generative Model with Multi-Dimensional Prefix for Zero-Shot Event-Relational Reasoning,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.391/
+oa:W4385570956,LENS: A Learnable Evaluation Metric for Text Simplification,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.905/
+oa:W4385570970,Supervised Adversarial Contrastive Learning for Emotion Recognition in Conversations,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.606/
+oa:W4385570987,Reasoning over Hierarchical Question Decomposition Tree for Explainable Question Answering,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.814/
+oa:W4385570995,The Benefits of Bad Advice: Autocontrastive Decoding across Model Layers,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.580/
+oa:W4385571007,MultiCapCLIP: Auto-Encoding Prompts for Zero-Shot Multilingual Visual Captioning,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.664/
+oa:W4385571046,StoryTrans: Non-Parallel Story Author-Style Transfer with Discourse Representations and Content Enhancing,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.827/
+oa:W4385571075,A New Aligned Simple German Corpus,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.638/
+oa:W4385571076,Self-Adaptive In-Context Learning: An Information Compression Perspective for In-Context Example Selection and Ordering,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.79/
+oa:W4385571080,Grounded Multimodal Named Entity Recognition on Social Media,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.508/
+oa:W4385571140,Revisiting the Gold Standard: Grounding Summarization Evaluation with Robust Human Evaluation,2023,4,0,0.003943134,https://aclanthology.org/2023.acl-long.228/
+oa:W4385571159,DiffusionNER: Boundary Diffusion for Named Entity Recognition,2023,0,1,0.0008958299,https://aclanthology.org/2023.acl-long.215/
+oa:W4385571183,Peeking inside the black box: A Commonsense-aware Generative Framework for Explainable Complaint Detection,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.404/
+oa:W4385571184,Code4Struct: Code Generation for Few-Shot Event Structure Prediction,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.202/
+oa:W4385571197,A Method for Studying Semantic Construal in Grammatical Constructions with Interpretable Contextual Embedding Spaces,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.14/
+oa:W4385571205,Explicit Syntactic Guidance for Neural Text Generation,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.788/
+oa:W4385571224,Rehearsal-free Continual Language Learning via Efficient Parameter Isolation,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.612/
+oa:W4385571228,PV2TEA: Patching Visual Modality to Textual-Established Information Extraction,2023,0,0,0.0008958299,https://arxiv.org/abs/2306.01016
+oa:W4385571266,Multitask Pre-training of Modular Prompt for Chinese Few-Shot Learning,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.625/
+oa:W4385571299,Attractive Storyteller: Stylized Visual Storytelling with Unpaired Text,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.619/
+oa:W4385571339,Disentangled Phonetic Representation for Chinese Spelling Correction,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.755/
+oa:W4385571347,Improving the robustness of NLI models with minimax training,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.801/
+oa:W4385571370,Learning to Generate Equitable Text in Dialogue from Biased Training Data,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.163/
+oa:W4385571374,Improving the Robustness of Summarization Systems with Dual Augmentation,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.378/
+oa:W4385571433,When to Use What: An In-Depth Comparative Empirical Analysis of OpenIE Systems for Downstream Applications,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.53/
+oa:W4385571439,Interpreting Positional Information in Perspective of Word Order,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.534/
+oa:W4385571477,EM Pre-training for Multi-party Dialogue Response Generation,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.7/
+oa:W4385571533,CFSum Coarse-to-Fine Contribution Network for Multimodal Summarization,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.476/
+oa:W4385571551,BERM: Training the Balanced and Extractable Representation for Matching to Improve Generalization Ability of Dense Retrieval,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.365/
+oa:W4385571568,Continual Knowledge Distillation for Neural Machine Translation,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.443/
+oa:W4385571647,Towards Zero-Shot Multilingual Transfer for Code-Switched Responses,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.417/
+oa:W4385571669,"Don’t Parse, Choose Spans! Continuous and Discontinuous Constituency Parsing via Autoregressive Span Selection",2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.469/
+oa:W4385571679,Distantly Supervised Course Concept Extraction in MOOCs with Academic Discipline,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.729/
+oa:W4385571735,"From the One, Judge of the Whole: Typed Entailment Graph Construction with Predicate Generation",2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.196/
+oa:W4385571740,MixCE: Training Autoregressive Language Models by Mixing Forward and Reverse Cross-Entropies,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.502/
+oa:W4385571757,Local Byte Fusion for Neural Machine Translation,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.397/
+oa:W4385571770,CAISA at SemEval-2023 Task 8: Counterfactual Data Augmentation for Mitigating Class Imbalance in Causal Claim Identification,2023,0,0,0.0008958299,https://arxiv.org/abs/2306.00346
+oa:W4385571792,BUMP: A Benchmark of Unfaithful Minimal Pairs for Meta-Evaluation of Faithfulness Metrics,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.716/
+oa:W4385571809,Exploring Large Language Models for Classical Philology,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.846/
+oa:W4385571861,PaCE: Unified Multi-modal Dialogue Pre-training with Progressive and Compositional Experts,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.749/
+oa:W4385571873,DataFinder: Scientific Dataset Recommendation from Natural Language Descriptions,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.573/
+oa:W4385571898,Few-shot Reranking for Multi-hop QA via Language Model Prompting,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.885/
+oa:W4385571900,"Revisiting Commonsense Reasoning in Machine Translation: Training, Evaluation and Challenge",2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.866/
+oa:W4385571944,Symbolic Chain-of-Thought Distillation: Small Models Can Also “Think” Step-by-Step,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.150/
+oa:W4385571946,A Cognitive Stimulation Dialogue System with Multi-source Knowledge Fusion for Elders with Cognitive Impairment,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.593/
+oa:W4385571993,What does the Failure to Reason with “Respectively” in Zero/Few-Shot Settings Tell Us about Language Models?,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.489/
+oa:W4385572020,TableVLM: Multi-modal Pre-training for Table Structure Recognition,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.137/
+oa:W4385572024,Consistency Regularization Training for Compositional Generalization,2023,1,0,0.0016576559,https://aclanthology.org/2023.acl-long.72/
+oa:W4385572034,Incorporating Attribution Importance for Improving Faithfulness Metrics,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.261/
+oa:W4385572057,Concise Answers to Complex Questions: Summarization of Long-form Answers,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.541/
+oa:W4385572068,Element-aware Summarization with Large Language Models: Expert-aligned Evaluation and Chain-of-Thought Method,2023,0,1,0.0008958299,https://aclanthology.org/2023.acl-long.482/
+oa:W4385572077,Evaluating Open-Domain Dialogues in Latent Space with Next Sentence Prediction and Mutual Information,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.33/
+oa:W4385572098,Conjunct Resolution in the Face of Verbal Omissions,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.762/
+oa:W4385572136,"Facilitating Fine-grained Detection of Chinese Toxic Language: Hierarchical Taxonomy, Resources, and Benchmarks",2023,1,0,0.0016576559,https://aclanthology.org/2023.acl-long.898/
+oa:W4385572155,MISGENDERED: Limits of Large Language Models in Understanding Pronouns,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.293/
+oa:W4385572164,Visually-augmented pretrained language models for NLP tasks without images,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.833/
+oa:W4385572167,Learning to Substitute Spans towards Improving Compositional Generalization,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.157/
+oa:W4385572194,Zero-shot Approach to Overcome Perturbation Sensitivity of Prompts,2023,1,0,0.0016576559,https://aclanthology.org/2023.acl-long.313/
+oa:W4385572221,Contrastive Learning with Adversarial Examples for Alleviating Pathology of Language Model,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.358/
+oa:W4385572225,Prompting PaLM for Translation: Assessing Strategies and Performance,2023,0,1,0.0008958299,https://aclanthology.org/2023.acl-long.859/
+oa:W4385572232,Being Right for Whose Right Reasons?,2023,1,0,0.0016576559,https://aclanthology.org/2023.acl-long.59/
+oa:W4385572257,Large-scale Lifelong Learning of In-context Instructions and How to Tackle It,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.703/
+oa:W4385572293,Text Adversarial Purification as Defense against Adversarial Attacks,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.20/
+oa:W4385572294,Tell2Design: A Dataset for Language-Guided Floor Plan Generation,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.820/
+oa:W4385572302,Generating Structured Pseudo Labels for Noise-resistant Zero-shot Video Sentence Localization,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.794/
+oa:W4385572331,Matching Pairs: Attributing Fine-Tuned Models to their Pre-Trained Large Language Models,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.410/
+oa:W4385572370,Dialogue Summarization with Static-Dynamic Structure Fusion Graph,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.775/
+oa:W4385572393,Effective Contrastive Weighting for Dense Query Expansion,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.710/
+oa:W4385572429,"Don’t Retrain, Just Rewrite: Countering Adversarial Perturbations by Rewriting Text",2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.781/
+oa:W4385572438,MASSIVE: A 1M-Example Multilingual Natural Language Understanding Dataset with 51 Typologically-Diverse Languages,2023,1,0,0.0016576559,https://aclanthology.org/2023.acl-long.235/
+oa:W4385572453,Improving Pretraining Techniques for Code-Switched NLP,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.66/
+oa:W4385572455,Generating User-Engaging News Headlines,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.183/
+oa:W4385572461,Towards standardizing Korean Grammatical Error Correction: Datasets and Annotation,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.371/
+oa:W4385572507,Hard Sample Aware Prompt-Tuning,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.690/
+oa:W4385572560,GIFT: Graph-Induced Fine-Tuning for Multi-Party Conversation Understanding,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.651/
+oa:W4385572593,SIMMC-VR: A Task-oriented Multimodal Dialog Dataset with Situated and Immersive VR Streams,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.345/
+oa:W4385572602,ColD Fusion: Collaborative Descent for Distributed Multitask Finetuning,2023,1,1,0.0046023374,https://aclanthology.org/2023.acl-long.46/
+oa:W4385822823,How to Estimate Model Transferability of Pre-Trained Speech Models?,2023,0,0,0.0008958299,https://arxiv.org/abs/2306.01015
+oa:W4385893857,Evaluate AMR Graph Similarity via Self-supervised Learning,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.892/
+oa:W4385893928,CASN:Class-Aware Score Network for Textual Adversarial Detection,2023,0,0,0.0008958299,https://aclanthology.org/2023.acl-long.40/
+oa:W4385946786,Skills-in-Context Prompting: Unlocking Compositionality in Large Language Models,2023,0,0,0.0008958299,https://arxiv.org/abs/2308.00304
+oa:W4385947708,Advancing Beyond Identification: Multi-bit Watermark for Large Language Models,2023,0,0,0.0008958299,https://arxiv.org/abs/2308.00221
+oa:W4385958853,Multimodal Multi-loss Fusion Network for Sentiment Analysis,2023,0,0,0.0008958299,https://arxiv.org/abs/2308.00264
+oa:W4385968125,ChatMOF: An Autonomous AI System for Predicting and Generating Metal-Organic Frameworks,2023,0,0,0.0008958299,https://arxiv.org/abs/2308.01423
+oa:W4386200967,Personality Traits in Large Language Models,2023,0,0,0.0008958299,https://arxiv.org/abs/2307.00184
+oa:W4386437445,Large Language Models for Semantic Monitoring of Corporate Disclosures: A Case Study on Korea's Top 50 KOSPI Companies,2023,0,0,0.0008958299,https://arxiv.org/abs/2309.00208
+oa:W4386437460,JoTR: A Joint Transformer and Reinforcement Learning Framework for Dialog Policy Learning,2023,0,0,0.0008958299,https://arxiv.org/abs/2309.00230
+oa:W4386437463,Publicly Shareable Clinical Large Language Model Built on Synthetic Clinical Notes,2023,0,0,0.0008958299,https://arxiv.org/abs/2309.00237
+oa:W4386437604,Exploring the law of text geographic information,2023,0,0,0.0008958299,https://arxiv.org/abs/2309.00180
+oa:W4386566655,Detecting Lexical Borrowings from Dominant Languages in Multilingual Wordlists,2023,0,0,0.0008958299,https://arxiv.org/abs/2302.00189
+oa:W4386752353,Low-Resourced Machine Translation for Senegalese Wolof Language,2023,0,0,0.0008958299,https://arxiv.org/abs/2305.00606
+oa:W4387144848,Automated Paper Screening for Clinical Reviews Using Large Language Models,2023,0,0,0.0008958299,https://arxiv.org/abs/2305.00844
+oa:W4387185403,Siamese Representation Learning for Unsupervised Relation Extraction,2023,0,0,0.0008958299,https://arxiv.org/abs/2310.00552
+oa:W4387323597,SELF: Self-Evolution with Language Feedback,2023,0,0,0.0008958299,https://arxiv.org/abs/2310.00533
+oa:W4387323685,GrowLength: Accelerating LLMs Pretraining by Progressively Growing Training Length,2023,0,0,0.0008958299,https://arxiv.org/abs/2310.00576
+oa:W4387323687,Nine-year-old children outperformed ChatGPT in emotion: Evidence from Chinese writing,2023,0,0,0.0008958299,https://arxiv.org/abs/2310.00578
+oa:W4387323696,A Novel Computational and Modeling Foundation for Automatic Coherence Assessment,2023,0,0,0.0008958299,https://arxiv.org/abs/2310.00598
+oa:W4387427037,"Towards Effective Ancient Chinese Translation: Dataset, Model, and Evaluation",2023,0,0,0.0008958299,https://arxiv.org/abs/2308.00240
+oa:W4387430425,A Task-oriented Dialog Model with Task-progressive and Policy-aware Pre-training,2023,0,0,0.0008958299,https://arxiv.org/abs/2310.00597
+oa:W4388275234,Continuous Training and Fine-tuning for Domain-Specific Language Models in Medical Question Answering,2023,0,0,0.0008958299,https://arxiv.org/abs/2311.00204
+oa:W4388275295,Instructive Decoding: Instruction-Tuned Large Language Models are Self-Refiner from Noisy Instructions,2023,0,0,0.0008958299,https://arxiv.org/abs/2311.00233
+oa:W4388691689,On the Role of Morphological Information for Contextual Lemmatization,2023,0,0,0.0008958299,https://arxiv.org/abs/2302.00407
+oa:W4388820628,FactLLaMA: Optimizing Instruction-Following Language Models with External Knowledge for Automated Fact-Checking,2023,0,0,0.0008958299,https://arxiv.org/abs/2309.00240
+oa:W4389325702,SEPSIS: I Can Catch Your Lies -- A New Paradigm for Deception Detection,2023,0,0,0.0008958299,https://arxiv.org/abs/2312.00292
+oa:W4389325826,On Exploring the Reasoning Capability of Large Language Models with Knowledge Graphs,2023,0,0,0.0008958299,https://arxiv.org/abs/2312.00353
+oa:W4389325871,CoLLiE: Collaborative Training of Large Language Models in an Efficient Way,2023,0,0,0.0008958299,https://arxiv.org/abs/2312.00407
+oa:W4389339545,Optimizing Readability Using Genetic Algorithms,2023,0,0,0.0008958299,https://arxiv.org/abs/2301.00374
+oa:W4389500603,Conceptual Engineering Using Large Language Models,2023,0,0,0.0008958299,https://arxiv.org/abs/2312.03749
+oa:W4389518414,"The Case for Scalable, Data-Driven Theory: A Paradigm for Scientific Progress in NLP",2023,0,0,0.0008958299,https://arxiv.org/abs/2312.00349
+oa:W4389518608,API-Bank: A Comprehensive Benchmark for Tool-Augmented LLMs,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.187/
+oa:W4389518617,Prompt-based Logical Semantics Enhancement for Implicit Discourse Relation Recognition,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.45/
+oa:W4389518671,Query Rewriting in Retrieval-Augmented Large Language Models,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.322/
+oa:W4389518686,Just Ask for Calibration: Strategies for Eliciting Calibrated Confidence Scores from Language Models Fine-Tuned with Human Feedback,2023,1,0,0.0012767429,https://aclanthology.org/2023.emnlp-main.330/
+oa:W4389518695,ViSoBERT: A Pre-Trained Language Model for Vietnamese Social Media Text Processing,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.315/
+oa:W4389518718,Rather a Nurse than a Physician - Contrastive Explanations under Investigation,2023,0,1,0.0008958299,https://aclanthology.org/2023.emnlp-main.427/
+oa:W4389518720,BiasX: “Thinking Slow” in Toxic Content Moderation with Explanations of Implied Social Biases,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.300/
+oa:W4389518744,"A Multi-Task Dataset for Assessing Discourse Coherence in Chinese Essays: Structure, Theme, and Logic Analysis",2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.412/
+oa:W4389518746,CHEF in the Language Kitchen: A Generative Data Augmentation Leveraging Korean Morpheme Ingredients,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.367/
+oa:W4389518757,Multimodal Embodied Plan Prediction Augmented with Synthetic Embodied Dialogue,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.374/
+oa:W4389518764,The Art of SOCRATIC QUESTIONING: Recursive Thinking with Large Language Models,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.255/
+oa:W4389518778,Comparing Styles across Languages,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.419/
+oa:W4389518784,HaluEval: A Large-Scale Hallucination Evaluation Benchmark for Large Language Models,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.397/
+oa:W4389518793,MediaHG: Rethinking Eye-catchy Features in Social Media Headline Generation,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.352/
+oa:W4389518794,Investigating Efficiently Extending Transformers for Long Input Summarization,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.240/
+oa:W4389518807,Uncertainty Guided Global Memory Improves Multi-Hop Question Answering,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.262/
+oa:W4389518814,Interactive Text Generation,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.270/
+oa:W4389518819,Solving Hard Analogy Questions with Relation Embedding Chains,2023,0,1,0.0008958299,https://aclanthology.org/2023.emnlp-main.382/
+oa:W4389519034,Task-Agnostic Low-Rank Adapters for Unseen English Dialects,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.487/
+oa:W4389519053,Multilingual estimation of political-party positioning: From label aggregation to long-input Transformers,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.591/
+oa:W4389519054,Continual Named Entity Recognition without Catastrophic Forgetting,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.509/
+oa:W4389519066,Do All Languages Cost the Same? Tokenization in the Era of Commercial Language Models,2023,1,0,0.0016576559,https://aclanthology.org/2023.emnlp-main.614/
+oa:W4389519077,Large Language Models are biased to overestimate profoundness,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.599/
+oa:W4389519098,Learning to Predict Task Transferability via Soft Prompt,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.546/
+oa:W4389519102,M2DF: Multi-grained Multi-curriculum Denoising Framework for Multimodal Aspect-based Sentiment Analysis,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.561/
+oa:W4389519104,IBADR: an Iterative Bias-Aware Dataset Refinement Framework for Debiasing NLU models,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.569/
+oa:W4389519110,CAPSTONE: Curriculum Sampling for Dense Retrieval with Document Expansion,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.651/
+oa:W4389519112,Cross-Lingual Cross-Target Stance Detection with Dual Knowledge Distillation Framework,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.666/
+oa:W4389519114,PreWoMe: Exploiting Presuppositions as Working Memory for Long Form Question Answering,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.517/
+oa:W4389519137,VECHR: A Dataset for Explainable and Robust Classification of Vulnerability Type in the European Court of Human Rights,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.718/
+oa:W4389519190,e-THERAPIST: I suggest you to cultivate a mindset of positivity and nurture uplifting thoughts,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.861/
+oa:W4389519191,Does the Correctness of Factual Knowledge Matter for Factual Knowledge-Enhanced Pre-trained Language Models?,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.143/
+oa:W4389519195,Vision-Enhanced Semantic Entity Recognition in Document Images via Visually-Asymmetric Consistency Learning,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.973/
+oa:W4389519247,GEMINI: Controlling The Sentence-Level Summary Style in Abstractive Text Summarization,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.53/
+oa:W4389519258,Skill-Based Few-Shot Selection for In-Context Learning,2023,1,0,0.0012767429,https://aclanthology.org/2023.emnlp-main.831/
+oa:W4389519261,Chain-of-Thought Tuning: Masked Language Models can also Think Step By Step in Natural Language Understanding,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.913/
+oa:W4389519282,GROOViST: A Metric for Grounding Objects in Visual Storytelling,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.202/
+oa:W4389519295,Bootstrapping Small & High Performance Language Models with Unmasking-Removal Training Policy,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.30/
+oa:W4389519325,Can ChatGPT Assess Human Personalities? A General Evaluation Framework,2023,0,0,0.0008958299,https://arxiv.org/abs/2303.01248
+oa:W4389519326,Predict and Use: Harnessing Predicted Gaze to Improve Multimodal Sarcasm Detection,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.988/
+oa:W4389519352,CodeT5+: Open Code Large Language Models for Code Understanding and Generation,2023,2,0,0.0015306849,https://aclanthology.org/2023.emnlp-main.68/
+oa:W4389519370,Unveiling the Essence of Poetry: Introducing a Comprehensive Dataset and Benchmark for Poem Summarization,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.920/
+oa:W4389519395,Pushdown Layers: Encoding Recursive Structure in Transformer Language Models,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.195/
+oa:W4389519477,Adapting Offline Speech Translation Models for Streaming with Future-Aware Distillation and Inference,2023,0,1,0.0008958299,https://aclanthology.org/2023.emnlp-main.1033/
+oa:W4389519479,"Be Selfish, But Wisely: Investigating the Impact of Agent Personality in Mixed-Motive Human-Agent Interactions",2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.808/
+oa:W4389519486,The Framework Tax: Disparities Between Inference Efficiency in NLP Research and Deployment,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.98/
+oa:W4389519494,Generating and Evaluating Tests for K-12 Students with Language Model Simulations: A Case Study on Sentence Reading Efficiency,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.135/
+oa:W4389519556,An Attribution Method for Siamese Encoders,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.980/
+oa:W4389519598,FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation,2023,0,1,0.0008958299,https://aclanthology.org/2023.emnlp-main.741/
+oa:W4389519605,Adapt and Decompose: Efficient Generalization of Text-to-SQL via Domain Adapted Least-To-Most Prompting,2023,0,2,0.0008958299,https://arxiv.org/abs/2308.02582
+oa:W4389519607,Dr ChatGPT tell me what I want to hear: How different prompts impact health answer correctness,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.928/
+oa:W4389519614,JASMINE: Arabic GPT Models for Few-Shot Learning,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.1040/
+oa:W4389519852,PsyAttention: Psychological Attention Model for Personality Detection,2023,0,0,0.0008958299,https://arxiv.org/abs/2312.00293
+oa:W4389520127,Towards Interpretable and Efficient Automatic Reference-Based Summarization Evaluation,2023,0,1,0.0008958299,https://aclanthology.org/2023.emnlp-main.1018/
+oa:W4389520155,ToolWriter: Question Specific Tool Synthesis for Tabular Data,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.1003/
+oa:W4389520204,Detecting Spoilers in Movie Reviews with External Movie Knowledge and User Networks,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.995/
+oa:W4389520319,PAC-tuning: Fine-tuning Pre-trained Language Models with PAC-driven Perturbed Gradient Descent,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.748/
+oa:W4389520333,LM vs LM: Detecting Factual Errors via Cross Examination,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.778/
+oa:W4389520334,Learning from Mistakes via Cooperative Study Assistant for Large Language Models,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.659/
+oa:W4389520335,DNA: Denoised Neighborhood Aggregation for Fine-grained Category Discovery,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.756/
+oa:W4389520352,Pre-training Language Models for Comparative Reasoning,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.763/
+oa:W4389520354,Zero-shot Sharpness-Aware Quantization for Pre-trained Language Models,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.696/
+oa:W4389520356,Hidding the Ghostwriters: An Adversarial Evaluation of AI-Generated Student Essay Detection,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.644/
+oa:W4389520366,Can Language Models Understand Physical Concepts?,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.726/
+oa:W4389520382,Quantifying the redundancy between prosody and text,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.606/
+oa:W4389520383,Countering Misinformation via Emotional Response Generation,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.703/
+oa:W4389520385,Grammar-Constrained Decoding for Structured NLP Tasks without Finetuning,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.674/
+oa:W4389520390,TRIGO: Benchmarking Formal Mathematical Proof Reduction for Generative Language Models,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.711/
+oa:W4389520398,An Empirical Study of Translation Hypothesis Ensembling with Large Language Models,2023,0,2,0.0008958299,https://aclanthology.org/2023.emnlp-main.733/
+oa:W4389520668,Efficient Classification of Long Documents via State-Space Models,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.404/
+oa:W4389520671,HiddenTables and PyQTax: A Cooperative Game and Dataset For TableQA to Ensure Scale and Data Privacy Across a Myriad of Taxonomies,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.442/
+oa:W4389520680,Faithful Model Evaluation for Model-Based Metrics,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.464/
+oa:W4389520684,ReSee: Responding through Seeing Fine-grained Visual Knowledge in Open-domain Dialogue,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.479/
+oa:W4389520691,On the Representational Capacity of Recurrent Neural Language Models,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.434/
+oa:W4389520710,On the Challenges of Using Black-Box APIs for Toxicity Evaluation in Research,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.472/
+oa:W4389520713,A Challenging Multimodal Video Summary: Simultaneously Extracting and Generating Keyframe-Caption Pairs from Video,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.457/
+oa:W4389520728,End-to-End Single-Channel Speaker-Turn Aware Conversational Speech Translation,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.449/
+oa:W4389520742,Model-tuning Via Prompts Makes NLP Models Adversarially Robust,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.576/
+oa:W4389520755,FLatS: Principled Out-of-Distribution Detection with Feature-Based Likelihood Ratio Score,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.554/
+oa:W4389520756,Automatic Prompt Optimization with “Gradient Descent” and Beam Search,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.494/
+oa:W4389520757,Recurrent Neural Language Models as Probabilistic Finite-state Automata,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.502/
+oa:W4389520759,IDTraffickers: An Authorship Attribution Dataset to link and connect Potential Human-Trafficking Operations on Text Escort Advertisements,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.524/
+oa:W4389520773,"SEAHORSE: A Multilingual, Multifaceted Dataset for Summarization Evaluation",2023,0,1,0.0008958299,https://aclanthology.org/2023.emnlp-main.584/
+oa:W4389520798,Regulation and NLP (RegNLP): Taming Large Language Models,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.539/
+oa:W4389520812,This is not a Dataset: A Large Negation Benchmark to Challenge Large Language Models,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.531/
+oa:W4389521031,Syntactic Inductive Bias in Transformer Language Models: Especially Helpful for Low-Resource Languages?,2023,0,0,0.0008958299,https://arxiv.org/abs/2311.00268
+oa:W4389523617,Variance Matters: Detecting Semantic Differences without Corpus/Word Alignment,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.965/
+oa:W4389523744,APoLLo : Unified Adapter and Prompt Learning for Vision Language Models,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.629/
+oa:W4389523749,Self-Ensemble of N-best Generation Hypotheses by Lexically Constrained Decoding,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.905/
+oa:W4389523773,C-STS: Conditional Semantic Textual Similarity,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.345/
+oa:W4389523808,Boosting Summarization with Normalizing Flows and Aggressive Training,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.165/
+oa:W4389523822,IAG: Induction-Augmented Generation Framework for Answering Reasoning Questions,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.1/
+oa:W4389523826,Conversation Chronicles: Towards Diverse Temporal and Relational Dynamics in Multi-Session Conversations,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.838/
+oa:W4389523840,Fighting Fire with Fire: The Dual Role of LLMs in Crafting and Detecting Elusive Disinformation,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.883/
+oa:W4389523842,Bridging the Gap between Synthetic and Authentic Images for Multimodal Machine Translation,2023,0,1,0.0008958299,https://aclanthology.org/2023.emnlp-main.173/
+oa:W4389523843,Let’s Think Frame by Frame with VIP: A Video Infilling and Prediction Dataset for Evaluating Video Chain-of-Thought,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.15/
+oa:W4389523874,Mitigating Backdoor Poisoning Attacks through the Lens of Spurious Correlation,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.60/
+oa:W4389523885,Improving Summarization with Human Edits,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.158/
+oa:W4389523887,Well Begun is Half Done: Generator-agnostic Knowledge Pre-Selection for Knowledge-Grounded Dialogue,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.285/
+oa:W4389523895,Data Factors for Better Compositional Generalization,2023,0,1,0.0008958299,https://aclanthology.org/2023.emnlp-main.898/
+oa:W4389523905,How Does Generative Retrieval Scale to Millions of Passages?,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.83/
+oa:W4389523906,Language Model is Suitable for Correction of Handwritten Mathematical Expressions Recognition,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.247/
+oa:W4389523932,From Wrong To Right: A Recursive Approach Towards Vision-Language Explanation,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.75/
+oa:W4389523939,Large Language Models Meet Open-World Intent Discovery and Recognition: An Evaluation of ChatGPT,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.636/
+oa:W4389523946,Primacy Effect of ChatGPT,2023,0,1,0.0008958299,https://aclanthology.org/2023.emnlp-main.8/
+oa:W4389523947,Task-Level Thinking Steps Help Large Language Models for Challenging Classification Task,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.150/
+oa:W4389523967,Parameter-Efficient Language Model Tuning with Active Learning in Low-Resource Settings,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.307/
+oa:W4389524005,Improving Bias Mitigation through Bias Experts in Natural Language Understanding,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.681/
+oa:W4389524009,Towards Example-Based NMT with Multi-Levenshtein Transformers,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.113/
+oa:W4389524026,Noisy Exemplars Make Large Language Models More Robust: A Domain-Agnostic Behavioral Analysis,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.277/
+oa:W4389524029,Challenges in Context-Aware Neural Machine Translation,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.943/
+oa:W4389524033,PALS: Personalized Active Learning for Subjective Tasks in NLP,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.823/
+oa:W4389524052,Democratizing Reasoning Ability: Tailored Learning from Large Language Model,2023,0,1,0.0008958299,https://aclanthology.org/2023.emnlp-main.120/
+oa:W4389524056,The Benefits of Label-Description Training for Zero-Shot Text Classification,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.853/
+oa:W4389524074,CRUSH4SQL: Collective Retrieval Using Schema Hallucination For Text2SQL,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.868/
+oa:W4389524075,TCFLE-8: a Corpus of Learner Written Productions for French as a Foreign Language and its Application to Automated Essay Scoring,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.210/
+oa:W4389524110,ReTAG: Reasoning Aware Table to Analytic Text Generation,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.389/
+oa:W4389524112,Small Language Models Fine-tuned to Coordinate Larger Language Models improve Complex Reasoning,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.225/
+oa:W4389524115,CombLM: Adapting Black-Box Language Models through Small Fine-Tuned Models,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.180/
+oa:W4389524150,Ditto: A Simple and Efficient Approach to Improve Sentence Embeddings,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.359/
+oa:W4389524164,Not all Fake News is Written: A Dataset and Analysis of Misleading Video Headlines,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.1010/
+oa:W4389524170,Pragmatic Reasoning Unlocks Quantifier Semantics for Foundation Models,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.38/
+oa:W4389524189,CQE: A Comprehensive Quantity Extractor,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.793/
+oa:W4389524198,Reading Order Matters: Information Extraction from Visually-rich Documents by Token Path Prediction,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.846/
+oa:W4389524213,Guideline Learning for In-Context Information Extraction,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.950/
+oa:W4389524306,A Picture is Worth a Thousand Words: Language Models Plan from Pixels,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.1025/
+oa:W4389524314,Rationale-Enhanced Language Models are Better Continual Relation Learners,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.958/
+oa:W4389524318,"EntSUMv2: Dataset, Models and Evaluation for More Abstractive Entity-Centric Summarization",2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.337/
+oa:W4389524320,Fast and Accurate Factual Inconsistency Detection Over Long Documents,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.105/
+oa:W4389524345,FANToM: A Benchmark for Stress-testing Machine Theory of Mind in Interactions,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.890/
+oa:W4389524373,clembench: Using Game Play to Evaluate Chat-Optimized Language Models as Conversational Agents,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.689/
+oa:W4389524418,Adaptive Gating in Mixture-of-Experts based Language Models,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.217/
+oa:W4389524421,Rethinking Negative Pairs in Code Search,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.786/
+oa:W4389524430,MailEx: Email Event and Argument Extraction,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.801/
+oa:W4389524458,Rethinking the Evaluation for Conversational Recommendation in the Era of Large Language Models,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.621/
+oa:W4389524473,Adapting Language Models to Compress Contexts,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.232/
+oa:W4389524504,KEBAP: Korean Error Explainable Benchmark Dataset for ASR and Post-processing,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.292/
+oa:W4389524527,Discourse Structures Guided Fine-grained Propaganda Identification,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.23/
+oa:W4389524529,GlobalBench: A Benchmark for Global Progress in Natural Language Processing,2023,0,1,0.0008958299,https://aclanthology.org/2023.emnlp-main.875/
+oa:W4389524532,VivesDebate-Speech: A Corpus of Spoken Argumentation to Leverage Audio Features for Argument Mining,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.128/
+oa:W4389524541,A linear time approximation of Wasserstein distance with word embedding selection,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.935/
+oa:W4389524558,A Scalable Framework for Table of Contents Extraction from Complex ESG Annual Reports,2023,0,0,0.0008958299,https://aclanthology.org/2023.emnlp-main.816/
+oa:W4389532453,Where to start? Analyzing the potential value of intermediate models,2023,1,1,0.0046023374,https://aclanthology.org/2023.emnlp-main.90/
+oa:W4390035079,Bridging the Gap: A Survey on Integrating (Human) Feedback for Natural Language Generation,2023,1,0,0.0012767429,https://arxiv.org/abs/2305.00955
+oa:W4390529238,Predicting Anti-microbial Resistance using Large Language Models,2024,0,0,0.0008958299,https://arxiv.org/abs/2401.00642
+oa:W4390529277,Large language model for Bible sentiment analysis: Sermon on the Mount,2024,0,0,0.0008958299,https://arxiv.org/abs/2401.00689
+oa:W4390529318,Large Language Models aren't all that you need,2024,0,0,0.0008958299,https://arxiv.org/abs/2401.00698
+oa:W4390529340,ToolEyes: Fine-Grained Evaluation for Tool Learning Capabilities of Large Language Models in Real-world Scenarios,2024,0,0,0.0008958299,https://arxiv.org/abs/2401.00741
+oa:W4390722253,Machine Translation Testing via Syntactic Tree Pruning,2024,0,0,0.0008958299,https://arxiv.org/abs/2401.00751
+oa:W4390722655,Fine-tuning and Utilization Methods of Domain-specific LLMs,2024,0,0,0.0008958299,https://arxiv.org/abs/2401.02981
+oa:W4390750480,Frauds Bargain Attack: Generating Adversarial Text Samples via Word Manipulation Process,2023,0,0,0.0008958299,https://arxiv.org/abs/2303.01234
+oa:W4390984793,Will sentiment analysis need subculture? A new data augmentation approach,2023,0,0,0.0008958299,https://arxiv.org/abs/2309.00178
+oa:W4391505342,A Crucial Parameter for Rank-Frequency Relation in Natural Languages,2024,0,0,0.0008958299,https://arxiv.org/abs/2402.00271
+oa:W4391505392,Does DetectGPT Fully Utilize Perturbation? Bridging Selective Perturbation to Fine-tuned Contrastive Learning Detector would be Better,2024,0,0,0.0008958299,https://arxiv.org/abs/2402.00263
+oa:W4391505424,IndiVec: An Exploration of Leveraging Large Language Models for Media Bias Detection with Fine-Grained Bias Indicators,2024,0,0,0.0008958299,https://arxiv.org/abs/2402.00345
+oa:W4391505486,"Don't Hallucinate, Abstain: Identifying LLM Knowledge Gaps via Multi-LLM Collaboration",2024,0,0,0.0008958299,https://arxiv.org/abs/2402.00367
+oa:W4391591669,"Redefining ""Hallucination"" in LLMs: Towards a psychology-informed framework for mitigating misinformation",2024,0,0,0.0008958299,https://arxiv.org/abs/2402.01769
+oa:W4391591673,HiQA: A Hierarchical Contextual Augmentation RAG for Multi-Documents QA,2024,0,0,0.0008958299,https://arxiv.org/abs/2402.01767
+oa:W4391937063,KNNs of Semantic Encodings for Rating Prediction,2023,0,0,0.0008958299,https://arxiv.org/abs/2302.00412
+oa:W4392083945,Enhanced Hallucination Detection in Neural Machine Translation through Simple Detector Aggregation,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.1033/
+oa:W4392425883,Improving Socratic Question Generation using Data Augmentation and Preference Optimization,2024,0,0,0.0008958299,https://arxiv.org/abs/2403.00199
+oa:W4392426064,CASIMIR: A Corpus of Scientific Articles enhanced with Multiple Author-Integrated Revisions,2024,0,0,0.0008958299,https://arxiv.org/abs/2403.00241
+oa:W4392426139,Transcription and translation of videos using fine-tuned XLSR Wav2Vec2 on custom dataset and mBART,2024,0,0,0.0008958299,https://arxiv.org/abs/2403.00212
+oa:W4392426167,"Benchmarking zero-shot stance detection with FlanT5-XXL: Insights from training data, prompting, and decoding strategies into its near-SoTA performance",2024,0,0,0.0008958299,https://arxiv.org/abs/2403.00236
+oa:W4392426207,EUROPA: A Legal Multilingual Keyphrase Generation Dataset,2024,0,0,0.0008958299,https://arxiv.org/abs/2403.00252
+oa:W4392462069,Detecting Suicidality in Arabic Tweets Using Machine Learning and Deep Learning Techniques,2023,0,0,0.0008958299,https://arxiv.org/abs/2309.00246
+oa:W4392943313,Is GPT Powerful Enough to Analyze the Emotions of Memes?,2023,0,0,0.0008958299,https://arxiv.org/abs/2311.00223
+oa:W4393156672,LimeAttack: Local Explainable Method for Textual Hard-Label Adversarial Attack,2023,0,0,0.0008958299,https://arxiv.org/abs/2308.00319
+oa:W4393160280,Benchmarking Large Language Models on Controllable Generation under Diversified Instructions,2024,0,0,0.0008958299,https://arxiv.org/abs/2401.00690
+oa:W4393726285,Bailong: Bilingual Transfer Learning based on QLoRA and Zip-tie Embedding,2024,0,0,0.0008958299,https://arxiv.org/abs/2404.00862
+oa:W4393727451,Token-Efficient Leverage Learning in Large Language Models,2024,0,0,0.0008958299,https://arxiv.org/abs/2404.00914
+oa:W4396601223,Clover: Regressive Lightweight Speculative Decoding with Sequential Knowledge,2024,0,0,0.0008958299,https://arxiv.org/abs/2405.00263
+oa:W4396601321,Social Life Simulation for Non-Cognitive Skills Learning,2024,0,0,0.0008958299,https://arxiv.org/abs/2405.00273
+oa:W4396649285,Adversarial Attacks and Defense for Conversation Entailment Task,2024,0,0,0.0008958299,https://arxiv.org/abs/2405.00289
+oa:W4396649286,Generating Feedback-Ladders for Logical Errors in Programming using Large Language Models,2024,0,0,0.0008958299,https://arxiv.org/abs/2405.00302
+oa:W4396833279,Japanese Tort-case Dataset for Rationale-supported Legal Judgment Prediction,2023,0,0,0.0008958299,https://arxiv.org/abs/2312.00480
+oa:W4399354964,Controlling Large Language Model Agents with Entropic Activation Steering,2024,0,0,0.0008958299,https://arxiv.org/abs/2406.00244
+oa:W4399355039,Are Large Vision Language Models up to the Challenge of Chart Comprehension and Reasoning? An Extensive Investigation into the Capabilities and Limitations of LVLMs,2024,0,0,0.0008958299,https://arxiv.org/abs/2406.00257
+oa:W4399355313,CASE: Efficient Curricular Data Pre-training for Building Assistive Psychology Expert Models,2024,0,0,0.0008958299,https://arxiv.org/abs/2406.00314
+oa:W4399395095,A Closer Look at Logical Reasoning with LLMs: The Choice of Tool Matters,2024,0,0,0.0008958299,https://arxiv.org/abs/2406.00284
+oa:W4399510385,Large Language Model Confidence Estimation via Black-Box Access,2024,0,0,0.0008958299,https://arxiv.org/abs/2406.04370
+oa:W4400025140,"Diverse Perspectives, Divergent Models: Cross-Cultural Evaluation of Depression Detection on Twitter",2024,0,0,0.0008958299,https://arxiv.org/abs/2406.15362
+oa:W4400341417,How to Leverage Digit Embeddings to Represent Numbers?,2024,0,0,0.0008958299,https://arxiv.org/abs/2407.00894
+oa:W4400341499,CLEME2.0: Towards Interpretable Evaluation by Disentangling Edits for Grammatical Error Correction,2024,0,0,0.0008958299,https://arxiv.org/abs/2407.00934
+oa:W4400341528,Preserving Multilingual Quality While Tuning Query Encoder on English Only,2024,0,0,0.0008958299,https://arxiv.org/abs/2407.00923
+oa:W4401042788,InstructEval: Systematic Evaluation of Instruction Selection Methods,2023,0,0,0.0008958299,https://arxiv.org/abs/2307.00259
+oa:W4401042837,TM-TREK at SemEval-2024 Task 8: Towards LLM-Based Automatic Boundary Detection for Human-Machine Mixed Text,2024,0,0,0.0008958299,https://arxiv.org/abs/2404.00899
+oa:W4401042887,Self-Demos: Eliciting Out-of-Demonstration Generalizability in Large Language Models,2024,0,0,0.0008958299,https://arxiv.org/abs/2404.00884
+oa:W4401043195,DFKI-NLP at SemEval-2024 Task 2: Towards Robust LLMs Using Data Perturbations and MinMax Training,2024,0,0,0.0008958299,https://arxiv.org/abs/2405.00321
+oa:W4401307116,Enhanced Structured State Space Models via Grouped FIR Filtering and Attention Sink Mechanisms,2024,0,0,0.0008958299,https://arxiv.org/abs/2408.00244
+oa:W4401307145,Clover-2: Accurate Inference for Regressive Lightweight Speculative Decoding,2024,0,0,0.0008958299,https://arxiv.org/abs/2408.00264
+oa:W4401307157,Bailing-TTS: Chinese Dialectal Speech Synthesis Towards Human-like Spontaneous Representation,2024,0,0,0.0008958299,https://arxiv.org/abs/2408.00284
+oa:W4401307238,DeliLaw: A Chinese Legal Counselling System Based on a Large Language Model,2024,0,0,0.0008958299,https://arxiv.org/abs/2408.00357
+oa:W4402112354,"Sentence-wise Speech Summarization: Task, Datasets, and End-to-End Modeling with LM Knowledge Distillation",2024,0,0,0.0008958299,https://arxiv.org/abs/2408.00205
+oa:W4402667003,BitDistiller: Unleashing the Potential of Sub-4-Bit LLMs via Self-Distillation,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.7/
+oa:W4402667011,Mementos: A Comprehensive Benchmark for Multimodal Large Language Model Reasoning over Image Sequences,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.25/
+oa:W4402667024,VisualWebArena: Evaluating Multimodal Agents on Realistic Visual Web Tasks,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.50/
+oa:W4402667037,The Belebele Benchmark: a Parallel Reading Comprehension Dataset in 122 Language Variants,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.44/
+oa:W4402667049,Reflect-RL: Two-Player Online RL Fine-Tuning for LMs,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.56/
+oa:W4402667058,"Through the Lens of Split Vote: Exploring Disagreement, Difficulty and Calibration in Legal Case Outcome Classification",2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.13/
+oa:W4402667059,FineSurE: Fine-grained Summarization Evaluation using LLMs,2024,1,0,0.0011497719,https://arxiv.org/abs/2407.00908
+oa:W4402667063,Multimodal Instruction Tuning with Conditional Mixture of LoRA,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.38/
+oa:W4402667090,Expedited Training of Visual Conditioned Language Generation via Redundancy Reduction,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.19/
+oa:W4402667118,Quantized Side Tuning: Fast and Memory-Efficient Tuning of Quantized Large Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.1/
+oa:W4402667138,Pouring Your Heart Out: Investigating the Role of Figurative Language in Online Expressions of Empathy,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.31/
+oa:W4402667144,MemeGuard: An LLM and VLM-based Framework for Advancing Content Moderation via Meme Intervention,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.439/
+oa:W4402670137,Enhanced Language Model Truthfulness with Learnable Intervention and Uncertainty Expression,2024,0,0,0.0008958299,https://arxiv.org/abs/2405.00301
+oa:W4402670740,A Semantic Distance Metric Learning approach for Lexical Semantic Change Detection,2024,0,0,0.0008958299,https://arxiv.org/abs/2403.00226
+oa:W4402670978,DocMath-Eval: Evaluating Math Reasoning Capabilities of LLMs in Understanding Long and Specialized Documents,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.852/
+oa:W4402670982,GPT is Not an Annotator: The Necessity of Human Annotation in Fairness Benchmark Construction,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.760/
+oa:W4402671005,HiRoPE: Length Extrapolation for Code Models Using Hierarchical Position,2024,1,0,0.0011497719,https://aclanthology.org/2024.acl-long.735/
+oa:W4402671027,TaPERA: Enhancing Faithfulness and Interpretability in Long-Form Table QA by Content Planning and Execution-based Reasoning,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.692/
+oa:W4402671103,Reducing Privacy Risks in Online Self-Disclosures with Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.741/
+oa:W4402671120,Effects of diversity incentives on sample diversity and downstream model performance in LLM-based text augmentation,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.710/
+oa:W4402671143,Causal-Guided Active Learning for Debiasing Large Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.778/
+oa:W4402671154,Causal Estimation of Memorisation Profiles,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.834/
+oa:W4402671155,ArtPrompt: ASCII Art-based Jailbreak Attacks against Aligned LLMs,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.809/
+oa:W4402671159,The Earth is Flat because...: Investigating LLMs’ Belief towards Misinformation via Persuasive Conversation,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.858/
+oa:W4402671160,DeVAn: Dense Video Annotation for Video-Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.772/
+oa:W4402671187,Must NLP be Extractive?,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.797/
+oa:W4402671196,COSMIC: Mutual Information for Task-Agnostic Summarization Evaluation,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.686/
+oa:W4402671217,Natural Language Satisfiability: Exploring the Problem Distribution and Evaluating Transformer-based Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.815/
+oa:W4402671240,"Language Complexity and Speech Recognition Accuracy: Orthographic Complexity Hurts, Phonological Complexity Doesn’t",2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.827/
+oa:W4402671255,The Echoes of Multilinguality: Tracing Cultural Value Shifts during Language Model Fine-tuning,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.803/
+oa:W4402671286,Dolma: an Open Corpus of Three Trillion Tokens for Language Model Pretraining Research,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.840/
+oa:W4402671291,Speech vs. Transcript: Does It Matter for Human Annotators in Speech Summarization?,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.790/
+oa:W4402671293,"Chunk, Align, Select: A Simple Long-sequence Processing Method for Transformers",2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.729/
+oa:W4402671297,CritiqueLLM: Towards an Informative Critique Generation Model for Evaluation of Large Language Model Generation,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.704/
+oa:W4402671303,SOTOPIA-π: Interactive Learning of Socially Intelligent Language Agents,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.698/
+oa:W4402671514,Visualization Recommendation with Prompt-based Reprogramming of Large Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.716/
+oa:W4402671522,ESCoT: Towards Interpretable Emotional Support Dialogue Systems,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.723/
+oa:W4402671533,Revisiting Knowledge Distillation for Autoregressive Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.587/
+oa:W4402671544,ERA-CoT: Improving Chain-of-Thought through Entity Relationship Analysis,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.476/
+oa:W4402671546,STRUCTSUM Generation for Faster Text Comprehension,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.426/
+oa:W4402671548,Video-ChatGPT: Towards Detailed Video Understanding via Large Vision and Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.679/
+oa:W4402671549,EFSA: Towards Event-Level Financial Sentiment Analysis,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.402/
+oa:W4402671554,I am a Strange Dataset: Metalinguistic Tests for Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.482/
+oa:W4402671559,Quantifying Generalizations: Exploring the Divide Between Human and LLMs’ Sensitivity to Quantification,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.636/
+oa:W4402671562,Narrowing the Knowledge Evaluation Gap: Open-Domain Question Answering with Multi-Granularity Answers,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.365/
+oa:W4402671566,Where Do People Tell Stories Online? Story Detection Across Online Communities,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.383/
+oa:W4402671572,ARAIDA: Analogical Reasoning-Augmented Interactive Data Annotation,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.574/
+oa:W4402671579,An Entropy-based Text Watermarking Detection Method,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.630/
+oa:W4402671583,Prompt Optimization via Adversarial In-Context Learning,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.395/
+oa:W4402671602,"Ex3: Automatic Novel Writing by Extracting, Excelsior and Expanding",2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.494/
+oa:W4402671611,Machine Unlearning of Pre-trained Large Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.457/
+oa:W4402671614,Think Twice: Perspective-Taking Improves Large Language Models’ Theory-of-Mind Capabilities,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.451/
+oa:W4402671619,RAVEL: Evaluating Interpretability Methods on Disentangling Language Model Representations,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.470/
+oa:W4402671624,IL-TUR: Benchmark for Indian Legal Text Understanding and Reasoning,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.618/
+oa:W4402671628,CARE: A Clue-guided Assistant for CSRs to Read User Manuals,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.581/
+oa:W4402671629,WebVoyager: Building an End-to-End Web Agent with Large Multimodal Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.371/
+oa:W4402671637,Not All Experts are Equal: Efficient Expert Pruning and Skipping for Mixture-of-Experts Large Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.334/
+oa:W4402671663,Bridging the Preference Gap between Retrievers and LLMs,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.562/
+oa:W4402671664,Conundrums in Cross-Prompt Automated Essay Scoring: Making Sense of the State of the Art,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.414/
+oa:W4402671665,LLMEmbed: Rethinking Lightweight LLM’s Genuine Function in Text Classification,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.433/
+oa:W4402671670,Multi-Aspect Controllable Text Generation with Disentangled Counterfactual Augmentation,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.500/
+oa:W4402671676,Defending Against Alignment-Breaking Attacks via Robustly Aligned LLM,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.568/
+oa:W4402671686,CLOMO: Counterfactual Logical Modification with Large Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.593/
+oa:W4402671694,Temperature-scaling surprisal estimates improve fit to human reading times – but does it do so for the “right reasons”?,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.519/
+oa:W4402671698,AlignBench: Benchmarking Chinese Alignment of Large Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.624/
+oa:W4402671705,NaijaHate: Evaluating Hate Speech Detection on Nigerian Twitter Using Representative Data,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.488/
+oa:W4402671709,DetermLR: Augmenting LLM-based Logical Reasoning from Indeterminacy to Determinacy,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.531/
+oa:W4402671712,Fundamental Capabilities of Large Language Models and their Applications in Domain Scenarios: A Survey,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.599/
+oa:W4402671715,Parrot: Enhancing Multi-Turn Instruction Following for Large Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.525/
+oa:W4402671717,Language-Specific Neurons: The Key to Multilingual Capabilities in Large Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.309/
+oa:W4402671718,SafeDecoding: Defending against Jailbreak Attacks via Safety-Aware Decoding,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.303/
+oa:W4402671719,What Do Language Models Hear? Probing for Auditory Representations in Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.297/
+oa:W4402671730,GumbelSoft: Diversified Language Model Watermarking via the GumbelMax-trick,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.315/
+oa:W4402671733,A Chain-of-Thought Is as Strong as Its Weakest Link: A Benchmark for Verifiers of Reasoning Chains,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.254/
+oa:W4402671734,Uncovering the Full Potential of Visual Grounding Methods in VQA,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.241/
+oa:W4402671739,Empowering Character-level Text Infilling by Eliminating Sub-Tokens,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.179/
+oa:W4402671740,Dr.Academy: A Benchmark for Evaluating Questioning Capability in Education for Large Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.173/
+oa:W4402671755,Respond in my Language: Mitigating Language Inconsistency in Response Generation based on Large Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.229/
+oa:W4402671762,Democratizing LLMs for Low-Resource Languages by Leveraging their English Dominant Abilities with Linguistically-Diverse Prompts,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.192/
+oa:W4402671771,Towards Real-world Scenario: Imbalanced New Intent Discovery,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.217/
+oa:W4402671773,Virtual Compiler Is All You Need For Assembly Code Search,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.167/
+oa:W4402671775,DocLLM: A Layout-Aware Generative Language Model for Multimodal Document Understanding,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.463/
+oa:W4402671787,Relying on the Unreliable: The Impact of Language Models’ Reluctance to Express Uncertainty,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.198/
+oa:W4402671798,EXAMS-V: A Multi-Discipline Multilingual Multimodal Exam Benchmark for Evaluating Vision Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.420/
+oa:W4402671812,Improving Hateful Meme Detection through Retrieval-Guided Contrastive Learning,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.291/
+oa:W4402671825,Self-Evolving GPT: A Lifelong Autonomous Experiential Learner,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.346/
+oa:W4402671833,Dissecting Human and LLM Preferences,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.99/
+oa:W4402671842,Rewriting the Code: A Simple Method for Large Language Model Augmented Code Search,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.75/
+oa:W4402671845,ARIES: A Corpus of Scientific Paper Edits Made in Response to Peer Reviews,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.377/
+oa:W4402671848,TransliCo: A Contrastive Learning Framework to Address the Script Barrier in Multilingual Pretrained Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.136/
+oa:W4402671850,CaMML: Context-Aware Multimodal Learner for Large Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.223/
+oa:W4402671871,ANALOGYKB: Unlocking Analogical Reasoning of Language Models with A Million-scale Knowledge Base,2024,1,0,0.0016576559,https://aclanthology.org/2024.acl-long.68/
+oa:W4402671874,"Surgical Feature-Space Decomposition of LLMs: Why, When and How?",2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.130/
+oa:W4402671889,POMP: Probability-driven Meta-graph Prompter for LLMs in Low-resource Unsupervised Neural Machine Translation,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.537/
+oa:W4402671893,On the Impact of Calibration Data in Post-training Quantization and Pruning,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.544/
+oa:W4402671897,Full Parameter Fine-tuning for Large Language Models with Limited Resources,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.445/
+oa:W4402671904,Open-Set Semi-Supervised Text Classification via Adversarial Disagreement Maximization,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.118/
+oa:W4402671910,Long-Context Language Modeling with Parallel Context Encoding,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.142/
+oa:W4402671915,F-Eval: Asssessing Fundamental Abilities with Refined Evaluation Methods,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.507/
+oa:W4402671920,"Analyzing Temporal Complex Events with Large Language Models? A Benchmark towards Temporal, Long Context Understanding",2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.87/
+oa:W4402671922,DM-BLI: Dynamic Multiple Subspaces Alignment for Unsupervised Bilingual Lexicon Induction,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.112/
+oa:W4402671923,Generalizing Conversational Dense Retrieval via LLM-Cognition Data Augmentation,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.149/
+oa:W4402671926,HealMe: Harnessing Cognitive Reframing in Large Language Models for Psychotherapy,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.93/
+oa:W4402671927,Marathon: A Race Through the Realm of Long Context with Large Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.284/
+oa:W4402671933,Benchmarking Knowledge Boundary for Large Language Models: A Different Perspective on Model Evaluation,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.124/
+oa:W4402671940,Identifying while Learning for Document Event Causality Identification,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.210/
+oa:W4402671941,InstructProtein: Aligning Human and Protein Language via Knowledge Instruction,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.62/
+oa:W4402671944,Multi-Dimensional Optimization for Text Summarization via Reinforcement Learning,2024,0,0,0.0008958299,https://arxiv.org/abs/2406.00303
+oa:W4402671951,FastFiD: Improve Inference Efficiency of Open Domain Question Answering via Sentence Selection,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.340/
+oa:W4402671960,FinTextQA: A Dataset for Long-form Financial Question Answering,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.328/
+oa:W4402671969,Towards Faithful and Robust LLM Specialists for Evidence-Based Question-Answering,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.105/
+oa:W4402671972,Training Language Models to Generate Text with Citations via Fine-grained Rewards,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.161/
+oa:W4402671982,Do Large Language Models Latently Perform Multi-Hop Reasoning?,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.550/
+oa:W4402671994,Self-chats from Large Language Models Make Small Emotional Support Chatbot Better,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.611/
+oa:W4402672000,mCoT: Multilingual Instruction Tuning for Reasoning Consistency in Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.649/
+oa:W4402672004,Improving Text Embeddings with Large Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.642/
+oa:W4402672017,Search-Adaptor: Embedding Customization for Information Retrieval,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.661/
+oa:W4402672020,VoiceCraft: Zero-Shot Speech Editing and Text-to-Speech in the Wild,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.673/
+oa:W4402672021,One Prompt To Rule Them All: LLMs for Opinion Summary Evaluation,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.655/
+oa:W4402672026,Browse and Concentrate: Comprehending Multimodal Content via Prior-LLM Context Fusion,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.605/
+oa:W4402672044,Open Grounded Planning: Challenges and Benchmark Construction,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.272/
+oa:W4402672052,Intrinsic Task-based Evaluation for Referring Expression Generation,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.389/
+oa:W4402672054,SEER: Facilitating Structured Reasoning and Explanation via Reinforcement Learning,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.321/
+oa:W4402672076,Unlocking the Power of Large Language Models for Entity Alignment,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.408/
+oa:W4402672077,LLaMA Pro: Progressive LLaMA with Block Expansion,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.352/
+oa:W4402672084,Crayon: Customized On-Device LLM via Instant Adapter Blending and Edge-Server Hybrid Inference,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.204/
+oa:W4402672086,BIPED: Pedagogically Informed Tutoring System for ESL Education,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.186/
+oa:W4402672089,Limits of Theory of Mind Modelling in Dialogue-Based Collaborative Plan Acquisition,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.266/
+oa:W4402672093,CoGenesis: A Framework Collaborating Large and Small Language Models for Secure Context-Aware Instruction Following,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.235/
+oa:W4402672094,When Only Time Will Tell: Interpreting How Transformers Process Local Ambiguities Through the Lens of Restart-Incrementality,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.260/
+oa:W4402672100,Enhancing In-Context Learning via Implicit Demonstration Augmentation,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.155/
+oa:W4402672111,Feature-Adaptive and Data-Scalable In-Context Learning,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.81/
+oa:W4402683976,Advancing Large Language Models to Capture Varied Speaking Styles and Respond Properly in Spoken Conversations,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.358/
+oa:W4402683983,Transparent and Scrutable Recommendations Using Natural Language User Profiles,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.753/
+oa:W4402683986,Synchronized Video Storytelling: Generating Video Narrations with Structured Storyline,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.513/
+oa:W4402684012,Distributional Inclusion Hypothesis and Quantifications: Probing for Hypernymy in Functional Distributional Semantics,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.784/
+oa:W4402684023,BatchEval: Towards Human-like Text Evaluation,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.846/
+oa:W4402684025,Estimating Agreement by Chance for Sequence Annotation,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.278/
+oa:W4402684026,Exploiting Intrinsic Multilateral Logical Rules for Weakly Supervised Natural Language Video Localization,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.247/
+oa:W4402684033,G-DIG: Towards Gradient-based DIverse and hiGh-quality Instruction Data Selection for Machine Translation,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.821/
+oa:W4402684131,ViSAGe: A Global-Scale Analysis of Visual Stereotypes in Text-to-Image Generation,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.667/
+oa:W4402684150,Evaluating Very Long-Term Conversational Memory of LLM Agents,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.747/
+oa:W4402684264,Retrieval Augmented Fact Verification by Synthesizing Contrastive Arguments,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.556/
+oa:W4402684283,Phased Instruction Fine-Tuning for Large Language Models,2024,0,0,0.0008958299,https://arxiv.org/abs/2406.04371
+oa:W4402684346,Multistage Collaborative Knowledge Distillation from a Large Language Model for Semi-Supervised Sequence Generation,2024,0,0,0.0008958299,https://aclanthology.org/2024.acl-long.766/
+oa:W4402953801,TinyAgent: Function Calling at the Edge,2024,0,0,0.0008958299,https://arxiv.org/abs/2409.00608
+oa:W4402953809,Correcting FLORES Evaluation Dataset for Four African Languages,2024,0,0,0.0008958299,https://arxiv.org/abs/2409.00626
+oa:W4402953810,Entity-Aware Biaffine Attention Model for Improved Constituent Parsing with Reduced Entity Violations,2024,0,0,0.0008958299,https://arxiv.org/abs/2409.00625
+oa:W4402953934,Polyrating: A Cost-Effective and Bias-Aware Rating System for LLM Evaluation,2024,0,0,0.0008958299,https://arxiv.org/abs/2409.00696
+oa:W4403046516,Colloquial Persian POS (CPPOS) Corpus: A Novel Corpus for Colloquial Persian Part of Speech Tagging,2023,0,0,0.0008958299,https://arxiv.org/abs/2310.00572
+oa:W4403071756,Insight: A Multi-Modal Diagnostic Pipeline using LLMs for Ocular Surface Disease Diagnosis,2024,0,0,0.0008958299,https://arxiv.org/abs/2410.00292
+oa:W4403160901,Automatic Pseudo-Harmful Prompt Generation for Evaluating False Refusals in Large Language Models,2024,0,0,0.0008958299,https://arxiv.org/abs/2409.00598
+oa:W4403322118,ERASMO: Leveraging Large Language Models for Enhanced Clustering Segmentation,2024,0,0,0.0008958299,https://arxiv.org/abs/2410.03738
+oa:W4403322150,LEME: Open Large Language Models for Ophthalmology with Advanced Reasoning and Clinical Validation,2024,0,0,0.0008958299,https://arxiv.org/abs/2410.03740
+oa:W4403577349,DAMe: Personalized Federated Social Event Detection with Dual Aggregation Mechanism,2024,0,0,0.0008958299,https://arxiv.org/abs/2409.00614
+oa:W4403582589,Does Knowledge Localization Hold True? Surprising Differences Between Entity and Relation Perspectives in Language Models,2024,0,0,0.0008958299,https://arxiv.org/abs/2409.00617
+oa:W4403747725,MEXMA: Token-level objectives improve sentence representations,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1168/
+oa:W4403819004,Hierarchical Organization Simulacra in the Investment Sector,2024,0,0,0.0008958299,https://arxiv.org/abs/2410.00354
+oa:W4404125029,Navigating Text-to-Image Generative Bias across Indic Languages,2024,0,0,0.0008958299,https://arxiv.org/abs/2408.00283
+oa:W4404344855,Rationale-Guided Retrieval Augmented Generation for Medical Question Answering,2024,0,0,0.0008958299,https://arxiv.org/abs/2411.00300
+oa:W4404350137,LLM-Ref: Enhancing Reference Handling in Technical Writing with Large Language Models,2024,0,0,0.0008958299,https://arxiv.org/abs/2411.00294
+oa:W4404350876,Enhancing the Traditional Chinese Medicine Capabilities of Large Language Model through Reinforcement Learning from AI Feedback,2024,0,0,0.0008958299,https://arxiv.org/abs/2411.00897
+oa:W4404356149,Evaluating the Impact of Lab Test Results on Large Language Models Generated Differential Diagnoses from Clinical Case Vignettes,2024,0,0,0.0008958299,https://arxiv.org/abs/2411.02523
+oa:W4404388929,GRS-QA -- Graph Reasoning-Structured Question Answering Dataset,2024,0,0,0.0008958299,https://arxiv.org/abs/2411.00369
+oa:W4404781695,MIBench: Evaluating Multimodal Large Language Models over Multiple Images,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.1250/
+oa:W4404781754,LongRAG: A Dual-Perspective Retrieval-Augmented Generation Paradigm for Long-Context Question Answering,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.1259/
+oa:W4404781917,Mitigating the Impact of Reference Quality on Evaluation of Summarization Systems with Reference-Free Metrics,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.1078/
+oa:W4404781926,Can LLMs Learn Uncertainty on Their Own? Expressing Uncertainty Effectively in A Self-Training Manner,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.1205/
+oa:W4404781952,Is It Really Long Context if All You Need Is Retrieval? Towards Genuinely Difficult Long Context NLP,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.924/
+oa:W4404781982,The Emergence of Compositional Languages in Multi-entity Referential Games: from Image to Graph Representations,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.1042/
+oa:W4404781999,LLM-based Code-Switched Text Generation for Grammatical Error Correction,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.942/
+oa:W4404782045,Emotion Granularity from Text: An Aggregate-Level Indicator of Mental Health,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.1069/
+oa:W4404782046,Unlocking Anticipatory Text Generation: A Constrained Approach for Large Language Models Decoding,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.870/
+oa:W4404782047,RECANTFormer: Referring Expression Comprehension with Varying Numbers of Targets,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.1214/
+oa:W4404782072,Improving Zero-shot LLM Re-Ranker with Risk Minimization,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.997/
+oa:W4404782083,xCOMET-lite: Bridging the Gap Between Efficiency and Quality in Learned MT Evaluation Metrics,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.1223/
+oa:W4404782094,Exploring the Compositional Deficiency of Large Language Models in Mathematical Reasoning Through Trap Problems,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.915/
+oa:W4404782104,Language models and brains align due to more than next-word prediction and word-level information,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.1024/
+oa:W4404782105,Unsupervised Extraction of Dialogue Policies from Conversations,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.1060/
+oa:W4404782171,Re-ReST: Reflection-Reinforced Self-Training for Language Agents,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.861/
+oa:W4404782172,Context-Aware Adapter Tuning for Few-Shot Relation Learning in Knowledge Graphs,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.970/
+oa:W4404782191,Pre-training Cross-lingual Open Domain Question Answering with Large-scale Synthetic Supervision,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.770/
+oa:W4404782207,Unraveling Babel: Exploring Multilingual Activation Patterns of LLMs and Their Applications,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.662/
+oa:W4404782216,Synthetic Knowledge Ingestion: Towards Knowledge Refinement and Injection for Enhancing Large Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.1196/
+oa:W4404782221,StorySparkQA: Expert-Annotated QA Pairs with Real-World Knowledge for Children’s Story-Based Learning,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.961/
+oa:W4404782251,BMRetriever: Tuning Large Language Models as Better Biomedical Text Retrievers,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.1241/
+oa:W4404782278,MP2D: An Automated Topic Shift Dialogue Generation Framework Leveraging Knowledge Graphs,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.979/
+oa:W4404782296,Multi-pass Decoding for Grammatical Error Correction,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.553/
+oa:W4404782297,Shortcuts Arising from Contrast: Towards Effective and Lightweight Clean-Label Attacks in Prompt-Based Learning,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.834/
+oa:W4404782309,Revisiting Supertagging for faster HPSG parsing,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.635/
+oa:W4404782321,Multi-LogiEval: Towards Evaluating Multi-Step Logical Reasoning Ability of Large Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.1160/
+oa:W4404782325,HiFT: A Hierarchical Full Parameter Fine-Tuning Strategy,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.1015/
+oa:W4404782347,FAC^2E: Better Understanding Large Language Model Capabilities by Dissociating Language and Cognition,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.734/
+oa:W4404782356,How Susceptible are Large Language Models to Ideological Manipulation?,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.952/
+oa:W4404782357,What are the Generator Preferences for End-to-end Task-Oriented Dialog System?,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.616/
+oa:W4404782365,Mitigating the Language Mismatch and Repetition Issues in LLM-based Machine Translation via Model Editing,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.879/
+oa:W4404782385,Roleplay-doh: Enabling Domain-Experts to Create LLM-simulated Patients via Eliciting and Adhering to Principles,2024,0,0,0.0008958299,https://arxiv.org/abs/2407.00870
+oa:W4404782400,Flee the Flaw: Annotating the Underlying Logic of Fallacious Arguments Through Templates and Slot-filling,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.1142/
+oa:W4404782410,Language-to-Code Translation with a Single Labeled Example,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.462/
+oa:W4404782426,Fool Me Once? Contrasting Textual and Visual Explanations in a Clinical Decision-Support Setting,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.1051/
+oa:W4404782432,Decoding Matters: Addressing Amplification Bias and Homogeneity Issue in Recommendations for Large Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.589/
+oa:W4404782441,Efficient Performance Tracking: Leveraging Large Language Models for Automated Construction of Scientific Leaderboards,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.453/
+oa:W4404782459,ESC: Efficient Speech Coding with Cross-Scale Residual Vector Quantized Transformers,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.562/
+oa:W4404782474,Weak Reward Model Transforms Generative Models into Robust Causal Event Extraction Systems,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.816/
+oa:W4404782475,The Mystery of In-Context Learning: A Comprehensive Survey on Interpretation and Analysis,2023,0,0,0.0008958299,https://arxiv.org/abs/2311.00237
+oa:W4404782565,Efficient Sequential Decision Making with Large Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.517/
+oa:W4404782572,Position Engineering: Boosting Large Language Models through Positional Information Manipulation,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.417/
+oa:W4404782586,Unveiling Multi-level and Multi-modal Semantic Representations in the Human Brain using Large Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.1133/
+oa:W4404782588,MT-Eval: A Multi-Turn Capabilities Evaluation Benchmark for Large Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.1124/
+oa:W4404782591,InfiniPot: Infinite Context Processing on Memory-Constrained LLMs,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.897/
+oa:W4404782600,Python is Not Always the Best Choice: Embracing Multilingual Program of Thoughts,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.408/
+oa:W4404782606,Improving Discriminative Capability of Reward Models in RLHF Using Contrastive Learning,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.852/
+oa:W4404782611,Generative Models for Automatic Medical Decision Rule Extraction from Text,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.399/
+oa:W4404782614,"Multi-Dialect Vietnamese: Task, Dataset, Baseline Models and Challenges",2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.426/
+oa:W4404782621,Revealing Personality Traits: A New Benchmark Dataset for Explainable Personality Recognition on Dialogues,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.1115/
+oa:W4404782628,A Comparison of Language Modeling and Translation as Multilingual Pretraining Objectives,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.888/
+oa:W4404782634,Visual Text Matters: Improving Text-KVQA with Visual Text Entity Knowledge-aware Large Multimodal Assistant,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.1151/
+oa:W4404782639,EmoKnob: Enhance Voice Cloning with Fine-Grained Emotion Control,2024,0,0,0.0008958299,https://arxiv.org/abs/2410.00316
+oa:W4404782642,African or European Swallow? Benchmarking Large Vision-Language Models for Fine-Grained Object Classification,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.154/
+oa:W4404782665,Towards Tool Use Alignment of Large Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.82/
+oa:W4404782672,Calibrating the Confidence of Large Language Models by Eliciting Fidelity,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.173/
+oa:W4404782680,An Effective Deployment of Diffusion LM for Data Augmentation in Low-Resource Sentiment Classification,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.109/
+oa:W4404782683,On the Robustness of Editing Large Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.906/
+oa:W4404782684,ChatGPT Doesn’t Trust Chargers Fans: Guardrail Sensitivity in Context,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.363/
+oa:W4404782700,A Survey of AMR Applications,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.390/
+oa:W4404782708,Embedded Named Entity Recognition using Probing Classifiers,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.988/
+oa:W4404782712,A Fast and Sound Tagging Method for Discontinuous Named-Entity Recognition,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.1087/
+oa:W4404782725,Can Large Language Models Learn Independent Causal Mechanisms?,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.381/
+oa:W4404782733,RevMUX: Data Multiplexing with Reversible Adapters for Efficient LLM Batch Inference,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.1232/
+oa:W4404782745,Resampled Datasets Are Not Enough: Mitigating Societal Bias Beyond Single Attributes,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.471/
+oa:W4404782771,Personality-aware Student Simulation for Conversational Intelligent Tutoring Systems,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.37/
+oa:W4404782774,MiniCheck: Efficient Fact-Checking of LLMs on Grounding Documents,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.499/
+oa:W4404782789,I-AM-G: Interest Augmented Multimodal Generator for Item Personalization,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.1187/
+oa:W4404782792,Let Me Teach You: Pedagogical Foundations of Feedback for Language Models,2023,0,0,0.0008958299,https://arxiv.org/abs/2307.00279
+oa:W4404782797,M^2PT: Multimodal Prompt Tuning for Zero-shot Instruction Learning,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.218/
+oa:W4404782801,Does Fine-Tuning LLMs on New Knowledge Encourage Hallucinations?,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.444/
+oa:W4404782802,I Learn Better If You Speak My Language: Understanding the Superior Performance of Fine-Tuning Large Language Models with LLM-Generated Responses,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.571/
+oa:W4404782803,Attention Score is not All You Need for Token Importance Indicator in KV Cache Reduction: Value Also Matters,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.1178/
+oa:W4404782811,VIMI: Grounding Video Generation through Multi-modal Instruction,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.254/
+oa:W4404782854,ToxiCloakCN: Evaluating Robustness of Offensive Language Detection in Chinese with Cloaking Perturbations,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.345/
+oa:W4404782855,Perceptions to Beliefs: Exploring Precursory Inferences for Theory of Mind in Large Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.1105/
+oa:W4404782860,Memorize Step by Step: Efficient Long-Context Prefilling with Incremental Memory and Decremental Chunk,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.1169/
+oa:W4404782875,A Learning Rate Path Switching Training Paradigm for Version Updates of Large Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.752/
+oa:W4404782891,Householder Pseudo-Rotation: A Novel Approach to Activation Editing in LLMs with Direction-Magnitude Perspective,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.761/
+oa:W4404782905,VideoScore: Building Automatic Metrics to Simulate Fine-grained Human Feedback for Video Generation,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.127/
+oa:W4404782915,When Is Multilinguality a Curse? Language Modeling for 250 High- and Low-Resource Languages,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.236/
+oa:W4404782920,UniGen: Universal Domain Generalization for Sentiment Classification via Zero-shot Dataset Generation,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.1/
+oa:W4404782924,A Survey of Ontology Expansion for Conversational Understanding,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.1006/
+oa:W4404782927,SOUL: Unlocking the Power of Second-Order Optimization for LLM Unlearning,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.245/
+oa:W4404782947,Democratizing Large Language Models via Personalized Parameter-Efficient Fine-tuning,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.372/
+oa:W4404782948,RoTBench: A Multi-Level Benchmark for Evaluating the Robustness of Large Language Models in Tool Learning,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.19/
+oa:W4404782959,Clustering and Ranking: Diversity-preserved Instruction Selection through Expert-aligned Quality Estimation,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.28/
+oa:W4404782964,A Survey on In-context Learning,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.64/
+oa:W4404782967,Neuron-Level Knowledge Attribution in Large Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.191/
+oa:W4404782973,AGRaME: Any-Granularity Ranking with Multi-Vector Embeddings,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.490/
+oa:W4404782977,The Computational Anatomy of Humility: Modeling Intellectual Humility in Online Public Discourse,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.327/
+oa:W4404782983,Investigating Large Language Models for Complex Word Identification in Multilingual and Multidomain Setups,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.933/
+oa:W4404782984,The Multilingual Alignment Prism: Aligning Global and Local Preferences to Reduce Harm,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.671/
+oa:W4404782991,Reverse-Engineering the Reader,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.526/
+oa:W4404783026,RepMatch: Quantifying Cross-Instance Similarities in Representation Space,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.825/
+oa:W4404783028,Autoregressive Pre-Training on Pixels and Texts,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.182/
+oa:W4404783044,Pron vs Prompt: Can Large Language Models already Challenge a World-Class Fiction Author at Creative Text Writing?,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.1096/
+oa:W4404783051,UNO Arena for Evaluating Sequential Decision-Making Capability of Large Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.435/
+oa:W4404783064,Bootstrapped Policy Learning for Task-oriented Dialogue through Goal Shaping,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.263/
+oa:W4404783093,Beyond the Turn-Based Game: Enabling Real-Time Conversations with Duplex Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.644/
+oa:W4404783107,MolTRES: Improving Chemical Language Representation Learning for Molecular Property Prediction,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.788/
+oa:W4404783125,Defending Against Social Engineering Attacks in the Age of LLMs,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.716/
+oa:W4404783131,SLANG: New Concept Comprehension of Large Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.698/
+oa:W4404783134,MTA4DPR: Multi-Teaching-Assistants Based Iterative Knowledge Distillation for Dense Passage Retrieval,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.336/
+oa:W4404783136,TraveLER: A Modular Multi-LMM Agent Framework for Video Question-Answering,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.544/
+oa:W4404783144,Rethinking the Evaluation of In-Context Learning for LLMs,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.779/
+oa:W4404783147,AnaloBench: Benchmarking the Identification of Abstract and Long-context Analogies,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.725/
+oa:W4404783161,MAR: Matching-Augmented Reasoning for Enhancing Visual-based Entity Question Answering,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.91/
+oa:W4404783191,Be Helpful but Don’t Talk too Much - Enhancing Helpfulness in Conversations through Relevance in Multi-Turn Emotional Support,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.118/
+oa:W4404783218,Rethinking Token Reduction for State Space Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.100/
+oa:W4404783234,AKEW: Assessing Knowledge Editing in the Wild,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.843/
+oa:W4404783245,Toxicity Detection is NOT all you Need: Measuring the Gaps to Supporting Volunteer Content Moderators through a User-Centric Method,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.209/
+oa:W4404783260,Learning Interpretable Legal Case Retrieval via Knowledge-Guided Case Reformulation,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.73/
+oa:W4404783284,Hateful Word in Context Classification,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.10/
+oa:W4404783290,Nash CoT: Multi-Path Inference with Preference Equilibrium,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.807/
+oa:W4404783359,The Best Defense is Attack: Repairing Semantics in Textual Adversarial Examples,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.481/
+oa:W4404783368,Let the Expert Stick to His Last: Expert-Specialized Fine-Tuning for Sparse Architectural Large Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.46/
+oa:W4404783373,Unlocking Markets: A Multilingual Benchmark to Cross-Market Question Answering,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.625/
+oa:W4404783463,Towards Low-Resource Harmful Meme Detection with LMM Agents,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.136/
+oa:W4404783470,Fast Forwarding Low-Rank Training,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.535/
+oa:W4404783518,Empowering Large Language Model for Continual Video Question Answering with Collaborative Prompting,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.227/
+oa:W4404783530,On the Relationship between Truth and Political Bias in Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.508/
+oa:W4404783563,Unsupervised Human Preference Learning,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.200/
+oa:W4404783577,Chain-of-Dictionary Prompting Elicits Translation in Large Language Models,2024,1,0,0.0016576559,https://aclanthology.org/2024.emnlp-main.55/
+oa:W4404783643,Alignment-Enhanced Decoding: Defending Jailbreaks via Token-Level Adaptive Refining of Probability Distributions,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.164/
+oa:W4404783666,Reusing Transferable Weight Increments for Low-resource Style Generation,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.145/
+oa:W4404783875,Crafting Personalized Agents through Retrieval-Augmented Generation on Editable Memory Graphs,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.281/
+oa:W4404783988,RSA-Control: A Pragmatics-Grounded Lightweight Controllable Text Generation Framework,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.318/
+oa:W4404784107,An LLM Feature-based Framework for Dialogue Constructiveness Assessment,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.308/
+oa:W4404784221,A Peek into Token Bias: Large Language Models Are Not Yet Genuine Reasoners,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.272/
+oa:W4404784305,On the Reliability of Psychological Scales on Large Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.354/
+oa:W4404784331,FOOL ME IF YOU CAN! An Adversarial Dataset to Investigate the Robustness of LMs in Word Sense Disambiguation,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.290/
+oa:W4404784419,LUQ: Long-text Uncertainty Quantification for LLMs,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.299/
+oa:W4404792925,Enhancing High-order Interaction Awareness in LLM-based Recommender Model,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.653/
+oa:W4404792926,CARER - ClinicAl Reasoning-Enhanced Representation for Temporal Health Risk Prediction,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.580/
+oa:W4404792930,ControlMath: Controllable Data Generation Promotes Math Generalist Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.680/
+oa:W4404792931,Learning to Rank Salient Content for Query-focused Summarization,2024,0,0,0.0008958299,https://arxiv.org/abs/2411.00324
+oa:W4404792932,What is lost in Normalization? Exploring Pitfalls in Multilingual ASR Model Evaluations,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.607/
+oa:W4404792949,Large Language Models Are Involuntary Truth-Tellers: Exploiting Fallacy Failure for Jailbreak Attacks,2024,0,0,0.0008958299,https://arxiv.org/abs/2407.00869
+oa:W4404792950,1+1>2: Can Large Language Models Serve as Cross-Lingual Knowledge Aggregators?,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.743/
+oa:W4404792957,"“Global is Good, Local is Bad?”: Understanding Brand Bias in LLMs",2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.707/
+oa:W4404792971,Preserving Generalization of Language models in Few-shot Continual Relation Extraction,2024,0,0,0.0008958299,https://arxiv.org/abs/2410.00334
+oa:W4404792982,Unveiling In-Context Learning: A Coordinate System to Understand Its Working Mechanism,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.689/
+oa:W4404792993,Demystifying Verbatim Memorization in Large Language Models,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.598/
+oa:W4404793006,ECIS-VQG: Generation of Entity-centric Information-seeking Questions from Videos,2024,0,0,0.0008958299,https://aclanthology.org/2024.emnlp-main.798/
+oa:W4404864975,PGSO: Prompt-based Generative Sequence Optimization Network for Aspect-based Sentiment Analysis,2024,0,0,0.0008958299,https://arxiv.org/abs/2412.00763
+oa:W4405033436,Multi-Agent Collaboration in Incident Response with Large Language Models,2024,0,0,0.0008958299,https://arxiv.org/abs/2412.00652
+oa:W4405033489,Towards Adaptive Mechanism Activation in Language Agent,2024,0,0,0.0008958299,https://arxiv.org/abs/2412.00722
+oa:W4405033522,SelfPrompt: Autonomously Evaluating LLM Robustness via Domain-Constrained Knowledge Guidelines and Refined Adversarial Prompts,2024,0,0,0.0008958299,https://arxiv.org/abs/2412.00765
+oa:W4405033527,Multi-View Incongruity Learning for Multimodal Sarcasm Detection,2024,0,0,0.0008958299,https://arxiv.org/abs/2412.00756
+oa:W4405173114,Large Language Models in Politics and Democracy: A Comprehensive Survey,2024,0,0,0.0008958299,https://arxiv.org/abs/2412.04498
+oa:W4405252256,Text Is Not All You Need: Multimodal Prompting Helps LLMs Understand Humor,2024,0,0,0.0008958299,https://arxiv.org/abs/2412.05315
+oa:W4405710899,DEUCE: Dual-diversity Enhancement and Uncertainty-awareness for Cold-start Active Learning,2025,0,0,0.0008958299,https://arxiv.org/abs/2502.00305
+oa:W4406032239,Labels Generated by Large Language Models Help Measure People's Empathy in Vitro,2025,0,0,0.0008958299,https://arxiv.org/abs/2501.00691
+oa:W4406032250,Dynamics of Adversarial Attacks on Large Language Model-Based Search Engines,2025,0,0,0.0008958299,https://arxiv.org/abs/2501.00745
+oa:W4406032307,On Importance of Layer Pruning for Smaller BERT Models and Low Resource Languages,2025,0,0,0.0008958299,https://arxiv.org/abs/2501.00733
+oa:W4406032323,Rethinking Addressing in Language Models via Contexualized Equivariant Positional Encoding,2025,0,0,0.0008958299,https://arxiv.org/abs/2501.00712
+oa:W4406032330,CODEOFCONDUCT at Multilingual Counterspeech Generation: A Context-Aware Model for Robust Counterspeech Generation in Low-Resource Languages,2025,0,0,0.0008958299,https://arxiv.org/abs/2501.00713
+oa:W4406032331,eRevise+RF: A Writing Evaluation System for Assessing Student Essay Revisions and Providing Formative Feedback,2025,0,0,0.0008958299,https://arxiv.org/abs/2501.00715
+oa:W4407039581,QUITO: Accelerating Long-Context Reasoning through Query-Guided Context Compression,2024,0,0,0.0008958299,https://arxiv.org/abs/2408.00274
+oa:W4407123355,Scaling Flaws of Verifier-Guided Search in Mathematical Reasoning,2025,0,0,0.0008958299,https://arxiv.org/abs/2502.00271
+oa:W4407123368,Context-Preserving Tensorial Reconfiguration in Large Language Model Training,2025,0,0,0.0008958299,https://arxiv.org/abs/2502.00246
+oa:W4407123425,Contextual Morphogenesis in Large Language Models: A Novel Approach to Self-Organizing Token Representations,2025,0,0,0.0008958299,https://arxiv.org/abs/2502.00301
+oa:W4407123430,ChunkKV: Semantic-Preserving KV Cache Compression for Efficient Long-Context LLM Inference,2025,0,0,0.0008958299,https://arxiv.org/abs/2502.00299
+oa:W4407123447,MODS: Moderating a Mixture of Document Speakers to Summarize Debatable Queries in Document Collections,2025,0,0,0.0008958299,https://arxiv.org/abs/2502.00322
+oa:W4407123482,Estimating LLM Uncertainty with Evidence,2025,0,0,0.0008958299,https://arxiv.org/abs/2502.00290
+oa:W4407392849,"Grammar Induction from Visual, Speech and Text",2024,0,0,0.0008958299,https://arxiv.org/abs/2410.03739
+oa:W4407749357,PANDA -- Paired Anti-hate Narratives Dataset from Asia: Using an LLM-as-a-Judge to Create the First Chinese Counterspeech Dataset,2025,0,1,0.0008958299,https://arxiv.org/abs/2501.00697
+oa:W4408146515,Hierarchical Multi-Stage BERT Fusion Framework with Dual Attention for Enhanced Cyberbullying Detection in Social Media,2025,0,0,0.0008958299,https://arxiv.org/abs/2503.00342
+oa:W4409157490,"A Survey on Multilingual Large Language Models: Corpora, Alignment, and Bias",2024,0,0,0.0008958299,https://arxiv.org/abs/2404.00929
+oa:W4409362712,EXCGEC: A Benchmark for Edit-Wise Explainable Chinese Grammatical Error Correction,2024,0,0,0.0008958299,https://arxiv.org/abs/2407.00924
+oa:W4410486519,Accuracy and Political Bias of News Source Credibility Ratings by Large Language Models,2023,0,0,0.0008958299,https://arxiv.org/abs/2304.00228
+oa:W4410985640,Large Linguistic Models: Investigating LLMs' metalinguistic abilities,2023,0,1,0.0008958299,https://arxiv.org/abs/2305.00948
+oa:W4411120759,Leveraging Large Language Models for Automated Definition Extraction with TaxoMatic A Case Study on Media Bias,2025,0,0,0.0008958299,https://arxiv.org/abs/2504.00343
+oa:W4411301046,Modeling Data Diversity for Joint Instance and Verbalizer Selection in Cold-Start Scenarios,2025,0,1,0.0008958299,https://arxiv.org/abs/2507.00330
+oa:W4411630238,Bias in Opinion Summarisation from Pre-training to Adaptation: A Case Study in Political Bias,2024,0,0,0.0008958299,https://arxiv.org/abs/2402.00322
+oa:W4412886633,Game Development as Human-LLM Interaction,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.218/
+oa:W4412886639,Crowd Comparative Reasoning: Unlocking Comprehensive Evaluations for LLM-as-a-Judge,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.252/
+oa:W4412886652,Battling against Tough Resister: Strategy Planning with Adversarial Game for Non-collaborative Dialogues,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.184/
+oa:W4412886664,SR-LLM: Rethinking the Structured Representation in Large Language Model,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.172/
+oa:W4412886665,A Silver Bullet or a Compromise for Full Attention? A Comprehensive Study of Gist Token-based Context Compression,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.241/
+oa:W4412886671,Leveraging Dual Process Theory in Language Agent Framework for Real-time Simultaneous Human-AI Collaboration,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.206/
+oa:W4412886691,Unveiling Language-Specific Features in Large Language Models via Sparse Autoencoders,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.229/
+oa:W4412886713,Conformity in Large Language Models,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.195/
+oa:W4412886732,Understanding Common Ground Misalignment in Goal-Oriented Dialog: A Case-Study with Ubuntu Chat Logs,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.161/
+oa:W4412886736,Real-time Factuality Assessment from Adversarial Feedback,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.81/
+oa:W4412886763,Self-Instructed Derived Prompt Generation Meets In-Context Learning: Unlocking New Potential of Black-Box LLMs,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.92/
+oa:W4412886774,AndroidGen: Building an Android Language Agent under Data Scarcity,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.138/
+oa:W4412886786,Unveiling the Power of Source: Source-based Minimum Bayes Risk Decoding for Neural Machine Translation,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.149/
+oa:W4412886800,INVESTORBENCH: A Benchmark for Financial Decision-Making Tasks with LLM-based Agent,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.126/
+oa:W4412886801,CompileAgent: Automated Real-World Repo-Level Compilation with Tool-Integrated LLM-based Agent System,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.103/
+oa:W4412886815,HateDay: Insights from a Global Hate Speech Dataset Representative of a Day on Twitter,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.115/
+oa:W4412886852,ObfusLM: Privacy-preserving Language Model Service against Embedding Inversion Attacks,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.58/
+oa:W4412886862,MIND: A Multi-agent Framework for Zero-shot Harmful Meme Detection,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.46/
+oa:W4412886865,EcomScriptBench: A Multi-task Benchmark for E-commerce Script Planning via Step-wise Intention-Driven Product Association,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1/
+oa:W4412886872,Capturing Author Self Beliefs in Social Media Language,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.69/
+oa:W4412886889,Enhancing Hyperbole and Metaphor Detection with Their Bidirectional Dynamic Interaction and Emotion Knowledge,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.23/
+oa:W4412886929,Literature Meets Data: A Synergistic Approach to Hypothesis Generation,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.12/
+oa:W4412886951,Generating Diverse Training Samples for Relation Extraction with Large Language Models,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.35/
+oa:W4412888560,STEM-POM: Evaluating Language Models Math-Symbol Reasoning in Document Parsing,2024,0,0,0.0008958299,https://arxiv.org/abs/2411.00387
+oa:W4412889429,Question Decomposition for Retrieval-Augmented Generation,2025,0,0,0.0008958299,https://arxiv.org/abs/2507.00355
+oa:W4412889547,Fast or Slow? Integrating Fast Intuition and Deliberate Thinking for Enhancing Visual Question Answering,2025,0,0,0.0008958299,https://arxiv.org/abs/2506.00806
+oa:W4412889579,What Happened in LLMs Layers when Trained for Fast vs. Slow Thinking: A Gradient Perspective,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1545/
+oa:W4412889601,LangMark: A Multilingual Dataset for Automatic Post-Editing,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1569/
+oa:W4412889603,CFBench: A Comprehensive Constraints-Following Benchmark for LLMs,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1581/
+oa:W4412889608,Theory of Mind in Large Language Models: Assessment and Enhancement,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1522/
+oa:W4412889615,Dynamic Chunking and Selection for Reading Comprehension of Ultra-Long Context in Large Language Models,2025,0,0,0.0008958299,https://arxiv.org/abs/2506.00773
+oa:W4412889619,LlamaDuo: LLMOps Pipeline for Seamless Migration from Service LLMs to Small-Scale Local LLMs,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1592/
+oa:W4412889621,The Noisy Path from Source to Citation: Measuring How Scholars Engage with Past Research,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1534/
+oa:W4412889658,UrbanVideo-Bench: Benchmarking Vision-Language Models on Embodied Intelligence with Video Data in Urban Spaces,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1558/
+oa:W4412889675,FocusLLM: Precise Understanding of Long Context by Dynamic Condensing,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1500/
+oa:W4412889694,FairI Tales: Evaluation of Fairness in Indian Contexts with a Focus on Bias and Stereotypes,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1465/
+oa:W4412889701,TaxoAdapt: Aligning LLM-Based Multidimensional Taxonomy Construction to Evolving Research Corpora,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1442/
+oa:W4412889704,Theoretical Analysis of Hierarchical Language Recognition and Generation by Transformers without Positional Encoding,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1488/
+oa:W4412889709,SubLIME: Subset Selection via Rank Correlation Prediction for Data-Efficient LLM Evaluation,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1477/
+oa:W4412889738,Cross-Lingual Auto Evaluation for Assessing Multilingual LLMs,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1419/
+oa:W4412889747,SEE: Strategic Exploration and Exploitation for Cohesive In-Context Prompt Optimization,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1431/
+oa:W4412889753,A Theory of Response Sampling in LLMs: Part Descriptive and Part Prescriptive,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1454/
+oa:W4412889756,CityNavAgent: Aerial Vision-and-Language Navigation with Hierarchical Semantic Planning and Global Memory,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1511/
+oa:W4412889771,Evaluating Sequence Labeling on the basis of Information Theory,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1351/
+oa:W4412889773,SHuBERT: Self-Supervised Sign Language Representation Learning via Multi-Stream Cluster Prediction,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1397/
+oa:W4412889777,Towards Better Value Principles for Large Language Model Alignment: A Systematic Evaluation and Enhancement,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1408/
+oa:W4412889804,Recurrent Knowledge Identification and Fusion for Language Model Continual Learning,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1328/
+oa:W4412889813,Causal Estimation of Tokenisation Bias,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1374/
+oa:W4412889826,Temporal reasoning for timeline summarisation in social media,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1362/
+oa:W4412889858,Learn to Memorize: Scalable Continual Learning in Semiparametric Models with Mixture-of-Neighbors Induction Memory,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1385/
+oa:W4412889866,Personal Travel Solver: A Preference-Driven LLM-Solver System for Travel Planning,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1339/
+oa:W4412889872,Research Borderlands: Analysing Writing Across Research Cultures,2025,0,0,0.0008958299,https://arxiv.org/abs/2506.00784
+oa:W4412889877,GeLLM³O: Generalizing Large Language Models for Multi-property Molecule Optimization,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1225/
+oa:W4412889882,Do LLMs Understand Dialogues? A Case Study on Dialogue Acts,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1271/
+oa:W4412889889,Balancing the Budget: Understanding Trade-offs Between Supervised and Preference-Based Finetuning,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1248/
+oa:W4412889893,What are the Essential Factors in Crafting Effective Long Context Multi-Hop Instruction Datasets? Insights and Best Practices,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1316/
+oa:W4412889913,Scaling Laws and Efficient Inference for Ternary Language Models,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1294/
+oa:W4412889917,"StitchLLM: Serving LLMs, One Block at a Time",2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1305/
+oa:W4412889939,MTSA: Multi-turn Safety Alignment for LLMs through Multi-round Red-teaming,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1282/
+oa:W4412889949,Dehumanizing Machines: Mitigating Anthropomorphic Behaviors in Text Generation Systems,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1259/
+oa:W4412889976,SARA: Salience-Aware Reinforced Adaptive Decoding for Large Language Models in Abstractive Summarization,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1236/
+oa:W4412889980,Chain-of-Reasoning: Towards Unified Mathematical Reasoning in Large Language Models via a Multi-Paradigm Perspective,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1213/
+oa:W4412944736,Marco-o1 v2: Towards Widening The Distillation Bottleneck for Reasoning Models,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1145/
+oa:W4412944744,Not All Terms Matter: Recall-Oriented Adaptive Learning for PLM-aided Query Expansion in Open-Domain Question Answering,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1076/
+oa:W4412944746,Tracing and Dissecting How LLMs Recall Factual Knowledge for Real World Questions,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1133/
+oa:W4412944756,"Automatic Evaluation for Text-to-image Generation: Task-decomposed Framework, Distilled Training, and Meta-evaluation Benchmark",2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1088/
+oa:W4412944781,WET: Overcoming Paraphrasing Vulnerabilities in Embeddings-as-a-Service with Linear Transformation Watermarks,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1122/
+oa:W4412944784,Prediction Hubs are Context-Informed Frequent Tokens in LLMs,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1156/
+oa:W4412944799,Keys to Robust Edits: From Theoretical Insights to Practical Advances,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1099/
+oa:W4412944809,"Silencing Empowerment, Allowing Bigotry: Auditing the Moderation of Hate Speech on Twitch",2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1110/
+oa:W4412944827,"A Modular Approach for Clinical SLMs Driven by Synthetic Data with Pre-Instruction Tuning, Model Merging, and Clinical-Tasks Alignment",2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.950/
+oa:W4412944830,Understanding Silent Data Corruption in LLM Training,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.996/
+oa:W4412944832,"Crowdsource, Crawl, or Generate? Creating SEA-VL, a Multicultural Vision-Language Dataset for Southeast Asia",2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.916/
+oa:W4412944834,(RSA)²: A Rhetorical-Strategy-Aware Rational Speech Act Framework for Figurative Language Understanding,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1019/
+oa:W4412944852,GUICourse: From General Vision Language Model to Versatile GUI Agent,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1065/
+oa:W4412944857,KatFishNet: Detecting LLM-Generated Korean Text through Linguistic Feature Analysis,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1030/
+oa:W4412944876,InSerter: Speech Instruction Following with Unsupervised Interleaved Pre-training,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.882/
+oa:W4412944879,GRACE: A Granular Benchmark for Evaluating Model Calibration against Human Calibration,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.962/
+oa:W4412944899,Can Third Parties Read Our Emotions?,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1042/
+oa:W4412944962,What’s the Difference? Supporting Users in Identifying the Effects of Prompt and Model Changes Through Token Patterns,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.985/
+oa:W4412944967,Multilingual Encoder Knows more than You Realize: Shared Weights Pretraining for Extremely Low-Resource Languages,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.893/
+oa:W4412944971,MemeQA: Holistic Evaluation for Meme Understanding,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.927/
+oa:W4412944979,Multilingual Arbitration: Optimizing Data Pools to Accelerate Multilingual Progress,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.939/
+oa:W4412944997,DARS: Dynamic Action Re-Sampling to Enhance Coding Agent Performance by Adaptive Tree Traversal,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.973/
+oa:W4412945012,OASIS: Order-Augmented Strategy for Improved Code Search,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.904/
+oa:W4412945014,Multi-Attribute Steering of Language Models via Targeted Intervention,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1007/
+oa:W4412945021,VisuoThink: Empowering LVLM Reasoning with Multimodal Tree Search,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1053/
+oa:W4412945050,Movie101v2: Improved Movie Narration Benchmark,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.836/
+oa:W4412945051,A Troublemaker with Contagious Jailbreak Makes Chaos in Honest Towns,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.859/
+oa:W4412945062,Rhythm Controllable and Efficient Zero-Shot Voice Conversion via Shortcut Flow Matching,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.790/
+oa:W4412945065,MMBoundary: Advancing MLLM Knowledge Boundary Awareness through Reasoning Step Confidence Calibration,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.802/
+oa:W4412945071,Velocitune: A Velocity-based Dynamic Domain Reweighting Method for Continual Pre-training,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.813/
+oa:W4412945079,Logical forms complement probability in understanding language model (and human) performance,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.824/
+oa:W4412945083,Donate or Create? Comparing Data Collection Strategies for Emotion-labeled Multimodal Social Media Posts,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.847/
+oa:W4412945101,From Human Reading to NLM Understanding: Evaluating the Role of Eye-Tracking Data in Encoder-Based Models,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.870/
+oa:W4412945133,Dialogue-RAG: Enhancing Retrieval for LLMs via Node-Linking Utterance Rewriting,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1191/
+oa:W4412945155,InstructPart: Task-Oriented Part Segmentation with Instruction Reasoning,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1179/
+oa:W4412945165,Graph Counselor: Adaptive Graph Exploration via Multi-Agent Synergy to Enhance LLM Reasoning,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.1202/
+oa:W4412945178,Can External Validation Tools Improve Annotation Quality for LLM-as-a-Judge?,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.779/
+oa:W4412945182,Continual Gradient Low-Rank Projection Fine-Tuning for LLMs,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.721/
+oa:W4412945184,A New Formulation of Zipf’s Meaning-Frequency Law through Contextual Diversity,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.744/
+oa:W4412945190,SkillAggregation: Reference-free LLM-Dependent Aggregation,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.756/
+oa:W4412945195,Controllable Style Arithmetic with Language Models,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.767/
+oa:W4412945197,DoMIX: An Efficient Framework for Exploiting Domain Knowledge in Fine-Tuning,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.710/
+oa:W4412945205,Efficient OpAmp Adaptation for Zoom Attention to Golden Contexts,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.653/
+oa:W4412945221,Innovative Image Fraud Detection with Cross-Sample Anomaly Analysis: The Power of LLMs,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.687/
+oa:W4412945243,PsyAdvisor: A Plug-and-Play Strategy Advice Planner with Proactive Questioning in Psychological Conversations,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.596/
+oa:W4412945268,Wizard of Shopping: Target-Oriented E-commerce Dialogue Generation with Decision Tree Branching,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.641/
+oa:W4412945280,TRIDENT: Enhancing Large Language Model Safety with Tri-Dimensional Diversified Red-Teaming Data Synthesis,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.733/
+oa:W4412945287,Lost in Literalism: How Supervised Training Shapes Translationese in LLMs,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.630/
+oa:W4412945292,Lexical Recall or Logical Reasoning: Probing the Limits of Reasoning Abilities in Large Language Models,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.664/
+oa:W4412945300,GALLa: Graph Aligned Large Language Models for Improved Source Code Understanding,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.676/
+oa:W4412945328,Linguistic Generalizability of Test-Time Scaling in Mathematical Reasoning,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.699/
+oa:W4412945335,SDPO: Segment-Level Direct Preference Optimization for Social Agents,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.607/
+oa:W4412945342,Outlier-Safe Pre-Training for Robust 4-Bit Quantization of Large Language Models,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.618/
+oa:W4412945384,"Exploring the Potential of LLMs as Personalized Assistants: Dataset, Evaluation, and Analysis",2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.504/
+oa:W4412945393,UniLR: Unleashing the Power of LLMs on Multiple Legal Tasks with a Unified Legal Retriever,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.584/
+oa:W4412945401,Dynamic Parallel Tree Search for Efficient LLM Reasoning,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.550/
+oa:W4412945414,MCS-Bench: A Comprehensive Benchmark for Evaluating Multimodal Large Language Models in Chinese Classical Studies,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.515/
+oa:W4412945424,Divide-Then-Align: Honest Alignment based on the Knowledge Boundary of RAG,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.561/
+oa:W4412945438,Less Mature is More Adaptable for Sentence-level Language Modeling,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.573/
+oa:W4412945447,ARise: Towards Knowledge-Augmented Reasoning via Risk-Adaptive Search,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.538/
+oa:W4412945465,GainRAG: Preference Alignment in Retrieval-Augmented Generation through Gain Signal Synthesis,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.527/
+oa:W4412945472,"Collapse of Dense Retrievers: Short, Early, and Literal Biases Outranking Factual Evidence",2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.447/
+oa:W4412945473,Does Context Matter? ContextualJudgeBench for Evaluating LLM-based Judges in Contextual Settings,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.470/
+oa:W4412945481,SEUF: Is Unlearning One Expert Enough for Mixture-of-Experts LLMs?,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.424/
+oa:W4412945483,Investigating and Extending Homans’ Social Exchange Theory with Large Language Model based Agents,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.481/
+oa:W4412945512,SpeechFake: A Large-Scale Multilingual Speech Deepfake Dataset Incorporating Cutting-Edge Generation Methods,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.493/
+oa:W4412945513,Instance-Selection-Inspired Undersampling Strategies for Bias Reduction in Small and Large Language Models for Binary Text Classification,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.458/
+oa:W4412945526,TheoremExplainAgent: Towards Video-based Multimodal Explanations for LLM Theorem Understanding,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.332/
+oa:W4412945533,MathFusion: Enhancing Mathematical Problem-solving of LLM through Instruction Fusion,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.367/
+oa:W4412945549,Building a Long Text Privacy Policy Corpus with Multi-Class Labels,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.401/
+oa:W4412945551,Can Graph Descriptive Order Affect Solving Graph Problems with LLMs?,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.321/
+oa:W4412945553,Explicit and Implicit Data Augmentation for Social Event Detection,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.412/
+oa:W4412945559,HD-NDEs: Neural Differential Equations for Hallucination Detection in LLMs,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.309/
+oa:W4412945613,GAMEBoT: Transparent Assessment of LLM Reasoning in Games,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.378/
+oa:W4412945616,CER: Confidence Enhanced Reasoning in LLMs,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.390/
+oa:W4412945629,Hybrid Preferences: Learning to Route Instances for Human vs. AI Feedback,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.355/
+oa:W4412945644,Building Better: Avoiding Pitfalls in Developing Language Resources when Data is Scarce,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.435/
+oa:W4412945661,UniConv: Unifying Retrieval and Response Generation for Large Language Models in Conversations,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.344/
+oa:W4412945684,Understanding Cross-Domain Adaptation in Low-Resource Topic Modeling,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.298/
+oa:W4412945692,Self-Taught Agentic Long Context Understanding,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.275/
+oa:W4412945719,Enhancing Multimodal Continual Instruction Tuning with BranchLoRA,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.287/
+oa:W4412945730,SECRET: Semi-supervised Clinical Trial Document Similarity Search,2025,0,0,0.0008958299,https://aclanthology.org/2025.acl-long.264/
+oa:W4414892789,Improving Automatic Evaluation of Large Language Models (LLMs) in Biomedical Relation Extraction via LLMs-as-the-Judge,2025,0,0,0.0008958299,https://arxiv.org/abs/2506.00777
+oa:W4414892830,KG-TRACES: Enhancing Large Language Models with Knowledge Graph-constrained Trajectory Reasoning and Attribution Supervision,2025,0,0,0.0008958299,https://arxiv.org/abs/2506.00783
+oa:W4414968658,Decomposing Attention To Find Context-Sensitive Neurons,2025,0,0,0.0008958299,https://arxiv.org/abs/2510.03315
+oa:W4414973481,Training Large Language Models To Reason In Parallel With Global Forking Tokens,2025,0,0,0.0008958299,https://arxiv.org/abs/2510.05132
+oa:W4414973482,Rationale-Augmented Retrieval with Constrained LLM Re-Ranking for Task Discovery,2025,0,0,0.0008958299,https://arxiv.org/abs/2510.05131
+oa:W4415026042,Unlearning Sensitive Information in Multimodal LLMs: Benchmark and Attack-Defense Evaluation,2025,0,0,0.0008958299,https://arxiv.org/abs/2505.01456
+oa:W4415081407,Decoupling Content and Expression: Two-Dimensional Detection of AI-Generated Text,2025,0,0,0.0008958299,https://arxiv.org/abs/2503.00258
+oa:W4415081426,"Unlocking Efficient, Scalable, and Continual Knowledge Editing with Basis-Level Representation Fine-Tuning",2025,0,0,0.0008958299,https://arxiv.org/abs/2503.00306
+oa:W4415081546,How Deep is Love in LLMs' Hearts? Exploring Semantic Size in Human-like Cognition,2025,0,0,0.0008958299,https://arxiv.org/abs/2503.00330
+oa:W4415164160,LLM-Based Human-Agent Collaboration and Interaction Systems: A Survey,2025,0,0,0.0008958299,https://arxiv.org/abs/2505.00753
+oa:W4415230726,Model Misalignment and Language Change: Traces of AI-Associated Language in Unscripted Spoken English,2025,0,0,0.0008958299,https://arxiv.org/abs/2508.00238
+oa:W4415936660,Reversal Invariance in Autoregressive Language Models,2025,0,0,0.0008958299,https://arxiv.org/abs/2511.00341
+oa:W4415937520,Reasoning Trajectories for Socratic Debugging of Student Code: From Misconceptions to Contradictions and Updated Beliefs,2025,0,0,0.0008958299,https://arxiv.org/abs/2511.00371
+oa:W4415975961,GS_DravidianLangTech@2025: Women Targeted Abusive Texts Detection on Social Media,2025,0,0,0.0008958299,https://arxiv.org/abs/2504.02863
+oa:W4415975965,The Material Contracts Corpus,2025,0,0,0.0008958299,https://arxiv.org/abs/2504.02864
+oa:W4416034073,KoACD: The First Korean Adolescent Dataset for Cognitive Distortion Analysis via Role-Switching Multi-LLM Negotiation,2025,0,0,0.0008958299,https://arxiv.org/abs/2505.00367
+oa:W4416035106,Argument Summarization and its Evaluation in the Era of Large Language Models,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1797/
+oa:W4416035138,Certified Mitigation of Worst-Case LLM Copyright Infringement,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1784/
+oa:W4416035167,Breaking Agents: Compromising Autonomous LLM Agents Through Malfunction Amplification,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1771/
+oa:W4416035195,ReDepress: A Cognitive Framework for Detecting Depression Relapse from Social Media,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1758/
+oa:W4416035200,Concept-pedia: a Wide-coverage Semantically-annotated Multimodal Dataset,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1745/
+oa:W4416035222,MicroEdit: Neuron-level Knowledge Disentanglement and Localization in Lifelong Model Editing,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1719/
+oa:W4416035230,Lookahead Q-Cache: Achieving More Consistent KV Cache Eviction via Pseudo Query,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1732/
+oa:W4416035255,The Impact of Language Mixing on Bilingual LLM Reasoning,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1654/
+oa:W4416035278,From Chat Logs to Collective Insights: Aggregative Question Answering,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1667/
+oa:W4416035295,Simple Yet Effective: An Information-Theoretic Approach to Multi-LLM Uncertainty Quantification,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1551/
+oa:W4416035307,QUIDS: Query Intent Description for Exploratory Search via Dual Space Modeling,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1680/
+oa:W4416035308,DIWALI - Diversity and Inclusivity aWare cuLture specific Items for India: Dataset and Assessment of LLMs for Cultural Text Adaptation in Indian Context,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1706/
+oa:W4416035314,N-CORE: N-View Consistency Regularization for Disentangled Representation Learning in Nonverbal Vocalizations,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1693/
+oa:W4416035316,Structure-Conditional Minimum Bayes Risk Decoding,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1616/
+oa:W4416035333,PatentScore: Multi-dimensional Evaluation of LLM-Generated Patent Claims,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1564/
+oa:W4416035363,ToM-SSI: Evaluating Theory of Mind in Situated Social Interactions,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1642/
+oa:W4416035378,SQUiD: Synthesizing Relational Databases from Unstructured Text,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1629/
+oa:W4416035379,VoiceBBQ: Investigating Effect of Content and Acoustics in Social Bias of Spoken Language Model,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1461/
+oa:W4416035380,Assessing effective de-escalation of crisis conversations using transformer-based models and trend statistics,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1512/
+oa:W4416035389,RALS: Resources and Baselines for Romanian Automatic Lexical Simplification,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1603/
+oa:W4416035421,Program of Thoughts for Financial Reasoning: Leveraging Dynamic In-Context Examples and Generative Retrieval,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1577/
+oa:W4416035422,Do LLMs Encode Frame Semantics? Evidence from Frame Identification,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1499/
+oa:W4416035435,Beyond Hate Speech: NLP’s Challenges and Opportunities in Uncovering Dehumanizing Language,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1370/
+oa:W4416035449,Prior Prompt Engineering for Reinforcement Fine-Tuning,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1590/
+oa:W4416035486,VeriLocc: End-to-End Cross-Architecture Register Allocation via LLM,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1538/
+oa:W4416035501,ReasonMed: A 370K Multi-Agent Generated Dataset for Advancing Medical Reasoning,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1344/
+oa:W4416035509,SwiftKV: Fast Prefill-Optimized Inference with Knowledge-Preserving Model Transformation,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1306/
+oa:W4416035516,Lemmatization as a Classification Task: Results from Arabic across Multiple Genres,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1525/
+oa:W4416035542,Beyond A Single AI Cluster: A Survey of Decentralized LLM Training,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1486/
+oa:W4416035574,Toward Efficient Sparse Autoencoder-Guided Steering for Improved In-Context Learning in Large Language Models,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1474/
+oa:W4416035575,Enhancing Large Vision-Language Models with Ultra-Detailed Image Caption Generation,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1357/
+oa:W4416035582,Do All Autoregressive Transformers Remember Facts the Same Way? A Cross-Architecture Analysis of Recall Mechanisms,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1448/
+oa:W4416035605,Identifying and Answering Questions with False Assumptions: An Interpretable Approach,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1228/
+oa:W4416035606,How to inject knowledge efficiently? Knowledge Infusion Scaling Law for Pre-training Large Language Models,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1331/
+oa:W4416035607,Improving the Quality of Web-mined Parallel Corpora of Low-Resource Languages using Debiasing Heuristics,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1435/
+oa:W4416035609,Memory OS of AI Agent,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1318/
+oa:W4416035633,Empowering GraphRAG with Knowledge Filtering and Integration,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1293/
+oa:W4416035636,Do RAG Systems Really Suffer From Positional Bias?,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1422/
+oa:W4416035668,LLaMP: Large Language Model Made Powerful for High-fidelity Materials Knowledge Retrieval,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1280/
+oa:W4416035690,Tailoring Table Retrieval from a Field-aware Hybrid Matching Perspective,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1409/
+oa:W4416035693,Towards a Holistic and Automated Evaluation Framework for Multi-Level Comprehension of LLMs in Book-Length Contexts,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1241/
+oa:W4416035701,Type-Less yet Type-Aware Inductive Link Prediction with Pretrained Language Models,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1383/
+oa:W4416035704,RAG-Zeval: Enhancing RAG Responses Evaluator through End-to-End Reasoning and Ranking-Based Reinforcement Learning,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1267/
+oa:W4416035706,Beyond Outlining: Heterogeneous Recursive Planning for Adaptive Long-form Writing with Language Models,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1254/
+oa:W4416035714,Randomized Smoothing Meets Vision-Language Models,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1396/
+oa:W4416035754,MS-RAG: Simple and Effective Multi-Semantic Retrieval-Augmented Generation,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1151/
+oa:W4416035807,Walk and Read Less: Improving the Efficiency of Vision-and-Language Navigation via Tuning-Free Multimodal Token Pruning,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1202/
+oa:W4416035808,Does Context Matter? A Prosodic Comparison of English and Spanish in Monolingual and Multilingual Discourse Settings,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1189/
+oa:W4416035811,SPARK: Simulating the Co-evolution of Stance and Topic Dynamics in Online Discourse with LLM-based Agents,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1176/
+oa:W4416035814,Robust Adaptation of Large Multimodal Models for Retrieval Augmented Hateful Meme Detection,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1215/
+oa:W4416035826,"Massive Supervised Fine-tuning Experiments Reveal How Data, Layer, and Training Factors Shape LLM Alignment Quality",2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1138/
+oa:W4416035837,Multimodal Neural Machine Translation: A Survey of the State of the Art,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1125/
+oa:W4416035841,Linguistic and Embedding-Based Profiling of Texts Generated by Humans and Large Language Models,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1163/
+oa:W4416035940,Speaking at the Right Level: Literacy-Controlled Counterspeech Generation with RAG-RL,2025,0,0,0.0008958299,https://arxiv.org/abs/2509.01058
+oa:W4416035990,BIRD: Bronze Inscription Restoration and Dating,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1073/
+oa:W4416036000,A Dynamic Fusion Model for Consistent Crisis Response,2025,0,0,0.0008958299,https://arxiv.org/abs/2509.01053
+oa:W4416036058,Memorization or Reasoning? Exploring the Idiom Understanding of LLMs,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1099/
+oa:W4416036074,GraphKV: Breaking the Static Selection Paradigm with Graph-Based KV Cache Eviction,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1112/
+oa:W4416036102,zFLoRA: Zero-Latency Fused Low-Rank Adapters,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1086/
+oa:W4416036106,Looking Beyond Text: Reducing Language Bias in Large Vision-Language Models via Multimodal Dual-Attention and Soft-Image Guidance,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.995/
+oa:W4416036169,WildScore: Benchmarking MLLMs in-the-Wild Symbolic Music Reasoning,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.853/
+oa:W4416036173,Can LLMs simulate the same correct solutions to free-response math problems as real students?,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.827/
+oa:W4416036238,"Promote, Suppress, Iterate: How Language Models Answer One-to-Many Factual Queries",2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.815/
+oa:W4416036242,Ensembling Prompting Strategies for Zero-Shot Hierarchical Text Classification with Large Language Models,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.918/
+oa:W4416036244,Database-Augmented Query Representation for Information Retrieval,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.840/
+oa:W4416036262,Benchmark Profiling: Mechanistic Diagnosis of LLM Benchmarks,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.789/
+oa:W4416036266,VeriFact: Enhancing Long-Form Factuality Evaluation with Refined Fact Extraction and Reference Facts,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.905/
+oa:W4416036283,"Tuning Less, Prompting More: In-Context Preference Learning Pipeline for Natural Language Transformation",2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.737/
+oa:W4416036285,A Probabilistic Inference Scaling Theory for LLM Self-Correction,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.685/
+oa:W4416036324,Generator-Assistant Stepwise Rollback Framework for Large Language Model Agent,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.892/
+oa:W4416036326,Retrieval Enhanced Feedback via In-context Neural Error-book,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.711/
+oa:W4416036335,QCRD: Quality-guided Contrastive Rationale Distillation for Large Language Models,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.724/
+oa:W4416036350,DyePack: Provably Flagging Test Set Contamination in LLMs Using Backdoors,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.776/
+oa:W4416036351,BTC-SAM: Leveraging LLMs for Generation of Bias Test Cases for Sentiment Analysis Models,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.763/
+oa:W4416036381,Dovetail: A CPU/GPU Heterogeneous Speculative Decoding for LLM inference,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.879/
+oa:W4416036402,Evaluating Taxonomy Free Character Role Labeling (TF-CRL) in News Stories using Large Language Models,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.750/
+oa:W4416036408,From Capabilities to Performance: Evaluating Key Functional Properties of LLM Architectures in Penetration Testing,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.802/
+oa:W4416036422,PoseStitch-SLT: Linguistically Inspired Pose-Stitching for End-to-End Sign Language Translation,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.698/
+oa:W4416036432,Stepwise Reasoning Checkpoint Analysis: A Test Time Scaling Method to Enhance LLMs’ Reasoning,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.866/
+oa:W4416036444,Exploring the Limitations of Mamba in COPY and CoT Reasoning,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.634/
+oa:W4416036454,Decoding the Rule Book: Extracting Hidden Moderation Criteria from Reddit Communities,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1034/
+oa:W4416036460,Tool Preferences in Agentic LLMs are Unreliable,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1060/
+oa:W4416036467,Memorization \neq Understanding: Do Large Language Models Have the Ability of Scenario Cognition?,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1047/
+oa:W4416036474,Coarse-to-Fine Grounded Memory for LLM Agent Planning,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.659/
+oa:W4416036484,MR. Judge: Multimodal Reasoner as a Judge,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1021/
+oa:W4416036487,3DS: Medical Domain Adaptation of LLMs via Decomposed Difficulty-based Data Selection,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.983/
+oa:W4416036488,Sticker-TTS: Learn to Utilize Historical Experience with a Sticker-driven Test-Time Scaling Framework,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.621/
+oa:W4416036489,On the Same Wavelength? Evaluating Pragmatic Reasoning in Language Models across Broad Concepts,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1008/
+oa:W4416036491,Beyond Task-Oriented and Chitchat Dialogues: Proactive and Transition-Aware Conversational Agents,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.672/
+oa:W4416036518,TurnBack: A Geospatial Route Cognition Benchmark for Large Language Models through Reverse Route,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.440/
+oa:W4416036524,CROP: Contextual Region-Oriented Visual Token Pruning,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.492/
+oa:W4416036528,E2LLM: Encoder Elongated Large Language Models for Long-Context Understanding and Reasoning,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.970/
+oa:W4416036544,Does quantization affect models’ performance on long-context tasks?,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.479/
+oa:W4416036553,SheetDesigner: MLLM-Powered Spreadsheet Layout Generation with Rule-Based and Vision-Based Reflection,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.957/
+oa:W4416036563,LogiCoL: Logically-Informed Contrastive Learning for Set-based Dense Retrieval,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.608/
+oa:W4416036569,GATEAU: Selecting Influential Samples for Long Context Alignment,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.375/
+oa:W4416036585,Can LLMs Help You at Work? A Sandbox for Evaluating LLM Agents in Enterprise Environments,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.466/
+oa:W4416036599,Data to Defense: The Role of Curation in Aligning Large Language Models Against Safety Compromise,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.647/
+oa:W4416036606,IIET: Efficient Numerical Transformer via Implicit Iterative Euler Method,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.453/
+oa:W4416036614,Calibrating LLM Confidence by Probing Perturbed Representation Stability,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.530/
+oa:W4416036625,PRISM: Efficient Long-Range Reasoning With Short-Context LLMs,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.517/
+oa:W4416036630,Self-Critique and Refinement for Faithful Natural Language Explanations,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.427/
+oa:W4416036640,Analyzing Uncertainty of LLM-as-a-Judge: Interval Evaluations with Conformal Prediction,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.569/
+oa:W4416036647,ExeCoder: Empowering Large Language Models with Executability Representation for Code Translation,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.362/
+oa:W4416036697,RAGferee: Building Contextual Reward Models for Retrieval-Augmented Generation,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.414/
+oa:W4416036708,Polysemantic Dropout: Conformal OOD Detection for Specialized LLMs,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.595/
+oa:W4416036718,PunMemeCN: A Benchmark to Explore Vision-Language Models’ Understanding of Chinese Pun Memes,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.944/
+oa:W4416036721,R-Bind: Unified Enhancement of Attribute and Relation Binding in Text-to-Image Diffusion Models,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.349/
+oa:W4416036727,AdamS: Momentum Itself Can Be A Normalizer for LLM Pretraining and Post-training,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.543/
+oa:W4416036736,CoMMIT: Coordinated Multimodal Instruction Tuning,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.582/
+oa:W4416036746,Step-level Verifier-guided Hybrid Test-Time Scaling for Large Language Models,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.931/
+oa:W4416036787,"Good Intentions Beyond ACL: Who Does NLP for Social Good, and Where?",2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.259/
+oa:W4416036789,Measuring Chain of Thought Faithfulness by Unlearning Reasoning Steps,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.504/
+oa:W4416036796,NileChat: Towards Linguistically Diverse and Culturally Aware LLMs for Local Communities,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.556/
+oa:W4416036820,"Reasoning Model Unlearning: Forgetting Traces, Not Just Answers, While Preserving Reasoning Skills",2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.220/
+oa:W4416036824,When Audio and Text Disagree: Revealing Text Bias in Large Audio-Language Models,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.246/
+oa:W4416036850,Exploring Changes in Nation Perception with Nationality-Assigned Personas in LLMs,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.181/
+oa:W4416036854,Task-aware Contrastive Mixture of Experts for Quadruple Extraction in Conversations with Code-like Replies and Non-opinion Detection,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.207/
+oa:W4416036862,SmartBench: Is Your LLM Truly a Good Chinese Smartphone Assistant?,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.194/
+oa:W4416036903,Why Do Some Inputs Break Low-Bit LLM Quantization?,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.168/
+oa:W4416036955,UnCo: Uncertainty-Driven Collaborative Framework of Large and Small Models for Grounded Multimodal NER,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.388/
+oa:W4416036956,Tree-of-Quote Prompting Improves Factuality and Attribution in Multi-Hop and Medical Reasoning,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.285/
+oa:W4416036964,WebAgent-R1: Training Web Agents via End-to-End Multi-Turn Reinforcement Learning,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.401/
+oa:W4416036989,Cost-Optimal Grouped-Query Attention for Long-Context Modeling,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.272/
+oa:W4416036992,Learning Like Humans: Advancing LLM Reasoning Capabilities via Adaptive Difficulty Curriculum Learning and Expert-Guided Self-Reformulation,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.336/
+oa:W4416037001,Multilingual Prompting for Improving LLM Generation Diversity,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.324/
+oa:W4416037012,MAKAR: a Multi-Agent framework based Knowledge-Augmented Reasoning for Grounded Multimodal Named Entity Recognition,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.311/
+oa:W4416037019,Continuously Steering LLMs Sensitivity to Contextual Knowledge with Proxy Models,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.233/
+oa:W4416037030,Detoxifying Large Language Models via the Diversity of Toxic Samples,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.298/
+oa:W4416037066,MedHallu: A Comprehensive Benchmark for Detecting Medical Hallucinations in Large Language Models,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.143/
+oa:W4416037082,We Politely Insist: Your LLM Must Learn the Persian Art of Taarof,2025,0,0,0.0008958299,https://arxiv.org/abs/2509.01035
+oa:W4416037087,WebInject: Prompt Injection Attack to Web Agents,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.104/
+oa:W4416037097,On Relation-Specific Neurons in Large Language Models,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.52/
+oa:W4416037100,Improving Informally Romanized Language Identification,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.117/
+oa:W4416037104,Culture Cartography: Mapping the Landscape of Cultural Knowledge,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.91/
+oa:W4416037105,LingGym: How Far Are LLMs from Thinking Like Field Linguists?,2025,0,0,0.0008958299,https://arxiv.org/abs/2511.00343
+oa:W4416037126,"Code to Think, Think to Code: A Survey on Code-Enhanced Reasoning and Reasoning-Driven Code Intelligence in LLMs",2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.130/
+oa:W4416037128,Image Embedding Sampling Method for Diverse Captioning,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.156/
+oa:W4416037142,CondenseLM: LLMs-driven Text Dataset Condensation via Reward Matching,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.65/
+oa:W4416037144,POSITION BIAS MITIGATES POSITION BIAS: Mitigate Position Bias Through Inter-Position Knowledge Distillation,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.78/
+oa:W4416037146,JI^2S: Joint Influence‐Aware Instruction Data Selection for Efficient Fine‐Tuning,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.26/
+oa:W4416037221,Fingerprinting LLMs through Survey Item Factor Correlation: A Case Study on Humor Style Questionnaire,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.13/
+oa:W4416037267,Towards Automated Error Discovery: A Study in Conversational AI,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.1/
+oa:W4416037308,TACO: Enhancing Multimodal In-context Learning via Task Mapping-Guided Sequence Configuration,2025,0,0,0.0008958299,https://aclanthology.org/2025.emnlp-main.39/
+oa:W4416037665,Assessing Large Language Models on Islamic Legal Reasoning: Evidence from Inheritance Law Evaluation,2025,0,0,0.0008958299,https://arxiv.org/abs/2509.01081
+oa:W4416339372,Cognitively-Inspired Episodic Memory Architectures for Accurate and Efficient Character AI,2025,0,0,0.0008958299,https://arxiv.org/abs/2511.10652
+oa:W4416368271,KnowledgeSmith: Uncovering Knowledge Updating in LLMs with Model Editing and Unlearning,2025,0,0,0.0008958299,https://arxiv.org/abs/2510.02392
+oa:W4416548607,Enhancing Trustworthy Clinical Diagnosis Decision-Making in Large Language Models via Etiology-Aware Attention Supervision,2025,0,0,0.0008958299,https://arxiv.org/abs/2508.00285
+oa:W4416548701,Systematic Evaluation of Optimization Techniques for Long-Context Language Models,2025,0,0,0.0008958299,https://arxiv.org/abs/2508.00305
+oa:W4416548741,Improving Multimodal Contrastive Learning of Sentence Embeddings with Object-Phrase Alignment,2025,0,0,0.0008958299,https://arxiv.org/abs/2508.00332
+oa:W4416548812,Lucy: edgerunning agentic web search on mobile with machine generated task vectors,2025,0,0,0.0008958299,https://arxiv.org/abs/2508.00360
+oa:W4416686892,Privacy-Preserving Reasoning with Knowledge-Distilled Parametric Retrieval Augmented Generation,2025,0,0,0.0008958299,https://arxiv.org/abs/2509.01088
+oa:W4416686893,A Paradigm Gap in Urdu,2025,0,0,0.0008958299,https://arxiv.org/abs/2509.01084
+oa:W4416875783,"Gregorian melody, modality, and memory: Segmenting chant with Bayesian nonparametrics",2025,0,0,0.0008958299,https://arxiv.org/abs/2507.00380
+oa:W4416878731,Pitfalls of Evaluating Language Models with Open Benchmarks,2025,0,0,0.0008958299,https://arxiv.org/abs/2507.00460
+oa:W4416958849,DrawingBench: Evaluating Spatial Reasoning and UI Interaction Capabilities of Large Language Models through Mouse-Based Drawing Tasks,2025,0,0,0.0008958299,https://arxiv.org/abs/2512.01174
+oa:W4416959352,Conveying Imagistic Thinking in Traditional Chinese Medicine Translation: A Prompt Engineering and LLM-Based Evaluation Framework,2025,0,0,0.0008958299,https://arxiv.org/abs/2512.01198
+oa:W4416959395,Sentiment Analysis and Emotion Classification using Machine Learning Techniques for Nagamese Language -- A Low-resource Language,2025,0,0,0.0008958299,https://arxiv.org/abs/2512.01256
+oa:W4416959427,Generalist Large Language Models Outperform Clinical Tools on Medical Benchmarks,2025,0,0,0.0008958299,https://arxiv.org/abs/2512.01191
+oa:W4416959446,TempPerturb-Eval: On the Joint Effects of Internal Temperature and External Perturbations in RAG Robustness,2025,0,0,0.0008958299,https://arxiv.org/abs/2512.01183
+oa:W4416959630,SUPERChem: A Multimodal Reasoning Benchmark in Chemistry,2025,0,0,0.0008958299,https://arxiv.org/abs/2512.01274
+oa:W4417114147,Understanding and Mitigating Cross-lingual Privacy Leakage via Language-specific and Universal Privacy Neurons,2025,0,0,0.0008958299,https://arxiv.org/abs/2506.00759
+oa:W4417137540,VNJPTranslate: A comprehensive pipeline for Vietnamese-Japanese translation,2025,0,0,0.0008958299,https://arxiv.org/abs/2504.00339
+oa:W4417224968,Detecting and Mitigating Bias in LLMs through Knowledge Graph-Augmented Training,2025,0,0,0.0008958299,https://arxiv.org/abs/2504.00310
+oa:W4417225278,Effect-driven interpretation: Functors for natural language composition,2025,0,0,0.0008958299,https://arxiv.org/abs/2504.00316
+oa:W4417226603,When Persuasion Overrides Truth in Multi-Agent LLM Debates: Introducing a Confidence-Weighted Persuasion Override Rate (CW-POR),2025,0,0,0.0008958299,https://arxiv.org/abs/2504.00374
+oa:W4417504446,Data Analysis and Performance Evaluation of Simulation Deduction Based on LLMs,2025,0,0,0.0008958299,https://arxiv.org/abs/2511.10651
+oa:W6885087958,AXOLOTL: Fairness through Assisted Self-Debiasing of Large Language Model Outputs,2024,0,0,0.0008958299,https://arxiv.org/abs/2403.00198
+oa:W6891979741,CSE-SFP: Enabling Unsupervised Sentence Representation Learning via a Single Forward Pass,2025,0,0,0.0008958299,https://arxiv.org/abs/2505.00389
+oa:W6910401918,More of the Same: Persistent Representational Harms Under Increased Representation,2025,0,0,0.0008958299,https://arxiv.org/abs/2503.00333
+oa:W6910438939,PilotRL: Training Language Model Agents via Global Planning-Guided Progressive Reinforcement Learning,2025,0,0,0.0008958299,https://arxiv.org/abs/2508.00344
+oa:W6911785304,Objective Metrics for Evaluating Large Language Models Using External Data Sources,2025,0,0,0.0008958299,https://arxiv.org/abs/2508.08277
+oa:W6929505769,RARE: Retrieval-Aware Robustness Evaluation for Retrieval-Augmented Generation Systems,2025,0,0,0.0008958299,https://arxiv.org/abs/2506.00789
+oa:W6929867799,How Can I Improve? Using GPT to Highlight the Desired and Undesired Parts of Open-ended Responses,2024,0,0,0.0008958299,https://arxiv.org/abs/2405.00291
+oa:W6948170943,Improving the Distributional Alignment of LLMs using Supervision,2025,0,0,0.0008958299,https://arxiv.org/abs/2507.00439
+oa:W6948221416,"Cross-linguistic disagreement as a conflict of semantic alignment norms in multilingual AI~Linguistic Diversity as a Problem for Philosophy, Cognitive Science, and AI~",2025,0,0,0.0008958299,https://arxiv.org/abs/2503.04792
+oa:W6948291165,Robust Multi-Objective Preference Alignment with Online DPO,2025,0,0,0.0008958299,https://arxiv.org/abs/2503.00295
+oa:W6948507715,"Consistency in Language Models: Current Landscape, Challenges, and Future Directions",2025,0,0,0.0008958299,https://arxiv.org/abs/2505.00268
+oa:W6948690374,"Enhancing AI-Driven Education: Integrating Cognitive Frameworks, Linguistic Feedback Analysis, and Ethical Considerations for Improved Content Generation",2025,0,0,0.0008958299,https://arxiv.org/abs/2505.00339
+oa:W6966750942,Automatic Authorship Attribution in the Work of Tirso de Molina,2023,0,0,0.0008958299,https://arxiv.org/abs/2304.00363
+oa:W6967165415,Enriching the Korean Learner Corpus with Multi-reference Annotations and Rubric-Based Scoring,2025,0,0,0.0008958299,https://arxiv.org/abs/2505.00261
+oa:W7084387338,Enhancing Rating Prediction with Off-the-Shelf LLMs Using In-Context User Reviews,2025,0,0,0.0008958299,https://arxiv.org/abs/2510.00449
+oa:W7084411487,TokMem: One-Token Procedural Memory for Large Language Models,2025,0,0,0.0008958299,https://arxiv.org/abs/2510.00444
+oa:W7103380445,Plug-and-Play Policy Planner for Large Language Model Powered Dialogue Agents,2023,0,0,0.0008958299,https://arxiv.org/abs/2311.00262
+oa:W7117152659,KVReviver: Reversible KV Cache Compression with Sketch-Based Token Reconstruction,2025,0,0,0.0008958299,https://arxiv.org/abs/2512.17917
+oa:W7125916535,LongCodeZip: Compress Long Context for Code Language Models,2025,0,3,0.0008958299,https://arxiv.org/abs/2510.00446
+oa:W7125966513,Cross-Lingual SynthDocs: A Large-Scale Synthetic Corpus for Any to Arabic OCR and Document Understanding,2025,0,0,0.0008958299,https://arxiv.org/abs/2511.04699
+oa:W7131623740,Causal Prompting for Implicit Sentiment Analysis with Large Language Models,2025,0,0,0.0008958299,https://arxiv.org/abs/2507.00389
+oa:W7131893699,PSYDIAL: Personality-based Synthetic Dialogue Generation using Large Language Models,2024,0,0,0.0008958299,https://arxiv.org/abs/2404.00930
+oa:W7133206970,Second Thoughts are Best: Learning to Re-Align With Human Values from Text Edits,2023,0,0,0.0008958299,https://arxiv.org/abs/2301.00355
+oa:W7133207755,Preference-grounded Token-level Guidance for Language Model Fine-tuning,2023,0,0,0.0008958299,https://arxiv.org/abs/2306.00398
+oa:W7133217386,Self-Evaluation Guided Beam Search for Reasoning,2023,0,0,0.0008958299,https://arxiv.org/abs/2305.00633
+oa:W7134191312,multiMentalRoBERTa: A Fine-tuned Multiclass Classifier for Mental Health Disorder,2025,0,0,0.0008958299,https://arxiv.org/abs/2511.04698
+oa:W7148616372,Serialized Output Prompting for Large Language Model-based Multi-Talker Speech Recognition,2025,0,0,0.0008958299,https://arxiv.org/abs/2509.04488

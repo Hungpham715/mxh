@@ -7,7 +7,9 @@ top and never invent meaning:
    emitted a concrete graph intent AND the entity mentions that intent needs (or an entity-free
    intent like network_top) yet also said route=clarify with nothing missing, the clarify label
    contradicts the rest of the same object, so we trust the concrete signal.
-2. `_rules_fallback`: a narrow net for *entity-free* routing only (conversation meta-questions,
+2. `reconcile_catalog_relation_cues`: resolves a small set of explicit natural-language
+   relation contracts only after exact catalog entities and their arity are known.
+3. `_rules_fallback`: a narrow net for *entity-free* routing only (conversation meta-questions,
    off-domain refusals, network-wide ranking). It never fabricates entities; entity-bearing
    questions the base model fails to extract stay failures and are reported honestly.
 """
@@ -82,17 +84,29 @@ INTENT_ENTITY_REQUIREMENTS: dict[IntentName, tuple[str, int]] = {
 }
 
 INTENT_DESCRIPTIONS: dict[IntentName, str] = {
-    IntentName.AUTHOR_PAPERS: "các bài báo/công bố do một tác giả viết",
+    IntentName.AUTHOR_PAPERS: (
+        "các bài báo/công bố do một tác giả viết; vẫn chọn intent này khi câu hỏi yêu cầu "
+        "danh sách bài kèm cơ quan/affiliation"
+    ),
     IntentName.COAUTHORS: "những người đồng tác giả của một tác giả",
-    IntentName.SHARED_PAPERS: "bài báo chung của hai tác giả",
-    IntentName.AUTHOR_AFFILIATIONS: "cơ quan/tổ chức/affiliation của một tác giả theo bài báo",
-    IntentName.COAUTHOR_AFFILIATIONS: "cơ quan của các đồng tác giả của một tác giả",
+    IntentName.SHARED_PAPERS: (
+        "chỉ các bài báo trực tiếp có cả hai tác giả; không dùng cho quan hệ gián tiếp, "
+        "cầu nối, hoặc câu hỏi qua ai"
+    ),
+    IntentName.AUTHOR_AFFILIATIONS: (
+        "chỉ cơ quan/tổ chức của chính tác giả được nêu, không phải cơ quan của cộng sự và "
+        "không phải hồ sơ gồm cả danh sách bài"
+    ),
+    IntentName.COAUTHOR_AFFILIATIONS: ("cơ quan của những người đã cộng tác/viết bài cùng tác giả được nêu"),
     IntentName.PAPER_AUTHORS: "danh sách tác giả đã viết một bài báo",
     IntentName.TOPIC_PAPERS: "các bài báo thuộc một chủ đề",
     IntentName.PAPER_VENUE: "venue nơi một bài báo xuất hiện",
     IntentName.PAPER_CITATIONS: "trích dẫn đi/đến của một bài báo",
     IntentName.ORG_COLLABORATIONS: "các tổ chức khác hợp tác với một tổ chức",
-    IntentName.AUTHOR_PATH: "đường đồng tác giả giữa hai tác giả",
+    IntentName.AUTHOR_PATH: (
+        "chuỗi tác giả ngắn nhất nối hai tác giả qua một hoặc nhiều cạnh; dùng cho quan hệ "
+        "gián tiếp, cầu nối, nối qua ai, liên hệ qua ai"
+    ),
     IntentName.NETWORK_TOP: "network-wide author ranking without a named entity",
     IntentName.PAPER_METHODS: "các phương pháp được trích xuất từ một bài báo",
     IntentName.METHOD_PAPERS: "các bài báo sử dụng một phương pháp",
@@ -109,7 +123,10 @@ ENTITY_FREE_INTENTS = {IntentName.NETWORK_TOP, IntentName.METHOD_TRENDS}
 
 def grounding_form(value: str) -> str:
     """Diacritic-/case-insensitive text used to check that a mention is a verbatim input span."""
-    decomposed = unicodedata.normalize("NFKD", value)
+    # Unicode decomposition removes Vietnamese tone marks but does not transliterate đ/Đ;
+    # without this explicit mapping, phrases such as "được nối" become "uoc noi" and lose
+    # their first consonant during the ASCII-only cleanup below.
+    decomposed = unicodedata.normalize("NFKD", value.replace("đ", "d").replace("Đ", "D"))
     without_accents = "".join(char for char in decomposed if not unicodedata.combining(char))
     return re.sub(r"[^a-z0-9]+", " ", without_accents.casefold()).strip()
 
@@ -220,7 +237,13 @@ class IntentParser:
                     "written by two named authors; author_path returns a chain/path connecting two "
                     "authors through coauthor edges. paper_authors returns people who wrote a "
                     "paper; paper_venue returns its venue; paper_citations returns cited/citing "
-                    "papers. org_collaborations returns partner institutions. Return only JSON: "
+                    "papers. org_collaborations returns partner institutions. In natural "
+                    "Vietnamese, 'gián tiếp', 'qua ai', 'cầu nối', 'người nối', and 'được "
+                    "nối/kết nối' mean author_path, never shared_papers. 'Cơ quan của đồng tác "
+                    "giả/cộng sự/người viết cùng' means coauthor_affiliations. A request for "
+                    "papers/publications plus institutions still has primary intent author_papers; "
+                    "author_affiliations is only for institutions of the named author without a "
+                    "paper list. Return only JSON: "
                     '{"intent":"one allowed key"}. Generic examples: '
                     '"Theo bằng chứng trên bài, Alice khai báo các cơ quan nào?" => '
                     '{"intent":"author_affiliations"}; '
@@ -358,7 +381,13 @@ class IntentParser:
                 "content": (
                     "TASK=RELATION_TIE_BREAK. Choose which candidate relationship directly "
                     "answers the QUESTION. Choose by the values the user wants returned, not by "
-                    'the named entity type. Return JSON only: {"choice":"A"} or {"choice":"B"}.'
+                    "the named entity type. Natural Vietnamese cues are decisive: 'gián tiếp', "
+                    "'qua ai', 'cầu nối', 'người nối', and 'được nối/kết nối' ask for author_path; "
+                    "'bài chung/công trình có cả hai' asks for shared_papers; 'cơ quan của đồng "
+                    "tác giả/cộng sự/người từng viết cùng' asks for coauthor_affiliations; a "
+                    "request for papers/publications plus their institutions asks for "
+                    "author_papers, not author_affiliations. Return JSON only: "
+                    '{"choice":"A"} or {"choice":"B"}.'
                 ),
             },
             {
@@ -423,6 +452,91 @@ class IntentParser:
         if isinstance(requested, list) and "affiliations" in requested:
             fields.append("affiliations")
         return list(dict.fromkeys(fields)), 1
+
+    @staticmethod
+    def reconcile_catalog_relation_cues(
+        question: str,
+        intent: QueryIntent,
+        catalog_mentions: list[EntityMention],
+    ) -> QueryIntent:
+        """Reconcile explicit relation wording against exact catalog entities.
+
+        This layer is intentionally narrow: it cannot create an entity, and it only handles
+        relation phrases whose requested return type is explicit in natural Vietnamese. It
+        protects the 0.6B router from repeatedly confusing path vs shared-paper and named-author
+        vs coauthor affiliation questions.
+        """
+        normalized = grounding_form(question)
+        authors = [mention for mention in catalog_mentions if mention.type == "Author"]
+        papers = [mention for mention in catalog_mentions if mention.type == "Paper"]
+        target: IntentName | None = None
+        requested_fields = list(intent.requested_fields)
+
+        path_markers = (
+            "gian tiep",
+            "qua ai",
+            "cau noi",
+            "nguoi noi",
+            "duoc noi",
+            "duoc ket noi",
+            "lien he voi",
+        )
+        affiliation_markers = ("co quan", "to chuc", "affiliation", "truong dai hoc")
+        coauthor_markers = (
+            "dong tac gia",
+            "cong su",
+            "nguoi tung viet",
+            "viet bai cung",
+            "lam viec cung",
+            "cong tac voi nhung nguoi",
+        )
+        publication_markers = ("bai", "cong trinh", "cong bo", "ho so cong bo")
+
+        if len(authors) >= 2 and any(marker in normalized for marker in path_markers):
+            target = IntentName.AUTHOR_PATH
+        elif len(authors) >= 2 and any(
+            marker in normalized for marker in ("bai chung", "cong trinh nao co ca")
+        ):
+            target = IntentName.SHARED_PAPERS
+        elif len(authors) >= 1:
+            asks_affiliations = any(marker in normalized for marker in affiliation_markers)
+            asks_about_coauthors = any(marker in normalized for marker in coauthor_markers)
+            asks_publications = any(marker in normalized for marker in publication_markers)
+            if asks_affiliations and asks_about_coauthors:
+                target = IntentName.COAUTHOR_AFFILIATIONS
+            elif asks_affiliations and asks_publications:
+                target = IntentName.AUTHOR_PAPERS
+                requested_fields.append("affiliations")
+            elif any(
+                marker in normalized
+                for marker in ("viet bai cung nhung ai", "dong tac gia cua", "cung nhung ai")
+            ):
+                target = IntentName.COAUTHORS
+        elif len(papers) == 1 and any(
+            marker in normalized
+            for marker in ("do ai viet", "do nhung ai viet", "tac gia cua", "danh sach tac gia")
+        ):
+            target = IntentName.PAPER_AUTHORS
+
+        if target is None:
+            return intent
+        required = INTENT_ENTITY_REQUIREMENTS.get(target)
+        if required is None:
+            return intent
+        label, count = required
+        trusted = [mention for mention in catalog_mentions if mention.type == label]
+        if len(trusted) < count:
+            return intent
+        return intent.model_copy(
+            update={
+                "route": RouteName.GRAPH_QA,
+                "intent": target,
+                "entities": trusted[:count],
+                "requested_fields": list(dict.fromkeys(requested_fields)),
+                "missing_fields": [],
+                "unsupported": False,
+            }
+        )
 
     @staticmethod
     def _entity_contract_error(intent: QueryIntent) -> str | None:

@@ -1,13 +1,25 @@
 import networkx as nx
-from src.analysis import knowledge_graph, metrics, subnetworks
+import pytest
+
+from src.analysis import knowledge_graph, metrics, paper_citations, subnetworks
 from src.evaluation.score import score_rows, wilson
 
 
 def _g():
-    authors = [{"id": f"a{i}", "name": f"A{i}", "identity_status": "verified"} for i in range(8)]
-    edges = [("a0", "a1", ["p1"]), ("a1", "a2", ["p1", "p2"]), ("a0", "a2", ["p1"]), ("a2", "a3", ["p3"]),
-             ("a5", "a6", ["p4"])]
-    return metrics.build_projection(authors, [{"from": a, "to": b, "evidence_paper_ids": p} for a, b, p in edges])
+    authors = [
+        {"id": f"a{i}", "name": f"A{i}", "identity_status": "verified"}
+        for i in range(8)
+    ]
+    edges = [
+        ("a0", "a1", ["p1"]),
+        ("a1", "a2", ["p1", "p2"]),
+        ("a0", "a2", ["p1"]),
+        ("a2", "a3", ["p3"]),
+        ("a5", "a6", ["p4"]),
+    ]
+    return metrics.build_projection(
+        authors, [{"from": a, "to": b, "evidence_paper_ids": p} for a, b, p in edges]
+    )
 
 
 def test_projection_and_stats_disconnected():
@@ -16,6 +28,76 @@ def test_projection_and_stats_disconnected():
     assert s["authors_total"] == 8 and s["edges"] == 5
     assert s["isolates"] == 2 and s["connected_components"] == 4 and s["lcc_size"] == 4
     assert g["a1"]["a2"]["weight"] == 2
+
+
+def test_paper_citation_pagerank_is_directed_and_ranks_cited_paper(tmp_path):
+    papers = [
+        {
+            "id": f"p{i}",
+            "title": f"Paper {i}",
+            "year": 2025,
+            "source_url": f"https://example.test/p{i}",
+        }
+        for i in range(1, 6)
+    ]
+    citations = [
+        {"from": "p1", "to": "p4"},
+        {"from": "p2", "to": "p4"},
+        {"from": "p3", "to": "p4"},
+    ]
+    result, rows = paper_citations.analyze(papers, citations)
+
+    assert result["status"] == "computed"
+    assert result["projection"].startswith("Paper-CITES-Paper")
+    assert result["stats"] == {
+        "papers_total": 5,
+        "citation_edges": 3,
+        "papers_with_incoming_citations": 1,
+        "papers_with_outgoing_citations": 3,
+        "isolates": 1,
+        "weakly_connected_components": 2,
+    }
+    assert result["top10_pagerank"][0]["paper_id"] == "p4"
+    assert result["top10_pagerank"][0]["citing_paper_ids"] == ["p1", "p2", "p3"]
+    assert result["edges"] == [
+        {"source": "p1", "target": "p4"},
+        {"source": "p2", "target": "p4"},
+        {"source": "p3", "target": "p4"},
+    ]
+    assert abs(sum(row["pagerank"] for row in rows) - 1.0) < 1e-8
+
+    author_papers = paper_citations.build_author_paper_index(
+        papers,
+        [
+            {"from": "a1", "to": "p1"},
+            {"from": "a1", "to": "p2"},
+            {"from": "a1", "to": "p1"},
+        ],
+    )
+    paper_citations.write_outputs(tmp_path, result, rows, author_papers)
+    assert (tmp_path / "paper_citation_network.json").is_file()
+    assert (tmp_path / "author_papers.json").is_file()
+    assert [paper["paper_id"] for paper in author_papers["authors"]["a1"]] == [
+        "p1",
+        "p2",
+    ]
+    header = (
+        (tmp_path / "paper_metrics.csv").read_text(encoding="utf-8").splitlines()[0]
+    )
+    assert header == "paper_id,title,year,in_degree,out_degree,pagerank,source_url"
+
+
+def test_paper_citation_pagerank_rejects_unknown_paper():
+    papers = [
+        {
+            "id": "p1",
+            "title": "Paper 1",
+            "year": 2025,
+            "source_url": "https://example.test/p1",
+        }
+    ]
+    with pytest.raises(ValueError, match="unknown paper"):
+        paper_citations.analyze(papers, [{"from": "p1", "to": "missing"}])
 
 
 def test_path_evidence():
@@ -111,7 +193,10 @@ def test_whole_network_distance_handles_disconnected_pairs():
 
 
 def test_subnetwork_sensitivity_uses_corpus_slices():
-    authors = [{"id": f"a{i}", "name": f"A{i}", "identity_status": "verified"} for i in range(4)]
+    authors = [
+        {"id": f"a{i}", "name": f"A{i}", "identity_status": "verified"}
+        for i in range(4)
+    ]
     rows = {
         "authors.jsonl": authors,
         "papers.jsonl": [
@@ -120,18 +205,24 @@ def test_subnetwork_sensitivity_uses_corpus_slices():
         ],
         "venues.jsonl": [{"id": "v1", "name": "Venue One"}],
         "paper_authors.jsonl": [
-            {"paper_id": "p1", "author_id": "a0"}, {"paper_id": "p1", "author_id": "a1"},
-            {"paper_id": "p2", "author_id": "a1"}, {"paper_id": "p2", "author_id": "a2"},
+            {"paper_id": "p1", "author_id": "a0"},
+            {"paper_id": "p1", "author_id": "a1"},
+            {"paper_id": "p2", "author_id": "a1"},
+            {"paper_id": "p2", "author_id": "a2"},
         ],
         "paper_topics.jsonl": [
-            {"paper_id": "p1", "topic_id": "qa"}, {"paper_id": "p2", "topic_id": "qa"},
+            {"paper_id": "p1", "topic_id": "qa"},
+            {"paper_id": "p2", "topic_id": "qa"},
         ],
     }
     result = subnetworks.analyze_subnetworks(rows, _g(), n_random=1, min_papers=1)
     assert result["schema_version"] == "small-world-sensitivity-v1"
     assert result["whole_network_fragmentation"]["authors_outside_lcc"] == 4
     assert {(row["dimension"], row["key"]) for row in result["slices"]} == {
-        ("year", "2024"), ("year", "2025"), ("venue", "v1"), ("topic", "qa")
+        ("year", "2024"),
+        ("year", "2025"),
+        ("venue", "v1"),
+        ("topic", "qa"),
     }
     venue = next(row for row in result["slices"] if row["dimension"] == "venue")
     assert venue["papers"] == 2 and venue["stats"]["edges"] == 2
@@ -145,17 +236,32 @@ def test_wilson():
 
 
 def test_weighted_micro_not_raw_ratio():
-    rows = ([{"type": "CITES", "label": "correct", "graph_count_type": 900}] * 20 +
-            [{"type": "APPEARS_IN", "label": "correct", "graph_count_type": 100}] * 10 +
-            [{"type": "APPEARS_IN", "label": "incorrect", "error_reason": "derivation", "graph_count_type": 100}] * 10)
+    rows = (
+        [{"type": "CITES", "label": "correct", "graph_count_type": 900}] * 20
+        + [{"type": "APPEARS_IN", "label": "correct", "graph_count_type": 100}] * 10
+        + [
+            {
+                "type": "APPEARS_IN",
+                "label": "incorrect",
+                "error_reason": "derivation",
+                "graph_count_type": 100,
+            }
+        ]
+        * 10
+    )
     s = score_rows(rows)
     assert s["per_type"]["APPEARS_IN"]["precision"] == 0.5
-    assert s["micro_precision_weighted"] == 0.95          # 0.9*1 + 0.1*0.5
+    assert s["micro_precision_weighted"] == 0.95  # 0.9*1 + 0.1*0.5
     assert abs(30 / 40 - s["micro_precision_weighted"]) > 0.1
 
 
 def test_unverifiable_counts_as_not_correct():
-    rows = [{"type": "CITES", "label": "correct", "graph_count_type": 10}] * 9 + \
-           [{"type": "CITES", "label": "unverifiable", "graph_count_type": 10}]
+    rows = [{"type": "CITES", "label": "correct", "graph_count_type": 10}] * 9 + [
+        {"type": "CITES", "label": "unverifiable", "graph_count_type": 10}
+    ]
     s = score_rows(rows)["per_type"]["CITES"]
-    assert s["precision"] == 0.9 and s["unverifiable"] == 1 and s["precision_excluding_unverifiable"] == 1.0
+    assert (
+        s["precision"] == 0.9
+        and s["unverifiable"] == 1
+        and s["precision_excluding_unverifiable"] == 1.0
+    )

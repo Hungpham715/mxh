@@ -170,6 +170,8 @@ async def evaluate(args) -> tuple[dict, list[dict]]:
                 "case_id": case.case_id,
                 "question": case.question,
                 "template_id": case.template_id,
+                "interaction_class": case.provenance.get("interaction_class"),
+                "hop_type": case.provenance.get("hop_type"),
                 "prediction": prediction,
                 "expected_status": case.expected_status,
                 "expected_route": case.expected_route,
@@ -177,6 +179,7 @@ async def evaluate(args) -> tuple[dict, list[dict]]:
                 "expected_entity_mentions": [mention.model_dump() for mention in case.entity_mentions],
                 "expected_entity_ids": case.expected_query.entity_ids,
                 "expected_paper_ids": case.expected_citations.paper_ids,
+                "expected_object_ids": case.expected_facts.object_ids,
                 "expected_source_urls": case.expected_citations.source_urls,
                 "expected_answer": expected_answer,
                 "predicted_paper_ids": predicted_paper_ids,
@@ -216,6 +219,10 @@ async def evaluate(args) -> tuple[dict, list[dict]]:
         "graph_snapshot": cases[0].snapshot_version if cases else "empty",
         "run_timestamp": datetime.now(UTC).isoformat(),
         "model_identity": collect_model_identity(settings),
+        "hop_metric_definition": (
+            "Micro answer-token Accuracy_Jaccard=TP/(TP+FP+FN), Precision, Recall, and F1 "
+            "computed separately for single_hop, explicit_multi_hop, and implicit_multi_hop."
+        ),
         "metrics": metrics,
     }
     return summary, rows
@@ -238,7 +245,7 @@ def write_report(output_dir: Path, summary: dict, rows: list[dict]) -> None:
     )
     write_dicts(output_dir / "predictions.jsonl", rows)
     with (output_dir / "summary.csv").open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.writer(handle)
+        writer = csv.writer(handle, lineterminator="\n")
         writer.writerow(["metric", "value"])
         for key, value in summary["metrics"].items():
             writer.writerow([key, value])
@@ -246,6 +253,8 @@ def write_report(output_dir: Path, summary: dict, rows: list[dict]) -> None:
         f"# {summary['banner']}",
         "",
         f"Model: {summary['model_identity']}",
+        "",
+        f"Hop metrics: {summary['hop_metric_definition']}",
         "",
         "| Metric | Value |",
         "|---|---:|",

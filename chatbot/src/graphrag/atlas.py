@@ -23,7 +23,13 @@ def _read_json(path: Path) -> dict[str, Any]:
     return value
 
 
-def load_atlas_snapshot(data_dir: Path, *, max_nodes: int = 140, max_edges: int = 500) -> dict[str, Any]:
+def load_atlas_snapshot(
+    data_dir: Path,
+    *,
+    max_nodes: int = 140,
+    max_edges: int = 500,
+    max_paper_nodes: int = 120,
+) -> dict[str, Any]:
     """Build a bounded interactive network from real, versioned offline outputs."""
     required = {
         "counts": data_dir / "graph_counts.json",
@@ -31,6 +37,9 @@ def load_atlas_snapshot(data_dir: Path, *, max_nodes: int = 140, max_edges: int 
         "metrics": data_dir / "author_metrics.csv",
         "edges": data_dir / "author_projection_edges.csv",
         "small_world": data_dir / "small_world.json",
+        "author_papers": data_dir / "author_papers.json",
+        "paper_network": data_dir / "paper_citation_network.json",
+        "paper_metrics": data_dir / "paper_metrics.csv",
     }
     missing = [path.name for path in required.values() if not path.is_file()]
     if missing:
@@ -39,12 +48,17 @@ def load_atlas_snapshot(data_dir: Path, *, max_nodes: int = 140, max_edges: int 
     counts = _read_json(required["counts"])
     network = _read_json(required["network"])
     small_world = _read_json(required["small_world"])
+    author_papers = _read_json(required["author_papers"])
+    paper_network = _read_json(required["paper_network"])
     sensitivity_path = data_dir / "small_world_subnetworks.json"
     sensitivity = _read_json(sensitivity_path) if sensitivity_path.is_file() else None
 
     with open(required["metrics"], encoding="utf-8", newline="") as handle:
         metric_rows = list(csv.DictReader(handle))
     metrics_by_id = {row["author_id"]: row for row in metric_rows}
+    papers_by_author = author_papers.get("authors")
+    if not isinstance(papers_by_author, dict):
+        raise AtlasSnapshotError("author_papers.json must contain an authors object")
     ranked = sorted(metric_rows, key=lambda row: (-float(row["pagerank"]), row["author_id"]))
     selected = {row["author_id"] for row in ranked[:60]}
 
@@ -89,6 +103,7 @@ def load_atlas_snapshot(data_dir: Path, *, max_nodes: int = 140, max_edges: int 
                 "pagerank": float(row["pagerank"]),
                 "community": int(row["community"]) if row["community"] else None,
                 "core_number": int(row["core_number"]),
+                "papers": papers_by_author.get(node_id, []),
             }
         )
     graph_edges = [
@@ -100,6 +115,60 @@ def load_atlas_snapshot(data_dir: Path, *, max_nodes: int = 140, max_edges: int 
             "evidence_paper_ids": [value for value in row["paper_ids"].split("|") if value],
         }
         for row in edges
+    ]
+
+    with open(required["paper_metrics"], encoding="utf-8", newline="") as handle:
+        paper_metric_rows = list(csv.DictReader(handle))
+    paper_metrics_by_id = {row["paper_id"]: row for row in paper_metric_rows}
+    raw_paper_edges = paper_network.get("edges")
+    if not isinstance(raw_paper_edges, list):
+        raise AtlasSnapshotError("paper_citation_network.json must contain an edges array")
+    paper_edge_pairs = [
+        (str(edge.get("source", "")), str(edge.get("target", "")))
+        for edge in raw_paper_edges
+        if isinstance(edge, dict)
+    ]
+    connected_paper_ids = {
+        paper_id for pair in paper_edge_pairs for paper_id in pair if paper_id in paper_metrics_by_id
+    }
+    top_paper_ids = {
+        str(row.get("paper_id"))
+        for row in paper_network.get("top10_pagerank", [])
+        if isinstance(row, dict) and str(row.get("paper_id")) in paper_metrics_by_id
+    }
+    selected_paper_ids = connected_paper_ids | top_paper_ids
+    selected_paper_ids = set(
+        sorted(
+            selected_paper_ids,
+            key=lambda paper_id: (
+                -float(paper_metrics_by_id[paper_id]["pagerank"]),
+                paper_id,
+            ),
+        )[:max_paper_nodes]
+    )
+    paper_nodes = [
+        {
+            "id": paper_id,
+            "title": paper_metrics_by_id[paper_id]["title"],
+            "year": int(paper_metrics_by_id[paper_id]["year"]),
+            "in_degree": int(paper_metrics_by_id[paper_id]["in_degree"]),
+            "out_degree": int(paper_metrics_by_id[paper_id]["out_degree"]),
+            "pagerank": float(paper_metrics_by_id[paper_id]["pagerank"]),
+            "source_url": paper_metrics_by_id[paper_id]["source_url"],
+        }
+        for paper_id in sorted(
+            selected_paper_ids,
+            key=lambda value: (-float(paper_metrics_by_id[value]["pagerank"]), value),
+        )
+    ]
+    paper_edges = [
+        {
+            "id": f"{source}::{target}",
+            "source": source,
+            "target": target,
+        }
+        for source, target in paper_edge_pairs
+        if source in selected_paper_ids and target in selected_paper_ids
     ]
 
     return {
@@ -122,5 +191,14 @@ def load_atlas_snapshot(data_dir: Path, *, max_nodes: int = 140, max_edges: int 
         "small_world": small_world,
         "small_world_sensitivity": sensitivity,
         "graph": {"nodes": nodes, "edges": graph_edges, "bounded": True, "max_nodes": max_nodes},
+        "paper_graph": {
+            "nodes": paper_nodes,
+            "edges": paper_edges,
+            "stats": paper_network.get("stats", {}),
+            "projection": paper_network.get("projection"),
+            "bounded": len(selected_paper_ids) < len(paper_metric_rows),
+            "max_nodes": max_paper_nodes,
+            "caveats": paper_network.get("caveats", []),
+        },
         "caveats": network.get("caveats", []),
     }

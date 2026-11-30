@@ -126,6 +126,21 @@ Compact examples (optional keys may be omitted; defaults apply):
 25. "Phương pháp nào được dùng nhiều nhất năm 2025?" =>
 {"route":"graph_qa","intent":"method_trends","entities":[],
 "filters":{"year_from":2025,"year_to":2025,"topic_id":null,"citation_direction":"both"}}
+26. "Alice và Bob có mối liên hệ gián tiếp nào qua mạng đồng tác giả không?" =>
+{"route":"graph_qa","intent":"author_path",
+"entities":[{"text":"Alice","type":"Author"},{"text":"Bob","type":"Author"}]}
+27. "Nếu lần theo các bài viết chung, Alice liên hệ với Bob qua ai?" =>
+{"route":"graph_qa","intent":"author_path",
+"entities":[{"text":"Alice","type":"Author"},{"text":"Bob","type":"Author"}]}
+28. "Các cộng sự từng viết cùng Alice thuộc tổ chức nào?" =>
+{"route":"graph_qa","intent":"coauthor_affiliations",
+"entities":[{"text":"Alice","type":"Author"}]}
+29. "Cho tôi các bài của Alice, kèm cơ quan ghi trên từng bài" =>
+{"route":"graph_qa","intent":"author_papers","entities":[{"text":"Alice","type":"Author"}],
+"requested_fields":["affiliations"]}
+30. "Alice và Bob có bài chung nào?" =>
+{"route":"graph_qa","intent":"shared_papers",
+"entities":[{"text":"Alice","type":"Author"},{"text":"Bob","type":"Author"}]}
 """
 
 ROUTE_VERIFY_SYSTEM = """TASK=ROUTE_VERIFY
