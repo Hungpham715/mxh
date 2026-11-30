@@ -11,19 +11,38 @@ human labels are `not_measured`; this project does not manufacture factuality or
 
 ## Human-like hop evaluation (real providers)
 
-`query.txt` contains 30 manually worded Vietnamese questions: 3 normal, 3 out-of-scope, and 24 in-scope
-questions split evenly across `single_hop`, `explicit_multi_hop`, and `implicit_multi_hop`. Expected facts
-and citations are fetched from the live read-only Neo4j catalog, so these labels are source-validated silver,
-not human gold.
+`query.txt` contains 30 manually worded Vietnamese questions in labelled sections: 3 normal,
+3 out-of-scope, and 8 questions per hop class (`single_hop`, `explicit_multi_hop`,
+`implicit_multi_hop`). Questions never refer to "the database/corpus" — they read like natural
+research questions. The full evaluation dataset `humanlike_hop_eval_v2.jsonl` holds 156 cases:
+the same 6 conversation cases plus **50 questions per hop class**. Expected facts and citations
+are fetched from the live read-only Neo4j catalog, so these labels are source-validated silver,
+not human gold. Explicit multi-hop pairs are verified to have a shortest coauthor path of at
+least 2 hops (direct coauthor pairs are single-hop and excluded).
 
 ```bash
-uv run python scripts/build_humanlike_hop_dataset.py --execute
+uv run python scripts/build_humanlike_hop_dataset_v2.py --execute
 uv run python -m evaluation.run_eval \
-  --dataset data/splits/humanlike_hop_eval_v1.jsonl \
+  --dataset data/splits/humanlike_hop_eval_v2.jsonl \
   --allow-silver --provider ollama --graph neo4j --max-iterations 5 --page-size 100 \
-  --output-dir reports/eval/real_humanlike_hops_v1
+  --output-dir reports/eval/real_humanlike_hops_v6
 ```
 
-For each hop class, the report computes micro answer-token `Accuracy_Jaccard = TP / (TP + FP + FN)`,
+For each hop class, the report computes micro answer-value `Accuracy_Jaccard = TP / (TP + FP + FN)`,
 precision, recall, and F1, plus route, intent, and status accuracy. Keep the three hop classes separate;
 their different retrieval depth makes a pooled score insufficient for diagnosis.
+
+### Answer-content vs answer-surface metrics
+
+Runtime answers are natural Vietnamese prose, but every factual value is embedded verbatim from the
+executed Cypher result and exposed as `answer_values` on the response. Answer-content metrics
+(`answer_exact_match`, `answer_token_f1`, `answer_factual_set_*`, all `hop_*` metrics) score these
+canonical values against the silver labels, so the conversational wrapper neither inflates nor
+deflates factual correctness. `answer_surface_token_f1` scores the full prose against the canonical
+values and is lower by design; it is reported for transparency, not as a correctness target.
+Older predictions without `answer_values` fall back to scoring the raw answer text.
+
+For short answers (<= 8 values) the runtime may accept LLM-composed prose, but only when every
+canonical value appears verbatim and the prose stays within a small wrapper budget; long lists
+always use the deterministic composer. This guards completeness and grounding, not full semantic
+verification — LLM-judge factuality/hallucination metrics remain `not_measured`.

@@ -179,7 +179,9 @@ class QueryStep(BaseModel):
     action: QueryAction
     params: dict[str, Any]
     expected_fields: list[str]
-    limit: int = Field(default=20, ge=1, le=100)
+    # Default matches ChatRequest.page_size so an omitted page size never silently truncates
+    # a complete graph answer (observed: coauthor lists cut at 20 while the graph held 52).
+    limit: int = Field(default=100, ge=1, le=100)
     fingerprint: str = ""
 
     @model_validator(mode="after")
@@ -253,6 +255,7 @@ class QueryState(BaseModel):
     ] = "running"
     sources: list[Citation] = Field(default_factory=list)
     answer: str = ""
+    answer_values: list[str] = Field(default_factory=list)
     trace: list[TraceStep] = Field(default_factory=list)
     llm_calls: int = Field(default=0, ge=0)
 
@@ -281,12 +284,15 @@ class ChatRequest(BaseModel):
     question: str = Field(min_length=1, max_length=2000)
     session_id: str | None = Field(default=None, max_length=100)
     history: list[HistoryMessage] = Field(default_factory=list, max_length=12)
-    page_size: int = Field(default=20, ge=1, le=100)
+    page_size: int = Field(default=100, ge=1, le=100)
     debug: bool = False
 
 
 class ChatResponse(BaseModel):
     answer: str
+    # Server-owned canonical answer values embedded verbatim in `answer`. Evaluation scores
+    # factual content on these values, independent of the natural-language wrapper.
+    answer_values: list[str] = Field(default_factory=list)
     status: Literal["answered", "partial", "not_found", "ambiguous", "clarify", "out_of_scope", "error"]
     complete: bool
     iterations_used: int = Field(ge=0, le=5)

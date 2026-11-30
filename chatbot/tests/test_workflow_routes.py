@@ -340,3 +340,63 @@ async def test_stream_and_non_stream_semantics_match_with_history(client) -> Non
     assert done == regular
     assert regular["route"] == "graph_qa"
     assert regular["parsed_intent"] == "coauthors"
+
+
+@pytest.mark.asyncio
+async def test_fabricated_typed_span_without_catalog_gets_route_verification(dependencies) -> None:
+    # A typed span copied verbatim from an off-domain question ("AI cho y tế" as Topic) has no
+    # catalog backing; the route must get one verification turn instead of failing at linking.
+    _, _, workflow = dependencies
+    parse_payload = (
+        '{"route":"graph_qa","intent":"topic_papers",'
+        '"entities":[{"text":"AI cho y tế","type":"Topic"}],'
+        '"missing_fields":[],"filters":{"year_from":null,"year_to":null,"topic_id":null,'
+        '"citation_direction":"both"},"requested_fields":[],"history_refs":[],'
+        '"unsupported":false,"parse_source":"llm"}'
+    )
+    # The real 0.6B model answers "clarify" here; with no catalog name, no history, and no
+    # graph-relation wording, that label is self-contradictory and resolves to out_of_scope.
+    seq = SequenceLLM([parse_payload, '{"route":"clarify"}'], default="{}")
+    workflow.parser = IntentParser(seq)
+    response = await workflow.run(
+        ChatRequest(
+            question="Bạn hiểu gì về AI cho y tế? Mình muốn nghe một bức tranh tổng quan.",
+            debug=True,
+        )
+    )
+    assert response.status == "out_of_scope"
+    assert response.route == "out_of_scope"
+    assert response.iterations_used == 0
+
+
+@pytest.mark.asyncio
+async def test_under_referenced_graph_question_stays_clarify_after_verification(dependencies) -> None:
+    _, _, workflow = dependencies
+    parse_payload = (
+        '{"route":"clarify","intent":"author_papers","entities":[],'
+        '"missing_fields":["author_reference"],'
+        '"filters":{"year_from":null,"year_to":null,"topic_id":null,'
+        '"citation_direction":"both"},"requested_fields":[],"history_refs":[],'
+        '"unsupported":false,"parse_source":"llm"}'
+    )
+    seq = SequenceLLM([parse_payload, '{"route":"clarify"}'], default="{}")
+    workflow.parser = IntentParser(seq)
+    response = await workflow.run(ChatRequest(question="Các bài báo của tác giả đó?", debug=True))
+    assert response.status == "clarify"
+
+
+@pytest.mark.asyncio
+async def test_verified_graph_route_still_reports_absent_name_as_not_found(dependencies) -> None:
+    _, _, workflow = dependencies
+    parse_payload = (
+        '{"route":"graph_qa","intent":"author_papers",'
+        '"entities":[{"text":"Nobody In Corpus","type":"Author"}],'
+        '"missing_fields":[],"filters":{"year_from":null,"year_to":null,"topic_id":null,'
+        '"citation_direction":"both"},"requested_fields":[],"history_refs":[],'
+        '"unsupported":false,"parse_source":"llm"}'
+    )
+    seq = SequenceLLM([parse_payload, '{"route":"graph_qa"}'], default="{}")
+    workflow.parser = IntentParser(seq)
+    response = await workflow.run(ChatRequest(question="Bài báo của Nobody In Corpus", debug=True))
+    assert response.status == "not_found"
+    assert response.iterations_used == 0

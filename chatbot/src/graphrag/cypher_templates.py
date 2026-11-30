@@ -190,9 +190,12 @@ TEMPLATES: dict[QueryAction, CypherTemplate] = {
         """
         MATCH (a:Author {id: $author_id}), (b:Author {id: $other_author_id})
         WHERE a.scope_id = $scope AND b.scope_id = $scope
-        MATCH path = shortestPath((a)-[:COAUTHORED_WITH*1..4]-(b))
+        MATCH path = allShortestPaths((a)-[:COAUTHORED_WITH*1..4]-(b))
         WHERE all(n IN nodes(path) WHERE n.scope_id = $scope)
           AND all(r IN relationships(path) WHERE r.scope_id = $scope)
+        WITH a, b, path
+        ORDER BY reduce(key = '', n IN nodes(path) | key + '|' + coalesce(n.name, n.id))
+        LIMIT 1
         WITH a, b, path,
           [r IN relationships(path) | r.evidence_paper_ids] AS edge_paper_ids
         WITH a, b, path, reduce(all_ids = [], ids IN edge_paper_ids | all_ids + ids) AS paper_ids

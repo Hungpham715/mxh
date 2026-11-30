@@ -19,7 +19,7 @@ class Settings(BaseModel):
     web_port: int = Field(default=5173, ge=1, le=65535)
     frontend_origin: str = "http://localhost:5173"
     max_iterations: int = Field(default=5, ge=1, le=5)
-    max_records_per_query: int = Field(default=20, ge=1, le=100)
+    max_records_per_query: int = Field(default=100, ge=1, le=100)
     max_graph_hops: int = Field(default=4, ge=1, le=4)
     request_timeout_seconds: float = Field(default=120, gt=0, le=300)
     ollama_timeout_seconds: float = Field(default=120, gt=0, le=300)

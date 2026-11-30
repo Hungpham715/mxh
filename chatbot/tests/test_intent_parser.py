@@ -278,6 +278,96 @@ async def test_catalog_verifier_cannot_drop_satisfied_two_entity_contract() -> N
             [EntityMention(text="Paper X", type="Paper")],
             IntentName.PAPER_AUTHORS,
         ),
+        (
+            "Cho mình biết các cộng sự đã viết bài cùng Alice.",
+            [EntityMention(text="Alice", type="Author")],
+            IntentName.COAUTHORS,
+        ),
+        (
+            "Alice đã cộng tác với những ai?",
+            [EntityMention(text="Alice", type="Author")],
+            IntentName.COAUTHORS,
+        ),
+        (
+            "Alice có bao nhiêu đồng tác giả?",
+            [EntityMention(text="Alice", type="Author")],
+            IntentName.COAUTHORS,
+        ),
+        (
+            "Ai từng cùng đứng tên bài báo với Alice?",
+            [EntityMention(text="Alice", type="Author")],
+            IntentName.COAUTHORS,
+        ),
+        (
+            "Alice làm việc ở cơ quan nào theo các bài báo?",
+            [EntityMention(text="Alice", type="Author")],
+            IntentName.AUTHOR_AFFILIATIONS,
+        ),
+        (
+            "Cơ quan của Alice được ghi nhận là gì?",
+            [EntityMention(text="Alice", type="Author")],
+            IntentName.AUTHOR_AFFILIATIONS,
+        ),
+        (
+            "Alice thuộc tổ chức nào trong các bài đã viết?",
+            [EntityMention(text="Alice", type="Author")],
+            IntentName.AUTHOR_AFFILIATIONS,
+        ),
+        (
+            "Những người viết chung bài với Alice thuộc viện/trường nào?",
+            [EntityMention(text="Alice", type="Author")],
+            IntentName.COAUTHOR_AFFILIATIONS,
+        ),
+        (
+            "Tổng hợp giúp mình công bố của Alice kèm cơ quan trên từng bài.",
+            [EntityMention(text="Alice", type="Author")],
+            IntentName.AUTHOR_PAPERS,
+        ),
+        (
+            "Bài Paper X được viết bởi những ai?",
+            [EntityMention(text="Paper X", type="Paper")],
+            IntentName.PAPER_AUTHORS,
+        ),
+        (
+            "Những ai đứng tên bài Paper X?",
+            [EntityMention(text="Paper X", type="Paper")],
+            IntentName.PAPER_AUTHORS,
+        ),
+        (
+            "Alice và Bob có bài báo chung nào?",
+            [EntityMention(text="Alice", type="Author"), EntityMention(text="Bob", type="Author")],
+            IntentName.SHARED_PAPERS,
+        ),
+        (
+            "Những bài nào được viết bởi cả Alice và Bob?",
+            [EntityMention(text="Alice", type="Author"), EntityMention(text="Bob", type="Author")],
+            IntentName.SHARED_PAPERS,
+        ),
+        (
+            "Alice với Bob từng cùng đứng tên bài nào?",
+            [EntityMention(text="Alice", type="Author"), EntityMention(text="Bob", type="Author")],
+            IntentName.SHARED_PAPERS,
+        ),
+        (
+            "Những bài nào được gắn chủ đề Summarization?",
+            [EntityMention(text="Summarization", type="Topic")],
+            IntentName.TOPIC_PAPERS,
+        ),
+        (
+            "Những bài nào sử dụng phương pháp BERT?",
+            [EntityMention(text="BERT", type="Method")],
+            IntentName.METHOD_PAPERS,
+        ),
+        (
+            "Những bài nào được đánh giá trên SQuAD?",
+            [EntityMention(text="SQuAD", type="Dataset")],
+            IntentName.DATASET_PAPERS,
+        ),
+        (
+            "Những bài nào giải quyết bài toán Machine Translation?",
+            [EntityMention(text="Machine Translation", type="Task")],
+            IntentName.TASK_PAPERS,
+        ),
     ],
 )
 def test_catalog_relation_cues_reconcile_humanlike_questions(
@@ -289,6 +379,17 @@ def test_catalog_relation_cues_reconcile_humanlike_questions(
     assert reconciled.entities == mentions
     if expected == IntentName.AUTHOR_PAPERS:
         assert reconciled.requested_fields == ["affiliations"]
+
+
+def test_type_word_decides_when_a_name_exists_as_multiple_entity_types() -> None:
+    topic = EntityMention(text="Summarization", type="Topic")
+    dataset = EntityMention(text="Summarization", type="Dataset")
+    prior = QueryIntent(route="graph_qa", intent=IntentName.DATASET_PAPERS, entities=[dataset])
+    reconciled = IntentParser.reconcile_catalog_relation_cues(
+        "Những bài nào được gắn chủ đề Summarization?", prior, [topic, dataset]
+    )
+    assert reconciled.intent == IntentName.TOPIC_PAPERS
+    assert reconciled.entities == [topic]
 
 
 @pytest.mark.asyncio

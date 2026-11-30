@@ -57,6 +57,20 @@ PRONOUN_MARKERS = (
 
 MIN_RESCUE_NAME_LENGTH = 4
 
+# When one display name exists under several labels (for example "Summarization" is both a
+# Topic and a Dataset), an explicit type word in the question decides which label is trusted.
+TYPE_WORD_LABELS = (
+    ("chủ đề", "Topic"),
+    ("phương pháp", "Method"),
+    ("bộ dữ liệu", "Dataset"),
+    ("bài toán", "Task"),
+)
+
+
+def _preferred_labels(question: str) -> list[str]:
+    normalized = normalize_name(question)
+    return [label for word, label in TYPE_WORD_LABELS if word in normalized]
+
 
 def normalize_name(value: str) -> str:
     normalized = unicodedata.normalize("NFKC", value).casefold()
@@ -130,7 +144,8 @@ class EntityLinker:
 
         This supplies trusted entity-type context to the LLM when a small model's first parse
         conflicts with the graph catalog. It does not infer an intent or manufacture a span.
-        Duplicate graph records with the same display name produce one mention.
+        Duplicate graph records with the same display name produce one mention; when the name
+        exists under several labels, an explicit type word in the question picks the label.
         """
         catalog = await self.repository.entity_catalog()
         question_norm = normalize_name(question)
@@ -141,6 +156,11 @@ class EntityLinker:
                 candidates.append((len(name_norm), record))
         candidates.sort(key=lambda item: (-item[0], item[1].label, item[1].name))
 
+        records_by_name: dict[str, list[EntityRecord]] = {}
+        for _, record in candidates:
+            records_by_name.setdefault(normalize_name(record.name), []).append(record)
+        preferred = _preferred_labels(question)
+
         mentions: list[EntityMention] = []
         chosen_names: set[str] = set()
         for _, record in candidates:
@@ -150,7 +170,14 @@ class EntityLinker:
             if any(name_norm in chosen_name for chosen_name in chosen_names):
                 continue
             chosen_names.add(name_norm)
-            mentions.append(EntityMention(text=record.name, type=record.label))
+            same_name_records = records_by_name[name_norm]
+            chosen_record = same_name_records[0]
+            for label in preferred:
+                typed_record = next((item for item in same_name_records if item.label == label), None)
+                if typed_record is not None:
+                    chosen_record = typed_record
+                    break
+            mentions.append(EntityMention(text=chosen_record.name, type=chosen_record.label))
             if len(mentions) >= limit:
                 break
         return mentions

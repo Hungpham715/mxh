@@ -120,3 +120,55 @@ def test_compare_rejects_mixed_datasets(tmp_path) -> None:
     b1.write_text(json.dumps({"synthetic_smoke_only": False, "dataset_sha256": "b", "metrics": {}}))
     with pytest.raises(ValueError, match="same held-out dataset"):
         compare(b0, b1, None)
+
+
+def test_canonical_answer_text_prefers_server_values() -> None:
+    from evaluation.metrics import canonical_answer_text
+
+    prediction = {"answer": "Dạ, em xin trả lời: A; B.", "answer_values": ["A", "B"]}
+    assert canonical_answer_text(prediction) == "A; B"
+    # Older runs without the field fall back to the raw answer text.
+    assert canonical_answer_text({"answer": "A; B"}) == "A; B"
+
+
+def test_hop_scores_ignore_conversational_wrapper() -> None:
+    from evaluation.metrics import summarize
+
+    row = {
+        "case_id": "c1",
+        "hop_type": "single_hop",
+        "template_id": "author_papers.v1",
+        "expected_answer": "Paper One; Paper Two",
+        "expected_entity_mentions": [],
+        "expected_entity_ids": [],
+        "expected_paper_ids": [],
+        "expected_source_urls": [],
+        "predicted_paper_ids": [],
+        "expected_status": "answered",
+        "expected_route": "graph_qa",
+        "expected_intent": "author_papers",
+        "status_match": True,
+        "query_template_match": True,
+        "answer_exact_match": True,
+        "answer_token_f1": 1.0,
+        "latency_ms": 10.0,
+        "prediction": {
+            "answer": "Dạ, em xin trả lời câu này: An Nguyen có 2 bài: Paper One; Paper Two.",
+            "answer_values": ["Paper One", "Paper Two"],
+            "status": "answered",
+            "route": "graph_qa",
+            "parsed_intent": "author_papers",
+            "parse_source": "llm",
+            "stop_reason": "sufficient",
+            "iterations_used": 1,
+            "truncated": False,
+            "sources": [],
+            "linked_entities": [],
+            "parsed_entities": [],
+        },
+    }
+    summary = summarize([row], label_level="silver")
+    assert summary["hop_single_hop_f1"] == 1.0
+    assert summary["answer_factual_set_f1"] == 1.0
+    # The surface metric sees the wrapper and is honestly lower than the content metric.
+    assert summary["answer_surface_token_f1"] < 1.0

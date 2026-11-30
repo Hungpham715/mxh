@@ -24,7 +24,7 @@ import httpx
 
 from datasets.io import read_models, write_dicts
 from datasets.schema import QuestionCase, ReviewStatus
-from evaluation.metrics import summarize, token_f1
+from evaluation.metrics import canonical_answer_text, summarize, token_f1
 from graphrag.factory import build_dependencies
 from graphrag.models import ChatRequest, HistoryMessage
 from graphrag.settings import Settings
@@ -165,6 +165,7 @@ async def evaluate(args) -> tuple[dict, list[dict]]:
             prediction = response.model_dump(mode="json")
             predicted_paper_ids = [source["paper_id"] for source in prediction["sources"]]
             expected_answer = case.expected_facts.answer
+            predicted_answer_content = canonical_answer_text(prediction)
             trace_actions = [step["action"] for step in (prediction.get("trace") or [])]
             row = {
                 "case_id": case.case_id,
@@ -186,8 +187,10 @@ async def evaluate(args) -> tuple[dict, list[dict]]:
                 "status_match": response.status == case.expected_status,
                 "query_template_match": case.expected_query.intent in trace_actions,
                 "answer_exact_match": bool(expected_answer)
-                and response.answer.strip().casefold() == expected_answer.strip().casefold(),
-                "answer_token_f1": (token_f1(response.answer, expected_answer) if expected_answer else None),
+                and predicted_answer_content.strip().casefold() == expected_answer.strip().casefold(),
+                "answer_token_f1": (
+                    token_f1(predicted_answer_content, expected_answer) if expected_answer else None
+                ),
                 "latency_ms": round(latency_ms, 3),
             }
             rows.append(row)
@@ -220,8 +223,12 @@ async def evaluate(args) -> tuple[dict, list[dict]]:
         "run_timestamp": datetime.now(UTC).isoformat(),
         "model_identity": collect_model_identity(settings),
         "hop_metric_definition": (
-            "Micro answer-token Accuracy_Jaccard=TP/(TP+FP+FN), Precision, Recall, and F1 "
-            "computed separately for single_hop, explicit_multi_hop, and implicit_multi_hop."
+            "Micro answer-value Accuracy_Jaccard=TP/(TP+FP+FN), Precision, Recall, and F1 "
+            "computed separately for single_hop, explicit_multi_hop, and implicit_multi_hop. "
+            "Answer-content metrics (answer_exact_match, answer_token_f1, answer_factual_set_*, "
+            "hop_*) score the server-extracted canonical answer values embedded verbatim in the "
+            "natural-language answer; answer_surface_token_f1 scores the full prose against the "
+            "canonical values and is lower by design because of the conversational wrapper."
         ),
         "metrics": metrics,
     }

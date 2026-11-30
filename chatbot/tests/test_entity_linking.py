@@ -81,3 +81,26 @@ async def test_rescue_returns_empty_when_name_absent(linker: EntityLinker) -> No
 async def test_catalog_mentions_returns_exact_server_types_without_duplicates(linker: EntityLinker) -> None:
     mentions = await linker.catalog_mentions("Tổ chức của An Nguyen theo từng bài báo?")
     assert [(mention.text, mention.type) for mention in mentions] == [("An Nguyen", "Author")]
+
+
+class _MultiTypeCatalog:
+    """One display name existing as both Topic and Dataset, plus an unrelated author."""
+
+    async def entity_catalog(self, *, force_refresh: bool = False):
+        from graphrag.graph.base import EntityRecord
+
+        return [
+            EntityRecord(id="dataset:summarization", label="Dataset", name="Summarization"),
+            EntityRecord(id="topic:summarization", label="Topic", name="Summarization"),
+            EntityRecord(id="author:an", label="Author", name="An Nguyen"),
+        ]
+
+
+@pytest.mark.asyncio
+async def test_type_word_picks_label_when_name_exists_under_several_types() -> None:
+    linker = EntityLinker(_MultiTypeCatalog(), score_threshold=90, score_margin=8)
+    mentions = await linker.catalog_mentions("Những bài nào được gắn chủ đề Summarization?")
+    assert mentions == [EntityMention(text="Summarization", type="Topic")]
+    # Without a type word the previous deterministic order (alphabetical label) is kept.
+    mentions = await linker.catalog_mentions("Summarization có những bài nào?")
+    assert mentions == [EntityMention(text="Summarization", type="Dataset")]

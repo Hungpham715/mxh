@@ -232,11 +232,10 @@ def test_question_case_json_schema_is_serializable() -> None:
     assert schema["title"] == "QuestionCase"
 
 
-def test_humanlike_hop_dataset_has_exactly_thirty_natural_questions() -> None:
+def test_humanlike_hop_dataset_v1_keeps_thirty_source_validated_cases() -> None:
     root = Path(__file__).resolve().parents[1]
     cases = read_models(root / "data/splits/humanlike_hop_eval_v1.jsonl", QuestionCase)
-    query_lines = (root / "query.txt").read_text(encoding="utf-8").splitlines()
-    assert len(cases) == len(query_lines) == 30
+    assert len(cases) == 30
     assert Counter(case.provenance["interaction_class"] for case in cases) == {
         "normal": 3,
         "out_of_scope": 3,
@@ -252,10 +251,62 @@ def test_humanlike_hop_dataset_has_exactly_thirty_natural_questions() -> None:
     assert all(
         case.provenance["label_boundary"] == "source_validated_silver_not_human_gold" for case in cases
     )
-    extracted = [re.sub(r"^\d{2}\.\s+", "", line) for line in query_lines]
-    assert extracted == [case.question for case in cases]
+
+
+def test_humanlike_hop_dataset_v2_has_fifty_questions_per_hop() -> None:
+    root = Path(__file__).resolve().parents[1]
+    cases = read_models(root / "data/splits/humanlike_hop_eval_v2.jsonl", QuestionCase)
+    assert len(cases) == 156
+    assert Counter(case.provenance["interaction_class"] for case in cases) == {
+        "normal": 3,
+        "out_of_scope": 3,
+        "in_scope": 150,
+    }
+    assert Counter(case.provenance.get("hop_type") for case in cases) == {
+        None: 6,
+        "single_hop": 50,
+        "explicit_multi_hop": 50,
+        "implicit_multi_hop": 50,
+    }
+    assert all(case.review_status == ReviewStatus.SILVER_APPROVED for case in cases)
+    banned = ("corpus", "tập dữ liệu", "cơ sở dữ liệu", "dữ liệu của bạn", "trong db", "db này")
     machine_like = ("đường kết nối từ", "truy vấn cypher", "node id", "oa:")
-    assert all(not any(marker in case.question.casefold() for marker in machine_like) for case in cases)
+    for case in cases:
+        normalized = case.question.casefold()
+        assert not any(phrase in normalized for phrase in banned), case.question
+        assert not any(marker in normalized for marker in machine_like), case.question
+    # Explicit multi-hop pairs must be verified >=2-hop paths, not direct coauthors.
+    for case in cases:
+        if case.provenance.get("hop_type") == "explicit_multi_hop":
+            paths = [fact for fact in case.verified_facts if fact["predicate"] == "COAUTHOR_PATH"]
+            assert paths, case.case_id
+            assert all(fact["value"]["hop_count"] >= 2 for fact in paths), case.case_id
+
+
+def test_query_txt_is_thirty_sectioned_natural_questions() -> None:
+    root = Path(__file__).resolve().parents[1]
+    cases = read_models(root / "data/splits/humanlike_hop_eval_v2.jsonl", QuestionCase)
+    dataset_questions = {case.question for case in cases}
+    lines = (root / "query.txt").read_text(encoding="utf-8").splitlines()
+    headers = [line for line in lines if line.startswith("===")]
+    assert len(headers) == 5
+    numbered = [line for line in lines if re.match(r"^\d{2}\.\s", line)]
+    assert len(numbered) == 30
+    questions = [re.sub(r"^\d{2}\.\s+", "", line) for line in numbered]
+    assert all(question in dataset_questions for question in questions)
+    banned = ("corpus", "tập dữ liệu", "cơ sở dữ liệu", "dữ liệu của bạn", "trong db", "db này")
+    assert all(not any(phrase in question.casefold() for phrase in banned) for question in questions)
+    section_sizes = []
+    current = 0
+    for line in lines:
+        if line.startswith("==="):
+            if current:
+                section_sizes.append(current)
+            current = 0
+        elif re.match(r"^\d{2}\.\s", line):
+            current += 1
+    section_sizes.append(current)
+    assert section_sizes == [3, 3, 8, 8, 8]
 
 
 @pytest.mark.asyncio

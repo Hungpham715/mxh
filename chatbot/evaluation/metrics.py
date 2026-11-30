@@ -56,6 +56,20 @@ def _answer_tokens(text: str) -> list[str]:
     return re.findall(r"\w+", unicodedata.normalize("NFKC", text).casefold())
 
 
+def canonical_answer_text(prediction: dict[str, Any]) -> str:
+    """Answer content used for factual scoring.
+
+    Newer runs expose `answer_values`: the server-owned canonical values embedded verbatim in
+    the natural-language answer (the generation guard rejects any model prose that omits one).
+    Scoring these values measures retrieval correctness without rewarding or penalizing the
+    conversational wrapper. Older runs without the field fall back to the raw answer text.
+    """
+    values = prediction.get("answer_values")
+    if isinstance(values, list) and values:
+        return "; ".join(str(value) for value in values)
+    return str(prediction.get("answer") or "")
+
+
 def _micro_answer_scores(rows: list[dict[str, Any]]) -> dict[str, float | str]:
     true_positive = false_positive = false_negative = 0
     scored = 0
@@ -63,7 +77,7 @@ def _micro_answer_scores(rows: list[dict[str, Any]]) -> dict[str, float | str]:
         expected = row.get("expected_answer") or ""
         if not expected:
             continue
-        predicted_counts = Counter(_answer_tokens(row["prediction"].get("answer") or ""))
+        predicted_counts = Counter(_answer_tokens(canonical_answer_text(row["prediction"])))
         expected_counts = Counter(_answer_tokens(expected))
         overlap = predicted_counts & expected_counts
         true_positive += sum(overlap.values())
@@ -222,8 +236,13 @@ def summarize(rows: list[dict[str, Any]], label_level: str) -> dict[str, Any]:
     )
 
     answer_scores = [row["answer_token_f1"] for row in rows if row["answer_token_f1"] is not None]
+    surface_scores = [
+        token_f1(row["prediction"].get("answer") or "", row["expected_answer"])
+        for row in rows
+        if row.get("expected_answer")
+    ]
     factual_scores = [
-        factual_set_score(row["prediction"].get("answer") or "", row.get("expected_answer") or "")
+        factual_set_score(canonical_answer_text(row["prediction"]), row.get("expected_answer") or "")
         for row in rows
         if row.get("expected_answer") and not str(row.get("template_id", "")).endswith("_count")
     ]
@@ -232,7 +251,7 @@ def summarize(rows: list[dict[str, Any]], label_level: str) -> dict[str, Any]:
     count_exact = []
     for row in count_rows:
         expected_number = _first_integer(row.get("expected_answer") or "")
-        predicted_number = _first_integer(row["prediction"].get("answer") or "")
+        predicted_number = _first_integer(canonical_answer_text(row["prediction"]))
         if expected_number is not None:
             count_exact.append(int(predicted_number == expected_number))
 
@@ -294,6 +313,11 @@ def summarize(rows: list[dict[str, Any]], label_level: str) -> dict[str, Any]:
         "answer_token_f1": (
             safe_divide(sum(answer_scores), len(answer_scores))
             if has_labels and answer_scores
+            else NOT_MEASURED
+        ),
+        "answer_surface_token_f1": (
+            safe_divide(sum(surface_scores), len(surface_scores))
+            if has_labels and surface_scores
             else NOT_MEASURED
         ),
         "answer_factual_set_precision": (

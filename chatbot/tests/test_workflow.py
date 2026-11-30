@@ -202,3 +202,45 @@ async def test_database_timeout_returns_error_without_fake_fallback(dependencies
     assert response.status == "error"
     assert response.iterations_used == 0
     assert response.stop_reason == "graph_error:TimeoutError"
+
+
+@pytest.mark.asyncio
+async def test_parse_failure_degrades_to_catalog_cues_instead_of_error() -> None:
+    """A failed model parse must not kill a question naming exact catalog entities."""
+    _, _, workflow = build_dependencies(Settings())
+
+    async def broken_parse(question, history=None):
+        raise ValueError("model returned invalid intent JSON after one retry")
+
+    workflow.parser.parse = broken_parse
+    response = await workflow.run(
+        ChatRequest(
+            question="Hồ sơ công bố của An Nguyen: có những bài nào và mỗi bài gắn với cơ quan nào?",
+            debug=True,
+        )
+    )
+    assert response.status == "answered"
+    assert response.parsed_intent == "author_papers"
+    assert response.answer_values
+    assert [step.action for step in response.trace] == ["author_papers", "author_affiliations"]
+
+
+@pytest.mark.asyncio
+async def test_parse_failure_without_catalog_names_stays_explicit_error() -> None:
+    _, _, workflow = build_dependencies(Settings())
+
+    async def broken_parse(question, history=None):
+        raise ValueError("model returned invalid intent JSON after one retry")
+
+    workflow.parser.parse = broken_parse
+    response = await workflow.run(ChatRequest(question="Một câu hỏi không có thực thể nào"))
+    assert response.status == "error"
+    assert response.stop_reason.startswith("intent_parse_error")
+
+
+def test_default_page_size_never_truncates_complete_lists() -> None:
+    from graphrag.models import ChatRequest
+    from graphrag.settings import Settings
+
+    assert ChatRequest(question="x").page_size == 100
+    assert Settings().max_records_per_query == 100

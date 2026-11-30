@@ -22,13 +22,14 @@ from pathlib import Path
 
 from datasets.io import read_models, write_models
 from datasets.schema import QuestionCase, ReviewStatus, SFTSample
+from graphrag.answer import compose_grounded_answer
 from graphrag.llm.prompts import (
     ANSWER_SYSTEM,
     ROUTE_PARSE_SYSTEM,
     build_answer_user,
     build_parse_user,
 )
-from graphrag.models import EntityMention, QueryFilters, QueryIntent, RouteName
+from graphrag.models import EntityMention, GraphFact, QueryFilters, QueryIntent, RouteName
 
 TRAINABLE_STATUSES = {
     ReviewStatus.APPROVED,
@@ -71,6 +72,28 @@ def answer_prompt(case: QuestionCase) -> str:
     )
 
 
+def answer_completion(case: QuestionCase) -> str:
+    """Gold ANSWER assistant message: the runtime's deterministic natural composition.
+
+    The canonical value join stays in ``expected_facts.answer`` for evaluation; the SFT target
+    must match the natural-language contract ANSWER_SYSTEM now teaches.
+    """
+    facts = []
+    for index, item in enumerate(case.verified_facts):
+        record = dict(item)
+        # Older fixtures store only the fields composition reads (predicate/value); fill the
+        # required identity fields so GraphFact validation stays strict for real records.
+        record.setdefault("fact_id", f"{case.case_id}-fact-{index}")
+        record.setdefault("claim_type", "graph_relation")
+        facts.append(GraphFact.model_validate(record))
+    grounded = compose_grounded_answer(
+        facts,
+        truncated=bool(case.provenance.get("truncated", False)),
+        status=case.expected_status,
+    )
+    return grounded.text
+
+
 def build_samples(cases: list[QuestionCase]) -> list[SFTSample]:
     samples: list[SFTSample] = []
     for case in cases:
@@ -104,7 +127,7 @@ def build_samples(cases: list[QuestionCase]) -> list[SFTSample]:
                     messages=[
                         {"role": "system", "content": ANSWER_SYSTEM},
                         {"role": "user", "content": answer_prompt(case)},
-                        {"role": "assistant", "content": case.expected_facts.answer},
+                        {"role": "assistant", "content": answer_completion(case)},
                     ],
                     split=case.split,
                     source_case_id=case.case_id,

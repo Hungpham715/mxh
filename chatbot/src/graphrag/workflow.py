@@ -11,11 +11,11 @@ import time
 from collections.abc import AsyncIterator, Iterator
 from typing import Any
 
-from graphrag.answer import GroundedAnswerGenerator
+from graphrag.answer import GroundedAnswer, GroundedAnswerGenerator
 from graphrag.entity_linking import INTENT_REQUIRED_MENTIONS, EntityLinker, is_pronoun_reference
 from graphrag.evidence import EvidenceNormalizer, build_citations
 from graphrag.graph.base import GraphRepository
-from graphrag.intent_parser import IntentParser
+from graphrag.intent_parser import IntentParser, mentions_graph_vocabulary
 from graphrag.models import (
     CandidateEntity,
     ChatRequest,
@@ -77,25 +77,43 @@ class GraphRAGWorkflow:
             },
         )
 
+        parse_degraded = False
         try:
             intent, parse_calls = await self.parser.parse(request.question, history)
             state.llm_calls += parse_calls
         except Exception as error:
-            response = self._error_response(f"intent_parse_error:{type(error).__name__}", request.debug)
-            yield "done", response.model_dump(mode="json")
-            return
+            # A failed model parse must not kill a question that names exact catalog entities.
+            # Degrade to an unknown intent and let the catalog repair + relation-cue layers
+            # below resolve it; without catalog names there is nothing trusted to fall back on.
+            catalog_mentions = await self.linker.catalog_mentions(request.question)
+            if not catalog_mentions:
+                response = self._error_response(f"intent_parse_error:{type(error).__name__}", request.debug)
+                yield "done", response.model_dump(mode="json")
+                return
+            intent = QueryIntent(
+                route=RouteName.GRAPH_QA,
+                intent=IntentName.UNKNOWN,
+                parse_source="rules_fallback",
+            )
+            parse_degraded = True
 
         # A 0.6B router can emit valid JSON while confusing relationships that use the same entity
         # type (for example coauthors vs author_papers). When exact live-catalog names are present,
         # give the LLM one focused verification turn. Intent selection remains with the model;
         # code only constrains accepted entities to trusted catalog spans.
         catalog_mentions = await self.linker.catalog_mentions(request.question)
+        # Without any catalog backing, an entity-bearing graph parse may be a fabricated typed
+        # span copied verbatim from the question (observed: "AI cho y tế" typed as Topic in a
+        # general medical-AI question). Give the route one verification turn before linking;
+        # a confirmed graph_qa still proceeds to honest not_found when the name is absent.
+        # Pronoun-only references are excluded: the history rescue below already owns their
+        # catalog-backed verification turn.
         weak_without_catalog = not catalog_mentions and (
             (intent.route == RouteName.CLARIFY and (intent.intent.value == "unknown" or not intent.entities))
             or (
                 intent.route == RouteName.GRAPH_QA
                 and bool(intent.entities)
-                and all(entity.type == "Unknown" for entity in intent.entities)
+                and not all(is_pronoun_reference(entity.text) for entity in intent.entities)
             )
         )
         if weak_without_catalog:
@@ -103,7 +121,17 @@ class GraphRAGWorkflow:
                 request.question, history, intent
             )
             state.llm_calls += route_calls
-            if verified_route == RouteName.OUT_OF_SCOPE:
+            # "clarify" is defined as a graph question with a missing reference. With no catalog
+            # name, no history, and no graph-relation wording in the question, that label
+            # contradicts the question itself (observed: a general medical-AI question): the
+            # only consistent route is out_of_scope. Genuine under-referenced graph questions
+            # keep their vocabulary and stay clarify.
+            contradictory_clarify = (
+                verified_route == RouteName.CLARIFY
+                and not history
+                and not mentions_graph_vocabulary(request.question)
+            )
+            if verified_route == RouteName.OUT_OF_SCOPE or contradictory_clarify:
                 intent = intent.model_copy(
                     update={
                         "route": RouteName.OUT_OF_SCOPE,
@@ -219,7 +247,8 @@ class GraphRAGWorkflow:
         if intent.route == RouteName.OUT_OF_SCOPE or intent.unsupported:
             state.status = "out_of_scope"
             state.stop_reason = "unsupported_intent"
-            state.answer = await self.answer_generator.generate(request.question, [], state.status)
+            grounded = await self.answer_generator.generate(request.question, [], state.status)
+            self._apply_answer(state, grounded)
             state.llm_calls += 1
             for event in self._finish(state, request, ambiguous_candidates, intent):
                 yield event
@@ -243,6 +272,16 @@ class GraphRAGWorkflow:
             return
 
         if intent.intent.value == "unknown":
+            if parse_degraded and catalog_mentions:
+                # The model parse failed and neither catalog layer could resolve the requested
+                # relationship, but the question names real entities: ask, never guess or refuse.
+                intent = intent.model_copy(update={"route": RouteName.CLARIFY})
+                state.status = "clarify"
+                state.stop_reason = "clarify_missing_fields"
+                state.answer = self._clarify_question(intent.missing_fields)
+                for event in self._finish(state, request, ambiguous_candidates, intent):
+                    yield event
+                return
             # A pronoun-style reference with no resolvable antecedent is under-referenced, not
             # off-topic: ask for the missing name instead of refusing.
             if is_pronoun_reference(request.question):
@@ -256,7 +295,8 @@ class GraphRAGWorkflow:
             # GRAPH_QA route but no catalog intent: treat as out-of-scope, never guess.
             state.status = "out_of_scope"
             state.stop_reason = "unsupported_intent"
-            state.answer = await self.answer_generator.generate(request.question, [], state.status)
+            grounded = await self.answer_generator.generate(request.question, [], state.status)
+            self._apply_answer(state, grounded)
             state.llm_calls += 1
             for event in self._finish(state, request, ambiguous_candidates, intent):
                 yield event
@@ -311,7 +351,8 @@ class GraphRAGWorkflow:
         if not queue:
             state.status = "out_of_scope"
             state.stop_reason = "no_catalog_action"
-            state.answer = await self.answer_generator.generate(request.question, [], state.status)
+            grounded = await self.answer_generator.generate(request.question, [], state.status)
+            self._apply_answer(state, grounded)
             state.llm_calls += 1
             for event in self._finish(state, request, ambiguous_candidates, intent):
                 yield event
@@ -437,19 +478,27 @@ class GraphRAGWorkflow:
                 state.status = "not_found"
                 state.stop_reason = state.stop_reason or "empty_result"
 
-        state.answer = await self.answer_generator.generate(
+        subject_name = state.linked_entities[0].name if state.linked_entities else None
+        grounded = await self.answer_generator.generate(
             request.question,
             state.facts,
             state.status,
             truncated=state.truncated,
             requested_fields=intent.requested_fields,
+            subject_name=subject_name,
         )
+        self._apply_answer(state, grounded)
         if state.facts:
             state.llm_calls += 1
         for event in self._finish(state, request, ambiguous_candidates, intent):
             yield event
 
     # --- helpers ---------------------------------------------------------------
+
+    @staticmethod
+    def _apply_answer(state: QueryState, grounded: GroundedAnswer) -> None:
+        state.answer = grounded.text
+        state.answer_values = grounded.values
 
     def _finish(
         self,
@@ -493,6 +542,7 @@ class GraphRAGWorkflow:
             watermark = "SIMULATED — no real LLM/DB"
         return ChatResponse(
             answer=state.answer,
+            answer_values=state.answer_values,
             status=state.status,
             complete=state.status == "answered" and not state.truncated,
             iterations_used=state.iteration,

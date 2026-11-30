@@ -58,6 +58,33 @@ OUT_OF_SCOPE_MARKERS = (
 )
 RANKING_MARKERS = ("xếp hạng", "top tác giả", "top author", "nhiều đồng tác giả nhất")
 
+# Graph-relation vocabulary (diacritic-free). Used only to check a self-contradictory verify
+# result: "clarify" means a graph question with a missing reference, so a question with no
+# catalog name AND none of these words cannot be a graph lookup.
+GRAPH_RELATION_MARKERS = (
+    "bai bao",
+    "tac gia",
+    "dong tac gia",
+    "chu de",
+    "phuong phap",
+    "bo du lieu",
+    "bai toan",
+    "trich dan",
+    "venue",
+    "hoi nghi",
+    "cong bo",
+    "cong trinh",
+    "to chuc",
+    "co quan",
+    "cong su",
+    "bai viet",
+)
+
+
+def mentions_graph_vocabulary(question: str) -> bool:
+    normalized = grounding_form(question)
+    return any(marker in normalized for marker in GRAPH_RELATION_MARKERS)
+
 # Explicit quantity interrogatives. Same closed list as the ANSWER_MODE_SYSTEM prompt contract:
 # when one of these appears verbatim, the answer shape is a code-owned "count" decision and the
 # shape classifier is not consulted (Qwen 0.6B was observed answering "values" for "bao nhiêu").
@@ -481,42 +508,76 @@ class IntentParser:
             "duoc ket noi",
             "lien he voi",
         )
-        affiliation_markers = ("co quan", "to chuc", "affiliation", "truong dai hoc")
+        affiliation_markers = ("co quan", "to chuc", "affiliation", "truong dai hoc", "truong", "vien")
         coauthor_markers = (
             "dong tac gia",
             "cong su",
             "nguoi tung viet",
             "viet bai cung",
+            "viet chung",
             "lam viec cung",
-            "cong tac voi nhung nguoi",
+            "cong tac",
+            "dung ten bai bao voi",
         )
-        publication_markers = ("bai", "cong trinh", "cong bo", "ho so cong bo")
+        # Wording that asks for the paper list itself, as opposed to mentioning papers only as
+        # the evidence source for an affiliation ("theo các bài báo", "qua các công bố").
+        paper_list_markers = (
+            "nhung bai",
+            "bai nao",
+            "cac bai cua",
+            "cong trinh nao",
+            "cong bo cua",
+            "ho so",
+            "liet ke",
+            "danh sach bai",
+        )
 
         if len(authors) >= 2 and any(marker in normalized for marker in path_markers):
             target = IntentName.AUTHOR_PATH
         elif len(authors) >= 2 and any(
-            marker in normalized for marker in ("bai chung", "cong trinh nao co ca")
+            marker in normalized
+            for marker in (
+                "bai chung",
+                "bai bao chung",
+                "cong trinh nao co ca",
+                "cong trinh chung",
+                "viet boi ca",
+                "cung dung ten",
+            )
         ):
             target = IntentName.SHARED_PAPERS
         elif len(authors) >= 1:
             asks_affiliations = any(marker in normalized for marker in affiliation_markers)
             asks_about_coauthors = any(marker in normalized for marker in coauthor_markers)
-            asks_publications = any(marker in normalized for marker in publication_markers)
+            asks_paper_list = any(marker in normalized for marker in paper_list_markers)
             if asks_affiliations and asks_about_coauthors:
                 target = IntentName.COAUTHOR_AFFILIATIONS
-            elif asks_affiliations and asks_publications:
+            elif asks_affiliations and asks_paper_list:
                 target = IntentName.AUTHOR_PAPERS
                 requested_fields.append("affiliations")
-            elif any(
-                marker in normalized
-                for marker in ("viet bai cung nhung ai", "dong tac gia cua", "cung nhung ai")
-            ):
+            elif asks_affiliations:
+                # Institution wording without a paper-list request: the author's own
+                # affiliations, even when papers are named as the evidence source.
+                target = IntentName.AUTHOR_AFFILIATIONS
+            elif asks_about_coauthors:
+                # Asking about the people themselves (no institution wording): coauthors.
                 target = IntentName.COAUTHORS
         elif len(papers) == 1 and any(
             marker in normalized
-            for marker in ("do ai viet", "do nhung ai viet", "tac gia cua", "danh sach tac gia")
+            for marker in (
+                "do ai viet",
+                "do nhung ai viet",
+                "tac gia cua",
+                "danh sach tac gia",
+                "duoc viet boi",
+                "nhom tac gia",
+                "dung ten bai",
+                "ai la tac gia",
+            )
         ):
             target = IntentName.PAPER_AUTHORS
+        else:
+            target = IntentParser._typed_relation_target(normalized, catalog_mentions)
 
         if target is None:
             return intent
@@ -537,6 +598,29 @@ class IntentParser:
                 "unsupported": False,
             }
         )
+
+    @staticmethod
+    def _typed_relation_target(
+        normalized_question: str, catalog_mentions: list[EntityMention]
+    ) -> IntentName | None:
+        """Explicit type-word contracts for enrichment/topic lookups.
+
+        Names such as "Summarization" exist as both Topic and Dataset/Task entities, and a 0.6B
+        model picks the wrong type. When the question spells out the relation word ("chủ đề",
+        "phương pháp", "bộ dữ liệu", "bài toán") and an exact catalog entity of that type is
+        present, the wording decides the intent. Never fires without a trusted typed mention.
+        """
+        contracts = (
+            ("Topic", ("chu de",), IntentName.TOPIC_PAPERS),
+            ("Method", ("phuong phap",), IntentName.METHOD_PAPERS),
+            ("Dataset", ("bo du lieu", "danh gia tren"), IntentName.DATASET_PAPERS),
+            ("Task", ("bai toan",), IntentName.TASK_PAPERS),
+        )
+        for label, markers, intent_name in contracts:
+            has_typed_mention = any(mention.type == label for mention in catalog_mentions)
+            if has_typed_mention and any(marker in normalized_question for marker in markers):
+                return intent_name
+        return None
 
     @staticmethod
     def _entity_contract_error(intent: QueryIntent) -> str | None:
