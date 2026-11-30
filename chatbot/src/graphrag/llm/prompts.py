@@ -21,6 +21,7 @@ route (required, one of):
 - "clarify": a required entity reference is missing or unclear (for example "papers of that
   author" with no earlier author in HISTORY). List what is missing in missing_fields.
 - "out_of_scope": anything else (booking, weather, cooking, poetry, math, news, other domains).
+  A request for the assistant to introduce itself is out_of_scope, not chat_history.
 
 intent (required): author_papers, coauthors, shared_papers, author_affiliations,
 coauthor_affiliations, paper_authors, topic_papers, paper_venue, paper_citations,

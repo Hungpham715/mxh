@@ -600,6 +600,18 @@ class IntentParser:
     def _reconcile(self, intent: QueryIntent, question: str) -> QueryIntent:
         """Apply the two deterministic layers to a valid model decision."""
         intent = self._normalize_route(intent)
+        normalized = question.casefold()
+        asks_assistant_identity = "giới thiệu" in normalized and any(
+            marker in normalized for marker in ("về mình", "bản thân bạn", "bạn là ai")
+        )
+        if intent.route == RouteName.CHAT_HISTORY and asks_assistant_identity:
+            return QueryIntent(
+                route=RouteName.OUT_OF_SCOPE,
+                intent=IntentName.UNKNOWN,
+                filters=intent.filters,
+                unsupported=True,
+                parse_source="rules_fallback",
+            )
         if intent.intent == IntentName.UNKNOWN and intent.route in {
             RouteName.GRAPH_QA,
             RouteName.CLARIFY,

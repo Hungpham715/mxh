@@ -134,6 +134,16 @@ async def test_history_meta_question_rescued_by_rules_fallback() -> None:
 
 
 @pytest.mark.asyncio
+async def test_assistant_self_introduction_is_not_misrouted_as_chat_history() -> None:
+    payload = f'{{"route":"chat_history","intent":"unknown","entities":[],{_CONTRACT}}}'
+    parser = IntentParser(ScriptedProvider(payload))
+    intent, _ = await parser.parse("Trước khi bắt đầu, bạn giới thiệu ngắn gọn về mình được chứ?")
+    assert intent.route.value == "out_of_scope"
+    assert intent.unsupported is True
+    assert intent.parse_source == "rules_fallback"
+
+
+@pytest.mark.asyncio
 async def test_network_top_discards_model_added_generic_entity() -> None:
     payload = (
         '{"route":"graph_qa","intent":"network_top",'
