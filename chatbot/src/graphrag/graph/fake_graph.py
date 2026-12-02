@@ -444,7 +444,7 @@ class FakeGraphRepository:
                     "sources": [self._source(paper_id) for paper_id in paper_path],
                 }
                 return [self._record(start, "COAUTHOR_PATH", target, value, paper_path)]
-            if len(author_path) > 4:
+            if len(author_path) > 6:
                 continue
             for row in self._coauthors({"author_id": current}):
                 neighbor = row["object_id"]

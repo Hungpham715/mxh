@@ -26,11 +26,15 @@ def _read_json(path: Path) -> dict[str, Any]:
 def load_atlas_snapshot(
     data_dir: Path,
     *,
-    max_nodes: int = 140,
-    max_edges: int = 500,
-    max_paper_nodes: int = 120,
+    max_nodes: int = 6000,
+    max_edges: int = 18000,
+    max_paper_nodes: int = 1200,
 ) -> dict[str, Any]:
-    """Build a bounded interactive network from real, versioned offline outputs."""
+    """Build the interactive network from real, versioned offline outputs.
+
+    Defaults cover the full v1 author projection (5,430 authors / 16,754 edges) and every
+    paper node; the caps remain as an explicit payload bound for the browser.
+    """
     required = {
         "counts": data_dir / "graph_counts.json",
         "network": data_dir / "author_network.json",
@@ -60,26 +64,30 @@ def load_atlas_snapshot(
     if not isinstance(papers_by_author, dict):
         raise AtlasSnapshotError("author_papers.json must contain an authors object")
     ranked = sorted(metric_rows, key=lambda row: (-float(row["pagerank"]), row["author_id"]))
-    selected = {row["author_id"] for row in ranked[:60]}
 
     with open(required["edges"], encoding="utf-8", newline="") as handle:
         edge_rows = list(csv.DictReader(handle))
-    # Add neighbours of the highest-ranked authors so the preview has inspectable local structure,
-    # while retaining a hard payload bound for the browser.
-    anchors = {row["author_id"] for row in ranked[:20]}
-    incident = sorted(
-        (row for row in edge_rows if row["min_author_id"] in anchors or row["max_author_id"] in anchors),
-        key=lambda row: (-int(row["shared_count"]), row["min_author_id"], row["max_author_id"]),
-    )
-    for row in incident:
-        if len(selected) >= max_nodes:
-            break
-        selected.update((row["min_author_id"], row["max_author_id"]))
-    selected = set(
-        sorted(selected, key=lambda node_id: (-float(metrics_by_id[node_id]["pagerank"]), node_id))[
-            :max_nodes
-        ]
-    )
+    if len(ranked) <= max_nodes:
+        # Full-graph view: every analysed author is visible.
+        selected = {row["author_id"] for row in ranked}
+    else:
+        # Bounded preview: top authors plus the neighbours of the highest-ranked anchors, so
+        # the capped view still has inspectable local structure.
+        selected = {row["author_id"] for row in ranked[:60]}
+        anchors = {row["author_id"] for row in ranked[:20]}
+        incident = sorted(
+            (row for row in edge_rows if row["min_author_id"] in anchors or row["max_author_id"] in anchors),
+            key=lambda row: (-int(row["shared_count"]), row["min_author_id"], row["max_author_id"]),
+        )
+        for row in incident:
+            if len(selected) >= max_nodes:
+                break
+            selected.update((row["min_author_id"], row["max_author_id"]))
+        selected = set(
+            sorted(selected, key=lambda node_id: (-float(metrics_by_id[node_id]["pagerank"]), node_id))[
+                :max_nodes
+            ]
+        )
 
     edges = [
         row for row in edge_rows if row["min_author_id"] in selected and row["max_author_id"] in selected
@@ -87,8 +95,12 @@ def load_atlas_snapshot(
     edges.sort(key=lambda row: (-int(row["shared_count"]), row["min_author_id"], row["max_author_id"]))
     edges = edges[:max_edges]
     connected_ids = {node for row in edges for node in (row["min_author_id"], row["max_author_id"])}
-    # Preserve top PageRank isolates in the bounded view as useful ranked results.
-    visible_ids = connected_ids | {row["author_id"] for row in ranked[:20]}
+    if len(ranked) <= max_nodes:
+        # Full-graph view: keep every author, including isolated ones with no coauthor edges.
+        visible_ids = selected
+    else:
+        # Preserve top PageRank isolates in the bounded view as useful ranked results.
+        visible_ids = connected_ids | {row["author_id"] for row in ranked[:20]}
 
     nodes = []
     for node_id in sorted(visible_ids, key=lambda value: (-float(metrics_by_id[value]["pagerank"]), value)):
@@ -190,7 +202,12 @@ def load_atlas_snapshot(
         "core": network.get("core", {}),
         "small_world": small_world,
         "small_world_sensitivity": sensitivity,
-        "graph": {"nodes": nodes, "edges": graph_edges, "bounded": True, "max_nodes": max_nodes},
+        "graph": {
+            "nodes": nodes,
+            "edges": graph_edges,
+            "bounded": len(visible_ids) < len(metric_rows) or len(graph_edges) < len(edge_rows),
+            "max_nodes": max_nodes,
+        },
         "paper_graph": {
             "nodes": paper_nodes,
             "edges": paper_edges,

@@ -42,7 +42,7 @@ def test_templates_use_parameters_not_user_interpolation() -> None:
 def test_symmetric_and_path_semantics_are_bounded() -> None:
     assert "[r:COAUTHORED_WITH]-(b:Author)" in TEMPLATES[QueryAction.COAUTHORS].cypher
     path_query = TEMPLATES[QueryAction.AUTHOR_PATH].cypher
-    assert "COAUTHORED_WITH*1..4" in path_query
+    assert "COAUTHORED_WITH*1..6" in path_query
     assert "all(r IN relationships(path) WHERE r.scope_id = $scope)" in path_query
 
 

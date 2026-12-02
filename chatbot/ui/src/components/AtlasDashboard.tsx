@@ -80,6 +80,9 @@ export function AtlasDashboard({ onAsk }: AtlasDashboardProps) {
   useEffect(() => {
     if (!containerRef.current || !snapshot) return;
     graphRef.current?.destroy();
+    // Full-graph view (thousands of elements): canvas perf options, a fast deterministic
+    // layout, and labels only for the selected node. Small views keep cose + all labels.
+    const isLargeGraph = visible.nodes.length > 400;
     const graph = cytoscape({
       container: containerRef.current,
       elements: [...visible.nodes, ...visible.edges],
@@ -90,7 +93,7 @@ export function AtlasDashboard({ onAsk }: AtlasDashboardProps) {
             "background-color": (element) => COMMUNITY_COLORS[Number(element.data("community") ?? 0) % COMMUNITY_COLORS.length],
             "border-color": "#ffffff",
             "border-width": 1.5,
-            label: "data(label)",
+            label: isLargeGraph ? "" : "data(label)",
             color: "#17324d",
             "font-size": 9,
             "text-background-color": "#ffffff",
@@ -108,7 +111,7 @@ export function AtlasDashboard({ onAsk }: AtlasDashboardProps) {
             "background-color": "#18724b",
             "border-color": "#ffffff",
             "border-width": 1.5,
-            label: "data(label)",
+            label: isLargeGraph ? "" : "data(label)",
             color: "#17324d",
             "font-size": 8,
             "text-max-width": "150px",
@@ -143,10 +146,36 @@ export function AtlasDashboard({ onAsk }: AtlasDashboardProps) {
             "curve-style": "bezier",
           },
         },
-        { selector: "node:selected", style: { "border-color": "#a16207", "border-width": 4 } },
+        {
+          selector: "node:selected",
+          style: {
+            "border-color": "#a16207",
+            "border-width": 4,
+            label: "data(label)",
+            "font-size": 10,
+            color: "#17324d",
+            "text-background-color": "#ffffff",
+            "text-background-opacity": 0.92,
+            "text-background-padding": "2px",
+            "text-valign": "bottom",
+            "text-margin-y": 6,
+          },
+        },
       ],
-      layout: { name: "cose", animate: false, randomize: true, nodeRepulsion: () => 5200, idealEdgeLength: () => 86 },
-      minZoom: 0.2,
+      layout: isLargeGraph
+        ? {
+            name: "concentric",
+            animate: false,
+            padding: 28,
+            minNodeSpacing: 6,
+            concentric: (node) => Number(node.data("size") ?? 0),
+            levelWidth: () => 4,
+          }
+        : { name: "cose", animate: false, randomize: true, nodeRepulsion: () => 5200, idealEdgeLength: () => 86 },
+      textureOnViewport: isLargeGraph,
+      hideEdgesOnViewport: isLargeGraph,
+      pixelRatio: isLargeGraph ? 1 : undefined,
+      minZoom: 0.05,
       maxZoom: 3,
     });
     graph.on("tap", "node", (event) => setSelectedId(String(event.target.id())));

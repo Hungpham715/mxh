@@ -10,23 +10,23 @@
 
 === 3. TRONG PHẠM VI — SINGLE-HOP (một bước quan hệ) — 8 câu ===
 07. Maosong Sun đã công bố những bài báo nào?
-08. Minlie Huang từng viết bài cùng những ai?
+08. JingBo Zhu từng viết bài cùng những ai?
 09. Có bài nào trích dẫn hoặc được trích dẫn bởi “DiffusionNER: Boundary Diffusion for Named Entity Recognition” không?
-10. Bài “Prompting PaLM for Translation: Assessing Strategies and Performance” do những ai viết vậy?
-11. Bài “Solving Hard Analogy Questions with Relation Embedding Chains” được đăng ở hội nghị nào?
-12. Bài “FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation” có nhắc đến những phương pháp nào?
-13. Những bộ dữ liệu nào được dùng để đánh giá trong bài “CodeT5+: Open Code Large Language Models for Code Understanding and Generation”?
-14. Bài “Towards Interpretable and Efficient Automatic Reference-Based Summarization Evaluation” giải quyết bài toán nào?
+10. Bài “Rather a Nurse than a Physician - Contrastive Explanations under Investigation” do những ai viết vậy?
+11. Bài “Just Ask for Calibration: Strategies for Eliciting Calibrated Confidence Scores from Language Models Fine-Tuned with Human Feedback” được đăng ở hội nghị nào?
+12. Bài “MASSIVE: A 1M-Example Multilingual Natural Language Understanding Dataset with 51 Typologically-Diverse Languages” có nhắc đến những phương pháp nào?
+13. Những bộ dữ liệu nào được dùng để đánh giá trong bài “Do All Languages Cost the Same? Tokenization in the Era of Commercial Language Models”?
+14. Bài “Large Linguistic Models: Investigating LLMs' metalinguistic abilities” giải quyết bài toán nào?
 
 === 4. TRONG PHẠM VI — EXPLICIT MULTI-HOP (hai tác giả được nêu tên, đi qua cầu nối) — 8 câu ===
-15. Yihong Wu và Zhisong Zhang có mối liên hệ gián tiếp nào qua mạng đồng tác giả không?
-16. Nếu lần theo các bài viết chung, Sohee Yang liên hệ với Amir Globerson qua ai?
-17. Shilong Pan và Xin Song được nối với nhau qua cộng sự nào?
-18. Mối liên hệ nghiên cứu gián tiếp giữa Suman Banerjee và Diptesh Kanojia đi qua ai?
-19. Yihong Wu và Zhengyang Wang có chung một cầu nối đồng tác giả nào không?
-20. Jiwei Li liên hệ với Soyoung Yoon qua người cộng tác nào?
-21. Trong mạng đồng tác giả, ai là người nối Gal Yona với Yonatan Bitton?
-22. Qingxing Cao và Yajiao Liu được kết nối gián tiếp qua tác giả nào?
+15. Sriparna Saha và Rashmi Gupta có mối liên hệ gián tiếp nào qua mạng đồng tác giả không?
+16. Nếu lần theo các bài viết chung, Matan Eyal liên hệ với Ankur Parikh qua ai?
+17. Ali Modarressi và Qingyuan Hu được nối với nhau qua cộng sự nào?
+18. Mối liên hệ nghiên cứu gián tiếp giữa Zhen Leng Thai và Tengyu Pan đi qua ai?
+19. Zhichao Duan và Zhen Leng Thai có chung một cầu nối đồng tác giả nào không?
+20. Zhen Leng Thai liên hệ với Run Luo qua người cộng tác nào?
+21. Trong mạng đồng tác giả, ai là người nối Xiang Wan với Fuyuan Lyu?
+22. Markus Leippold và Zhengyang Qi được kết nối gián tiếp qua tác giả nào?
 
 === 5. TRONG PHẠM VI — IMPLICIT MULTI-HOP (thực thể trung gian không được nêu tên) — 8 câu ===
 23. Những người từng viết bài cùng Maosong Sun thuộc các trường đại học hoặc tổ chức nào?
@@ -35,5 +35,5 @@
 26. Philip S. Yu từng cộng tác với những người thuộc tổ chức nào?
 27. Đồng tác giả của Fei Huang đến từ những cơ quan nào?
 28. Những người viết chung bài với Tao Gui thuộc viện/trường nào?
-29. Những người từng viết bài cùng Minlie Huang thuộc các trường đại học hoặc tổ chức nào?
-30. Các cộng sự của Yuxiao Dong khai báo cơ quan nào trên chính những bài họ viết chung?
+29. Mình muốn biết đồng tác giả của Minlie Huang thuộc những cơ quan nào.
+30. Các cộng sự của Yuxiao Dong xuất thân từ trường/viện nào?

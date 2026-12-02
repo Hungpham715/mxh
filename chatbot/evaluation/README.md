@@ -14,18 +14,20 @@ human labels are `not_measured`; this project does not manufacture factuality or
 `query.txt` contains 30 manually worded Vietnamese questions in labelled sections: 3 normal,
 3 out-of-scope, and 8 questions per hop class (`single_hop`, `explicit_multi_hop`,
 `implicit_multi_hop`). Questions never refer to "the database/corpus" — they read like natural
-research questions. The full evaluation dataset `humanlike_hop_eval_v2.jsonl` holds 156 cases:
-the same 6 conversation cases plus **50 questions per hop class**. Expected facts and citations
-are fetched from the live read-only Neo4j catalog, so these labels are source-validated silver,
-not human gold. Explicit multi-hop pairs are verified to have a shortest coauthor path of at
-least 2 hops (direct coauthor pairs are single-hop and excluded).
+research questions. The current evaluation dataset `humanlike_hop_eval_v3.jsonl` holds 306 cases:
+the same 6 conversation cases plus **100 questions per hop class** (v2 with 50/hop is kept for
+reference). Expected facts and citations are fetched from the live read-only Neo4j catalog, so
+these labels are source-validated silver, not human gold. Explicit multi-hop pairs are verified
+to have a shortest coauthor path of at least 2 hops (direct coauthor pairs are single-hop and
+excluded); the AUTHOR_PATH template breaks shortest-path ties deterministically by name order.
 
 ```bash
-uv run python scripts/build_humanlike_hop_dataset_v2.py --execute
+uv run python scripts/build_humanlike_hop_dataset_v2.py --execute --per-hop 100 \
+  --case-prefix humanlike-v3 --out data/splits/humanlike_hop_eval_v3.jsonl
 uv run python -m evaluation.run_eval \
-  --dataset data/splits/humanlike_hop_eval_v2.jsonl \
+  --dataset data/splits/humanlike_hop_eval_v3.jsonl \
   --allow-silver --provider ollama --graph neo4j --max-iterations 5 --page-size 100 \
-  --output-dir reports/eval/real_humanlike_hops_v6
+  --output-dir reports/eval/real_humanlike_hops_v7
 ```
 
 For each hop class, the report computes micro answer-value `Accuracy_Jaccard = TP / (TP + FP + FN)`,
@@ -44,5 +46,7 @@ Older predictions without `answer_values` fall back to scoring the raw answer te
 
 For short answers (<= 8 values) the runtime may accept LLM-composed prose, but only when every
 canonical value appears verbatim and the prose stays within a small wrapper budget; long lists
-always use the deterministic composer. This guards completeness and grounding, not full semantic
-verification — LLM-judge factuality/hallucination metrics remain `not_measured`.
+always use the deterministic composer, which renders them as numbered lines after a natural
+intro and a conversational closing (never a dry info-only dump). This guards completeness and
+grounding, not full semantic verification — LLM-judge factuality/hallucination metrics remain
+`not_measured`.

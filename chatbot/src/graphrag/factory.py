@@ -24,6 +24,7 @@ def build_dependencies(settings: Settings):
             settings.ollama_base_url,
             settings.ollama_model,
             settings.ollama_timeout_seconds,
+            settings.ollama_num_threads,
         )
     else:
         llm = HFCPUProvider(settings.hf_model_id, settings.model_adapter_path, settings.use_adapter)

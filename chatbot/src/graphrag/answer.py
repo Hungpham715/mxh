@@ -27,6 +27,9 @@ LLM_PATH_MAX_VALUES = 8
 LLM_PATH_MAX_VALUE_CHARS = 700
 # Extra characters allowed around the copied values (greeting, subject phrase, punctuation).
 LLM_PATH_WRAPPER_BUDGET = 300
+# Value sets up to this size stay inline in one sentence; larger ones become numbered lines.
+LIST_INLINE_LIMIT = 8
+LIST_CLOSING = "Mình cần em nói rõ thêm về mục nào thì cứ hỏi em nhé."
 
 COUNT_NOUNS = {
     "AUTHORED": "bài báo",
@@ -235,71 +238,107 @@ class GroundedAnswerGenerator:
         truncated: bool,
         status: str,
     ) -> str:
-        """Deterministic natural-Vietnamese composition; every value is embedded verbatim."""
+        """Deterministic natural-Vietnamese composition; every value is embedded verbatim.
+
+        Short value sets are woven into one sentence; long lists become numbered lines after
+        a natural intro, followed by a conversational closing instead of a dry fact dump.
+        """
         grouped = cls._values_by_predicate(facts)
         predicates = set(grouped)
         subject = subject_name or "tác giả bạn hỏi"
-        joined = "; ".join(values)
+        rendered = cls._render_values(values)
         count = len(values)
 
         if "COAUTHOR_PATH" in predicates:
             paths = grouped["COAUTHOR_PATH"]
-            body = "chuỗi đồng tác giả ngắn nhất nối hai tác giả là " + "; ".join(paths)
+            body = (
+                "hai tác giả này có liên hệ gián tiếp với nhau ạ — chuỗi đồng tác giả ngắn nhất là "
+                + "; ".join(paths)
+            )
         elif predicates == {"AUTHORED"}:
-            body = f"trong khoảng 2023–2025, {subject} có {count} bài báo được ghi nhận: {joined}"
+            body = f"trong khoảng 2023–2025, {subject} có {count} bài báo được ghi nhận ạ:{rendered}"
         elif "AUTHORED" in predicates and "AFFILIATED_WITH_ON_PAPER" in predicates:
             papers = grouped["AUTHORED"]
             institutions = grouped["AFFILIATED_WITH_ON_PAPER"]
+            separator = "" if len(papers) > LIST_INLINE_LIMIT else ". "
             body = (
-                f"trong khoảng 2023–2025, {subject} có {len(papers)} bài báo được ghi nhận: "
-                + "; ".join(papers)
-                + ". Các cơ quan của " + subject + " được ghi nhận trên những bài này gồm: "
-                + "; ".join(institutions)
+                f"trong khoảng 2023–2025, {subject} có {len(papers)} bài báo được ghi nhận ạ:"
+                + cls._render_values(papers)
+                + separator + "Về cơ quan, những bài này ghi nhận " + subject + " thuộc:"
+                + cls._render_values(institutions)
             )
         elif predicates == {"AFFILIATED_WITH_ON_PAPER"}:
-            body = f"cơ quan của {subject} được ghi nhận trên các bài báo gồm: {joined}"
+            body = f"theo các bài báo, cơ quan của {subject} được ghi nhận gồm ạ:{rendered}"
         elif "COAUTHOR_AFFILIATION_ON_SHARED_PAPER" in predicates:
             body = (
-                f"các cộng sự từng viết bài cùng {subject} thuộc những cơ quan sau "
-                f"(ghi nhận trên chính bài viết chung): {joined}"
+                f"các cộng sự từng viết bài cùng {subject} thuộc những cơ quan sau ạ "
+                f"(ghi nhận trên chính bài viết chung):{rendered}"
             )
         elif predicates == {"COAUTHORED_WITH"}:
-            body = f"{subject} từng viết bài cùng {count} tác giả: {joined}"
+            body = f"{subject} từng viết bài cùng {count} tác giả ạ:{rendered}"
         elif predicates == {"SHARED_PAPER_WITH"}:
-            body = f"hai tác giả bạn hỏi có {count} bài viết chung: {joined}"
+            body = f"hai tác giả bạn hỏi có {count} bài viết chung ạ:{rendered}"
         elif predicates <= {"FIRST_AUTHOR_OF", "OTHER_AUTHOR_OF"}:
-            body = f"bài báo bạn hỏi do {count} tác giả viết: {joined}"
+            body = f"bài báo bạn hỏi do {count} tác giả viết ạ:{rendered}"
         elif predicates == {"APPEARS_IN"}:
-            body = f"bài báo bạn hỏi được đăng ở {joined}"
+            body = "bài báo bạn hỏi xuất hiện ở venue là" + rendered
         elif predicates <= {"CITES_IN_CORPUS", "CITED_BY_IN_CORPUS"}:
-            body = f"các bài báo có liên quan trích dẫn với bài bạn hỏi gồm {count} bài: {joined}"
+            body = f"các bài báo có liên quan trích dẫn với bài bạn hỏi gồm {count} bài ạ:{rendered}"
         elif predicates == {"HAS_LABELLED_PAPER"}:
-            body = f"chủ đề bạn hỏi có {count} bài báo được ghi nhận: {joined}"
+            body = f"chủ đề bạn hỏi có {count} bài báo được ghi nhận ạ:{rendered}"
         elif predicates == {"USES_METHOD"}:
-            body = f"bài báo bạn hỏi nhắc đến {count} phương pháp (trích xuất từ tóm tắt): {joined}"
+            body = f"bài báo bạn hỏi nhắc đến {count} phương pháp ạ (trích xuất từ tóm tắt):{rendered}"
         elif predicates == {"EVALUATED_ON"}:
-            body = f"bài báo bạn hỏi được đánh giá trên {count} bộ dữ liệu (trích xuất từ tóm tắt): {joined}"
+            body = (
+                f"bài báo bạn hỏi được đánh giá trên {count} bộ dữ liệu ạ "
+                f"(trích xuất từ tóm tắt):{rendered}"
+            )
         elif predicates == {"ADDRESSES_TASK"}:
-            body = f"bài báo bạn hỏi giải quyết {count} bài toán (trích xuất từ tóm tắt): {joined}"
+            body = f"bài báo bạn hỏi giải quyết {count} bài toán ạ (trích xuất từ tóm tắt):{rendered}"
         elif predicates == {"METHOD_USED_BY_PAPER"}:
-            body = f"có {count} bài báo sử dụng phương pháp bạn hỏi: {joined}"
+            body = f"có {count} bài báo sử dụng phương pháp bạn hỏi ạ:{rendered}"
         elif predicates == {"DATASET_USED_BY_PAPER"}:
-            body = f"có {count} bài báo được đánh giá trên bộ dữ liệu bạn hỏi: {joined}"
+            body = f"có {count} bài báo được đánh giá trên bộ dữ liệu bạn hỏi ạ:{rendered}"
         elif predicates == {"TASK_ADDRESSED_BY_PAPER"}:
-            body = f"có {count} bài báo giải quyết bài toán bạn hỏi: {joined}"
+            body = f"có {count} bài báo giải quyết bài toán bạn hỏi ạ:{rendered}"
         elif predicates <= {"RANKED_BY_COAUTHOR_COUNT", "RANKED_METHOD_BY_PAPER_COUNT"}:
-            body = f"xếp hạng ghi nhận được như sau: {joined}"
+            body = f"xếp hạng ghi nhận được như sau ạ:{rendered}"
         elif predicates == {"ORG_COAUTHORED_WITH"}:
-            body = f"tổ chức bạn hỏi hợp tác với {count} tổ chức khác: {joined}"
+            body = f"tổ chức bạn hỏi hợp tác với {count} tổ chức khác ạ:{rendered}"
         else:
-            body = f"kết quả ghi nhận được gồm: {joined}"
+            body = f"kết quả ghi nhận được gồm ạ:{rendered}"
 
-        text = "Dạ, em xin trả lời câu này: " + body + "."
+        text = "Dạ, em xin trả lời câu này: " + body
+        if cls._has_long_list(grouped):
+            # A long list may be followed by a short inline sentence (profile institutions);
+            # close that sentence before the conversational closing paragraph.
+            if text.endswith("\n\n"):
+                text += LIST_CLOSING
+            else:
+                text += ".\n\n" + LIST_CLOSING
+        else:
+            text += "."
         if truncated:
             text += " Lưu ý: kết quả bị giới hạn, vẫn còn dữ liệu chưa được hiển thị hết."
         elif status == "partial":
             text += " Lưu ý: kết quả có thể chưa đầy đủ."
         return text
+
+    @staticmethod
+    def _render_values(values: list[str]) -> str:
+        """Inline semicolons for short sets; a Markdown numbered list for long ones.
+
+        The blank lines around the list keep Markdown renderers (the UI uses ReactMarkdown)
+        from absorbing surrounding sentences into the list items.
+        """
+        if len(values) <= LIST_INLINE_LIMIT:
+            return " " + "; ".join(values)
+        lines = [f"{index}. {value}" for index, value in enumerate(values, start=1)]
+        return "\n\n" + "\n".join(lines) + "\n\n"
+
+    @staticmethod
+    def _has_long_list(grouped: dict[str, list[str]]) -> bool:
+        return any(len(group) > LIST_INLINE_LIMIT for group in grouped.values())
 
     async def generate_from_history(self, question: str, history: list[dict[str, str]]) -> str:
         """Answer a conversation meta-question strictly from the provided history."""

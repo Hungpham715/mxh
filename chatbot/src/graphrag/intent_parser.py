@@ -507,8 +507,21 @@ class IntentParser:
             "duoc noi",
             "duoc ket noi",
             "lien he voi",
+            "day lien he",
+            "mat xich",
         )
-        affiliation_markers = ("co quan", "to chuc", "affiliation", "truong dai hoc", "truong", "vien")
+        affiliation_markers = (
+            "co quan",
+            "to chuc",
+            "affiliation",
+            "truong dai hoc",
+            "truong",
+            "vien",
+            "cong tac o dau",
+            "lam viec o dau",
+            "o dau theo",
+            "xuat than",
+        )
         coauthor_markers = (
             "dong tac gia",
             "cong su",
@@ -516,7 +529,9 @@ class IntentParser:
             "viet bai cung",
             "viet chung",
             "lam viec cung",
-            "cong tac",
+            # "công tác ở đâu" (work at) and "cộng tác với" (collaborate with) collapse to the
+            # same diacritic-free "cong tac"; only the collaboration preposition means coauthors.
+            "cong tac voi",
             "dung ten bai bao voi",
         )
         # Wording that asks for the paper list itself, as opposed to mentioning papers only as
@@ -525,11 +540,22 @@ class IntentParser:
             "nhung bai",
             "bai nao",
             "cac bai cua",
+            "bai bao cua",
+            "cac bai da cong bo",
+            "bao nhieu bai",
             "cong trinh nao",
             "cong bo cua",
             "ho so",
             "liet ke",
             "danh sach bai",
+        )
+        # Affiliation asked for the named author personally, with papers only as the recording
+        # source ("ghi nhận tác giả này thuộc viện/trường nào"): still author_affiliations.
+        affiliation_evidence_markers = (
+            "tac gia nay thuoc",
+            "ghi nhan tac gia",
+            "thuoc vien",
+            "thuoc truong",
         )
 
         if len(authors) >= 2 and any(marker in normalized for marker in path_markers):
@@ -543,6 +569,8 @@ class IntentParser:
                 "cong trinh chung",
                 "viet boi ca",
                 "cung dung ten",
+                "cung viet",
+                "hop tac",
             )
         ):
             target = IntentName.SHARED_PAPERS
@@ -550,8 +578,13 @@ class IntentParser:
             asks_affiliations = any(marker in normalized for marker in affiliation_markers)
             asks_about_coauthors = any(marker in normalized for marker in coauthor_markers)
             asks_paper_list = any(marker in normalized for marker in paper_list_markers)
+            asks_own_affiliation_evidence = any(
+                marker in normalized for marker in affiliation_evidence_markers
+            )
             if asks_affiliations and asks_about_coauthors:
                 target = IntentName.COAUTHOR_AFFILIATIONS
+            elif asks_affiliations and asks_own_affiliation_evidence:
+                target = IntentName.AUTHOR_AFFILIATIONS
             elif asks_affiliations and asks_paper_list:
                 target = IntentName.AUTHOR_PAPERS
                 requested_fields.append("affiliations")
@@ -562,22 +595,17 @@ class IntentParser:
             elif asks_about_coauthors:
                 # Asking about the people themselves (no institution wording): coauthors.
                 target = IntentName.COAUTHORS
-        elif len(papers) == 1 and any(
-            marker in normalized
-            for marker in (
-                "do ai viet",
-                "do nhung ai viet",
-                "tac gia cua",
-                "danh sach tac gia",
-                "duoc viet boi",
-                "nhom tac gia",
-                "dung ten bai",
-                "ai la tac gia",
-            )
-        ):
-            target = IntentName.PAPER_AUTHORS
+            elif asks_paper_list:
+                # Paper-list wording with neither institution nor collaborator wording.
+                target = IntentName.AUTHOR_PAPERS
+        elif len(papers) == 1:
+            target = IntentParser._paper_relation_target(normalized)
+            if target is None:
+                target = IntentParser._typed_relation_target(normalized, catalog_mentions)
         else:
             target = IntentParser._typed_relation_target(normalized, catalog_mentions)
+            if target is None:
+                target = IntentParser._single_label_target(catalog_mentions)
 
         if target is None:
             return intent
@@ -598,6 +626,82 @@ class IntentParser:
                 "unsupported": False,
             }
         )
+
+    @staticmethod
+    def _single_label_target(catalog_mentions: list[EntityMention]) -> IntentName | None:
+        """Infer the intent when every trusted mention has a label with exactly one catalog intent.
+
+        Topic, Institution, Method, Dataset, and Task each back exactly one intent in
+        INTENT_ENTITY_REQUIREMENTS, so a question naming only such entities has no ambiguity
+        left to resolve (for example "Cho mình xem các bài về <Topic>"). Author and Paper back
+        several intents each and are never inferred here.
+        """
+        unique_label_intents = {
+            "Topic": IntentName.TOPIC_PAPERS,
+            "Institution": IntentName.ORG_COLLABORATIONS,
+            "Method": IntentName.METHOD_PAPERS,
+            "Dataset": IntentName.DATASET_PAPERS,
+            "Task": IntentName.TASK_PAPERS,
+        }
+        if not catalog_mentions:
+            return None
+        labels = {mention.type for mention in catalog_mentions}
+        if len(labels) != 1:
+            return None
+        return unique_label_intents.get(labels.pop())
+
+    @staticmethod
+    def _paper_relation_target(normalized_question: str) -> IntentName | None:
+        """Deterministic relation cues for questions naming exactly one paper.
+
+        The 0.6B router mixes up paper-centric intents (venue vs authors vs enrichment).
+        Each marker set below spells out the requested relation explicitly in natural
+        Vietnamese, so the wording decides the intent; the most specific contracts are
+        checked first and unmatched questions stay with the model's choice.
+        """
+        author_markers = (
+            "do ai viet",
+            "do nhung ai viet",
+            "tac gia cua",
+            "cong trinh cua",
+            "danh sach tac gia",
+            "duoc viet boi",
+            "nhom tac gia",
+            "nhom nghien cuu",
+            "dung ten bai",
+            "ai la tac gia",
+            "ai viet",
+            "dung sau",
+        )
+        venue_markers = (
+            "hoi nghi",
+            "tap chi",
+            "venue",
+            "proceedings",
+            "dang o dau",
+            "duoc dang",
+            "cong bo o dau",
+            "noi cong bo",
+            "xuat hien o",
+            "xuat hien trong",
+        )
+        citation_markers = ("trich dan",)
+        method_markers = ("phuong phap", "ky thuat")
+        dataset_markers = ("bo du lieu", "benchmark", "du lieu", "thu nghiem")
+        task_markers = ("bai toan", "van de", "muc tieu nghien cuu", "muc tieu")
+
+        cue_groups = (
+            (author_markers, IntentName.PAPER_AUTHORS),
+            (venue_markers, IntentName.PAPER_VENUE),
+            (citation_markers, IntentName.PAPER_CITATIONS),
+            (method_markers, IntentName.PAPER_METHODS),
+            (dataset_markers, IntentName.PAPER_DATASETS),
+            (task_markers, IntentName.PAPER_TASKS),
+        )
+        for markers, intent_name in cue_groups:
+            if any(marker in normalized_question for marker in markers):
+                return intent_name
+        return None
 
     @staticmethod
     def _typed_relation_target(

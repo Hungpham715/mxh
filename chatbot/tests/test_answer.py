@@ -162,3 +162,48 @@ def test_path_orientation_is_canonicalized_both_ways() -> None:
     # A different bridge is still a different answer.
     other_bridge = compose_grounded_answer([path_fact(["Yihong Wu", "Someone Else", "Zhisong Zhang"])])
     assert other_bridge.values != forward.values
+
+
+def test_long_list_renders_numbered_lines_with_natural_closing() -> None:
+    from graphrag.answer import compose_grounded_answer
+
+    facts = [_authored_fact(f"p{i}", f"Paper Title Number {i}") for i in range(12)]
+    answer = compose_grounded_answer(facts, subject_name="An Nguyen")
+    assert len(answer.values) == 12
+    assert "1. Paper Title Number 0" in answer.text
+    assert "12. Paper Title Number 11" in answer.text
+    assert answer.text.startswith("Dạ, em xin trả lời câu này:")
+    assert "cứ hỏi em nhé" in answer.text
+    for fact in facts:
+        assert fact.value["name"] in answer.text
+
+
+def test_short_list_stays_one_natural_sentence() -> None:
+    from graphrag.answer import compose_grounded_answer
+
+    facts = [_authored_fact("p1", "Paper One"), _authored_fact("p2", "Paper Two")]
+    answer = compose_grounded_answer(facts, subject_name="An Nguyen")
+    assert "\n" not in answer.text
+    assert "Paper One; Paper Two" in answer.text
+    assert answer.text.endswith(".")
+
+
+def test_profile_long_papers_short_institutions_stays_readable() -> None:
+    from graphrag.answer import compose_grounded_answer
+
+    facts = [_authored_fact(f"p{i}", f"Paper Title Number {i}") for i in range(10)]
+    facts.append(
+        GraphFact(
+            fact_id="a1",
+            subject_id="author:an",
+            predicate="AFFILIATED_WITH_ON_PAPER",
+            object_id="inst:hust",
+            value={"name": "HUST"},
+            claim_type="graph_relation",
+        )
+    )
+    answer = compose_grounded_answer(facts, subject_name="An Nguyen")
+    assert "10. Paper Title Number 9" in answer.text
+    assert "HUST." in answer.text
+    assert answer.text.endswith("cứ hỏi em nhé.")
+    assert "HUST.Mình" not in answer.text

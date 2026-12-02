@@ -20,9 +20,12 @@ class Settings(BaseModel):
     frontend_origin: str = "http://localhost:5173"
     max_iterations: int = Field(default=5, ge=1, le=5)
     max_records_per_query: int = Field(default=100, ge=1, le=100)
-    max_graph_hops: int = Field(default=4, ge=1, le=4)
+    max_graph_hops: int = Field(default=6, ge=1, le=6)
     request_timeout_seconds: float = Field(default=120, gt=0, le=300)
     ollama_timeout_seconds: float = Field(default=120, gt=0, le=300)
+    # Cap CPU threads per Ollama request: full 20-core inference saturated the laptop
+    # (thermal/memory pressure, system freezes). 8 threads keeps the machine responsive.
+    ollama_num_threads: int = Field(default=8, ge=1, le=64)
     entity_cache_ttl_seconds: int = Field(default=900, ge=30)
     fuzzy_score_threshold: float = Field(default=90, ge=0, le=100)
     fuzzy_score_margin: float = Field(default=8, ge=0, le=100)
