@@ -67,6 +67,16 @@ async def test_rescue_uses_history_for_pronoun(linker: EntityLinker) -> None:
 
 
 @pytest.mark.asyncio
+async def test_paper_followup_does_not_guess_from_previous_list(linker: EntityLinker) -> None:
+    history = [
+        {"role": "user", "content": "Bài Graph Evidence for NLP là gì?"},
+        {"role": "assistant", "content": "Graph Evidence for NLP; Safe Language Models"},
+    ]
+    mentions = await linker.rescue_mentions("paper_summary", "Nội dung bài báo đó?", history)
+    assert mentions == []
+
+
+@pytest.mark.asyncio
 async def test_rescue_returns_empty_for_entity_free_intent(linker: EntityLinker) -> None:
     assert await linker.rescue_mentions("network_top", "Top tác giả?", []) == []
 

@@ -43,6 +43,7 @@ QUESTION_TEMPLATES = {
     QueryAction.AUTHOR_AFFILIATIONS: "{a} gắn với tổ chức nào theo từng bài báo?",
     QueryAction.COAUTHOR_AFFILIATIONS: "Tổ chức của đồng tác giả {a} trên bài chung là gì?",
     QueryAction.PAPER_AUTHORS: "Ai là tác giả của {p}?",
+    QueryAction.PAPER_SUMMARY: "Bài {p} nói về nội dung gì?",
     QueryAction.TOPIC_PAPERS: "Các bài đã gắn nhãn chủ đề {t} là gì?",
     QueryAction.PAPER_VENUE: "Bài {p} xuất hiện ở venue nào?",
     QueryAction.PAPER_CITATIONS: "Bài {p} được trích dẫn bởi bài nào trong corpus?",
@@ -85,6 +86,10 @@ QUESTION_VARIANTS = {
     QueryAction.PAPER_AUTHORS: (
         "Ai là tác giả của {p}?",
         "Bài {p} có danh sách tác giả nào?",
+    ),
+    QueryAction.PAPER_SUMMARY: (
+        "Bài {p} nói về nội dung gì?",
+        "Tóm tắt công trình {p} theo abstract.",
     ),
     QueryAction.TOPIC_PAPERS: (
         "Các bài đã gắn nhãn chủ đề {t} là gì?",
@@ -208,6 +213,7 @@ def _legacy_specs(authors, papers, topics, institutions, methods, datasets, task
         Spec(QueryAction.AUTHOR_AFFILIATIONS, dict(author_params), a, mention_a),
         Spec(QueryAction.COAUTHOR_AFFILIATIONS, dict(author_params), a, mention_a),
         Spec(QueryAction.PAPER_AUTHORS, {"paper_id": paper.id}, p, mention_paper),
+        Spec(QueryAction.PAPER_SUMMARY, {"paper_id": paper.id}, p, mention_paper),
         Spec(
             QueryAction.TOPIC_PAPERS,
             {"topic_id": topic.id, "year_from": None, "year_to": None},
@@ -290,6 +296,7 @@ def _sampled_specs(
         mention = [EntityMention(text=paper.name, type="Paper")]
         values = {"p": paper.name}
         specs.append(Spec(QueryAction.PAPER_AUTHORS, {"paper_id": paper.id}, values, mention))
+        specs.append(Spec(QueryAction.PAPER_SUMMARY, {"paper_id": paper.id}, values, mention))
         specs.append(Spec(QueryAction.PAPER_VENUE, {"paper_id": paper.id}, values, mention))
         specs.append(
             Spec(QueryAction.PAPER_CITATIONS, {"paper_id": paper.id, "direction": "both"}, values, mention)
@@ -372,7 +379,7 @@ def _answer_from_facts(facts) -> str:
     seen: set[str] = set()
     for fact in facts:
         value = fact.value if isinstance(fact.value, dict) else {}
-        name = value.get("name") if isinstance(value, dict) else None
+        name = value.get("abstract") if fact.predicate == "PAPER_ABSTRACT" else value.get("name")
         if name is None:
             name = fact.object_id
         if name is None:

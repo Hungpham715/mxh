@@ -18,21 +18,22 @@ from datasets.io import read_models, write_models
 from datasets.schema import QuestionCase, ReviewStatus
 from datasets.split import assert_no_entity_leakage, assign_splits
 from evaluation.run_eval import _label_level
+from graphrag.models import QueryAction
 
 
 @pytest.mark.asyncio
 async def test_fake_generation_covers_all_query_templates() -> None:
     cases = await generate(provider="fake", seed=42, limit=20, execute=False)
-    assert len(cases) == 19
-    assert len({case.expected_query.intent for case in cases}) == 19
+    assert len(cases) == len(QueryAction)
+    assert len({case.expected_query.intent for case in cases}) == len(QueryAction)
     assert all(case.review_status == ReviewStatus.NEEDS_REVIEW for case in cases)
 
 
 @pytest.mark.asyncio
 async def test_silver_validation_requeries_graph_and_matches_generated_facts() -> None:
-    cases = await generate(provider="fake", seed=42, limit=12, execute=False)
+    cases = await generate(provider="fake", seed=42, limit=len(QueryAction), execute=False)
     rows, stats = await validate_cases_against_graph(cases, provider="fake", execute=False)
-    assert stats == {"yes": 12, "no": 0}
+    assert stats == {"yes": len(QueryAction), "no": 0}
     assert all(row["reviewer_note"] == "silver_auto:graph_requery_exact_match" for row in rows)
 
 
@@ -319,17 +320,18 @@ def test_humanlike_hop_dataset_v3_has_hundred_questions_per_hop() -> None:
 
 def test_query_txt_is_thirty_sectioned_natural_questions() -> None:
     root = Path(__file__).resolve().parents[1]
-    cases = read_models(root / "data/splits/humanlike_hop_eval_v3.jsonl", QuestionCase)
-    dataset_questions = {case.question for case in cases}
     lines = (root / "query.txt").read_text(encoding="utf-8").splitlines()
     headers = [line for line in lines if line.startswith("===")]
     assert len(headers) == 5
     numbered = [line for line in lines if re.match(r"^\d{2}\.\s", line)]
     assert len(numbered) == 30
     questions = [re.sub(r"^\d{2}\.\s+", "", line) for line in numbered]
-    assert all(question in dataset_questions for question in questions)
-    banned = ("corpus", "tập dữ liệu", "cơ sở dữ liệu", "dữ liệu của bạn", "trong db", "db này")
-    assert all(not any(phrase in question.casefold() for phrase in banned) for question in questions)
+    assert len(set(questions)) == 30
+    assert any("nội dung" in question.casefold() for question in questions)
+    assert any("phương pháp" in question.casefold() for question in questions)
+    assert any("bộ dữ liệu" in question.casefold() for question in questions)
+    assert any("bài toán" in question.casefold() for question in questions)
+    assert any("bài báo đó" in question.casefold() for question in questions)
     section_sizes = []
     current = 0
     for line in lines:
@@ -340,7 +342,7 @@ def test_query_txt_is_thirty_sectioned_natural_questions() -> None:
         elif re.match(r"^\d{2}\.\s", line):
             current += 1
     section_sizes.append(current)
-    assert section_sizes == [3, 3, 8, 8, 8]
+    assert section_sizes == [3, 6, 9, 8, 4]
 
 
 @pytest.mark.asyncio
@@ -350,7 +352,7 @@ async def test_dataset_audit_reports_action_coverage_without_inventing_gold(tmp_
     write_models(input_path, cases)
     manifest = build_manifest(cases, input_path)
     assert manifest["quality_status"] == "pass"
-    assert len(manifest["actions_present"]) == 19
+    assert len(manifest["actions_present"]) == len(QueryAction)
     assert manifest["silver_cases"] == 0
     assert manifest["nonhuman_source_review_cases"] == 0
     assert manifest["human_gold_cases"] == 0

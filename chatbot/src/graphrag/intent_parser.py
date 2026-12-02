@@ -97,6 +97,7 @@ INTENT_ENTITY_REQUIREMENTS: dict[IntentName, tuple[str, int]] = {
     IntentName.AUTHOR_AFFILIATIONS: ("Author", 1),
     IntentName.COAUTHOR_AFFILIATIONS: ("Author", 1),
     IntentName.PAPER_AUTHORS: ("Paper", 1),
+    IntentName.PAPER_SUMMARY: ("Paper", 1),
     IntentName.TOPIC_PAPERS: ("Topic", 1),
     IntentName.PAPER_VENUE: ("Paper", 1),
     IntentName.PAPER_CITATIONS: ("Paper", 1),
@@ -126,6 +127,7 @@ INTENT_DESCRIPTIONS: dict[IntentName, str] = {
     ),
     IntentName.COAUTHOR_AFFILIATIONS: ("cơ quan của những người đã cộng tác/viết bài cùng tác giả được nêu"),
     IntentName.PAPER_AUTHORS: "danh sách tác giả đã viết một bài báo",
+    IntentName.PAPER_SUMMARY: "nội dung, vấn đề, đóng góp hoặc tóm tắt của một bài báo",
     IntentName.TOPIC_PAPERS: "các bài báo thuộc một chủ đề",
     IntentName.PAPER_VENUE: "venue nơi một bài báo xuất hiện",
     IntentName.PAPER_CITATIONS: "trích dẫn đi/đến của một bài báo",
@@ -689,11 +691,15 @@ class IntentParser:
         method_markers = ("phuong phap", "ky thuat")
         dataset_markers = ("bo du lieu", "benchmark", "du lieu", "thu nghiem")
         task_markers = ("bai toan", "van de", "muc tieu nghien cuu", "muc tieu")
+        summary_markers = (
+            "noi dung", "tom tat", "ve van de gi", "ve gi", "la gi", "dong gop", "nghien cuu gi",
+        )
 
         cue_groups = (
             (author_markers, IntentName.PAPER_AUTHORS),
             (venue_markers, IntentName.PAPER_VENUE),
             (citation_markers, IntentName.PAPER_CITATIONS),
+            (summary_markers, IntentName.PAPER_SUMMARY),
             (method_markers, IntentName.PAPER_METHODS),
             (dataset_markers, IntentName.PAPER_DATASETS),
             (task_markers, IntentName.PAPER_TASKS),

@@ -1,4 +1,5 @@
 import cytoscape, { type Core } from "cytoscape";
+import fcose from "cytoscape-fcose";
 import { BookOpen, CircleDot, Database, ExternalLink, Search, ShieldCheck, Users } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { getAtlasSnapshot } from "../lib/api";
@@ -7,6 +8,7 @@ import type { AtlasNode, AtlasPaperNode, AtlasSnapshot } from "../lib/types";
 const COMMUNITY_COLORS = [
   "#2764ae", "#a16207", "#18724b", "#8b4ea1", "#bd4b3e", "#397f8c", "#6d7335", "#6d5ca8",
 ];
+cytoscape.use(fcose);
 
 interface AtlasDashboardProps {
   onAsk: (question: string) => void;
@@ -80,8 +82,8 @@ export function AtlasDashboard({ onAsk }: AtlasDashboardProps) {
   useEffect(() => {
     if (!containerRef.current || !snapshot) return;
     graphRef.current?.destroy();
-    // Full-graph view (thousands of elements): canvas perf options, a fast deterministic
-    // layout, and labels only for the selected node. Small views keep cose + all labels.
+    // Use the edges to position nodes in both views. Concentric arranged authors into
+    // artificial rings unrelated to the coauthorship network.
     const isLargeGraph = visible.nodes.length > 400;
     const graph = cytoscape({
       container: containerRef.current,
@@ -163,14 +165,7 @@ export function AtlasDashboard({ onAsk }: AtlasDashboardProps) {
         },
       ],
       layout: isLargeGraph
-        ? {
-            name: "concentric",
-            animate: false,
-            padding: 28,
-            minNodeSpacing: 6,
-            concentric: (node) => Number(node.data("size") ?? 0),
-            levelWidth: () => 4,
-          }
+        ? ({ name: "fcose", quality: "draft", animate: false, randomize: true, nodeSeparation: 45 } as fcose.FcoseLayoutOptions)
         : { name: "cose", animate: false, randomize: true, nodeRepulsion: () => 5200, idealEdgeLength: () => 86 },
       textureOnViewport: isLargeGraph,
       hideEdgesOnViewport: isLargeGraph,
@@ -225,8 +220,8 @@ export function AtlasDashboard({ onAsk }: AtlasDashboardProps) {
           </div>
           <div ref={containerRef} className="cytoscape-canvas" aria-label={graphKind === "authors" ? "Đồ thị đồng tác giả tương tác" : "Đồ thị trích dẫn bài báo tương tác"} />
           <p className="graph-note">{graphKind === "authors"
-            ? `Kích thước node phản ánh số đồng tác giả; độ dày cạnh phản ánh số bài viết chung. Hiển thị tối đa ${snapshot.graph.max_nodes} tác giả.`
-            : `Mũi tên đi từ bài trích dẫn đến bài được trích dẫn. Snapshot có ${snapshot.paper_graph.stats.citation_edges} cạnh trích dẫn nội bộ; corpus không đại diện cho toàn bộ OpenAlex.`}</p>
+            ? `Vị trí được tính từ các cạnh đồng tác giả; dữ liệu không có tọa độ tự nhiên. Kích thước node phản ánh số đồng tác giả, độ dày cạnh phản ánh số bài viết chung. Đang hiển thị ${visible.nodes.length}/${snapshot.network_stats.authors_total} tác giả.`
+            : `Corpus có ${Object.entries(snapshot.paper_graph.stats.papers_by_year).map(([year, count]) => `${year}: ${formatNumber(count)}`).join(" · ")} bài. Có ${formatNumber(snapshot.paper_graph.stats.isolates)} bài không có trích dẫn nội bộ; ${formatNumber(snapshot.paper_graph.stats.citation_edges)} mũi tên đi từ bài trích dẫn đến bài được trích dẫn. Đang hiển thị ${visible.nodes.length}/${snapshot.paper_graph.stats.papers_total} bài; corpus không đại diện cho toàn bộ OpenAlex.`}</p>
         </article>
 
         <aside className="atlas-inspector">

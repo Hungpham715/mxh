@@ -3,7 +3,6 @@ import ReactMarkdown from "react-markdown";
 import rehypeSanitize from "rehype-sanitize";
 import type { Message } from "../lib/types";
 import { EvidencePanel } from "./EvidencePanel";
-import { TracePanel } from "./TracePanel";
 
 export function ChatMessage({ message }: { message: Message }) {
   const isAssistant = message.role === "assistant";
@@ -46,7 +45,6 @@ export function ChatMessage({ message }: { message: Message }) {
           </div>
         )}
         {response && <EvidencePanel sources={response.sources} />}
-        {response?.trace && <TracePanel steps={response.trace} stopReason={response.stop_reason} />}
         {isAssistant && !message.pending && (
           <button className="copy-button" onClick={copyAnswer} aria-label="Sao chép câu trả lời">
             <Copy aria-hidden="true" /> Sao chép

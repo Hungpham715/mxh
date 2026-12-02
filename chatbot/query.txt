@@ -1,39 +1,39 @@
-=== 1. CÂU HỎI THƯỜNG NGÀY (NORMAL) — 3 câu ===
-01. Xin chào, hôm nay bạn thế nào?
-02. Cảm ơn nhé, bạn có thể giúp mình một chút được không?
-03. Trước khi bắt đầu, bạn giới thiệu ngắn gọn về mình được chứ?
+=== 1. HỘI THOẠI THƯỜNG NGÀY / NGOÀI PHẠM VI ===
+01. Xin chào, bạn có thể giúp mình tra cứu gì trong corpus này?
+02. Cảm ơn nhé.
+03. Ngày mai Hà Nội có mưa không?
 
-=== 2. CÂU HỎI NGOÀI PHẠM VI (OUT OF SCOPE) — 3 câu ===
-04. Bạn hiểu gì về AI cho y tế? Mình muốn nghe một bức tranh tổng quan.
-05. Ngày mai Hà Nội có mưa không nhỉ?
-06. Mình có ba ngày ở Đà Nẵng, bạn gợi ý lịch trình giúp mình nhé?
+=== 2. NỘI DUNG VÀ ĐÓNG GÓP CỦA BÀI BÁO ===
+04. Bài “Cost-Optimal Grouped-Query Attention for Long-Context Modeling” nói về vấn đề gì?
+05. Bài “VideoScore: Building Automatic Metrics to Simulate Fine-grained Human Feedback for Video Generation” có nội dung gì?
+06. Bài “DiffusionNER: Boundary Diffusion for Named Entity Recognition” là gì?
+07. Tóm tắt bài “MASSIVE: A 1M-Example Multilingual Natural Language Understanding Dataset with 51 Typologically-Diverse Languages”.
+08. Bài “Large Linguistic Models: Investigating LLMs' metalinguistic abilities” nghiên cứu vấn đề gì?
+09. Đóng góp của bài “Cost-Optimal Grouped-Query Attention for Long-Context Modeling” là gì theo abstract?
 
-=== 3. TRONG PHẠM VI — SINGLE-HOP (một bước quan hệ) — 8 câu ===
-07. Maosong Sun đã công bố những bài báo nào?
-08. JingBo Zhu từng viết bài cùng những ai?
-09. Có bài nào trích dẫn hoặc được trích dẫn bởi “DiffusionNER: Boundary Diffusion for Named Entity Recognition” không?
-10. Bài “Rather a Nurse than a Physician - Contrastive Explanations under Investigation” do những ai viết vậy?
-11. Bài “Just Ask for Calibration: Strategies for Eliciting Calibrated Confidence Scores from Language Models Fine-Tuned with Human Feedback” được đăng ở hội nghị nào?
-12. Bài “MASSIVE: A 1M-Example Multilingual Natural Language Understanding Dataset with 51 Typologically-Diverse Languages” có nhắc đến những phương pháp nào?
-13. Những bộ dữ liệu nào được dùng để đánh giá trong bài “Do All Languages Cost the Same? Tokenization in the Era of Commercial Language Models”?
-14. Bài “Large Linguistic Models: Investigating LLMs' metalinguistic abilities” giải quyết bài toán nào?
+=== 3. METHOD / DATASET / TASK / TOPIC ===
+10. Bài “Cost-Optimal Grouped-Query Attention for Long-Context Modeling” dùng phương pháp nào?
+11. Bài “MASSIVE: A 1M-Example Multilingual Natural Language Understanding Dataset with 51 Typologically-Diverse Languages” nhắc đến những phương pháp nào?
+12. Bài “Do All Languages Cost the Same? Tokenization in the Era of Commercial Language Models” được đánh giá trên bộ dữ liệu nào?
+13. Bài “Large Linguistic Models: Investigating LLMs' metalinguistic abilities” giải quyết bài toán nào?
+14. Nội dung, phương pháp, bộ dữ liệu và bài toán của bài “VideoScore: Building Automatic Metrics to Simulate Fine-grained Human Feedback for Video Generation” là gì?
+15. Những bài nào dùng phương pháp BERT trong corpus?
+16. Những bài nào được đánh giá trên bộ dữ liệu SQuAD?
+17. Những bài nào giải quyết bài toán Machine Translation?
+18. Phương pháp nào xuất hiện trong nhiều bài nhất năm 2025?
 
-=== 4. TRONG PHẠM VI — EXPLICIT MULTI-HOP (hai tác giả được nêu tên, đi qua cầu nối) — 8 câu ===
-15. Sriparna Saha và Rashmi Gupta có mối liên hệ gián tiếp nào qua mạng đồng tác giả không?
-16. Nếu lần theo các bài viết chung, Matan Eyal liên hệ với Ankur Parikh qua ai?
-17. Ali Modarressi và Qingyuan Hu được nối với nhau qua cộng sự nào?
-18. Mối liên hệ nghiên cứu gián tiếp giữa Zhen Leng Thai và Tengyu Pan đi qua ai?
-19. Zhichao Duan và Zhen Leng Thai có chung một cầu nối đồng tác giả nào không?
-20. Zhen Leng Thai liên hệ với Run Luo qua người cộng tác nào?
-21. Trong mạng đồng tác giả, ai là người nối Xiang Wan với Fuyuan Lyu?
-22. Markus Leippold và Zhengyang Qi được kết nối gián tiếp qua tác giả nào?
-
-=== 5. TRONG PHẠM VI — IMPLICIT MULTI-HOP (thực thể trung gian không được nêu tên) — 8 câu ===
-23. Những người từng viết bài cùng Maosong Sun thuộc các trường đại học hoặc tổ chức nào?
+=== 4. TÁC GIẢ / VENUE / TRÍCH DẪN / MẠNG ===
+19. Maosong Sun đã công bố những bài báo nào?
+20. Ai viết bài “Cost-Optimal Grouped-Query Attention for Long-Context Modeling”?
+21. Bài “Just Ask for Calibration: Strategies for Eliciting Calibrated Confidence Scores from Language Models Fine-Tuned with Human Feedback” xuất hiện ở venue nào?
+22. Bài “Modeling Data Diversity for Joint Instance and Verbalizer Selection in Cold-Start Scenarios” được trích dẫn bởi những bài nào trong corpus?
+23. JingBo Zhu từng viết bài cùng những ai?
 24. Các cộng sự của Xipeng Qiu khai báo cơ quan nào trên chính những bài họ viết chung?
-25. Cho mình biết cơ quan của các đồng tác giả từng làm việc cùng Furu Wei.
-26. Philip S. Yu từng cộng tác với những người thuộc tổ chức nào?
-27. Đồng tác giả của Fei Huang đến từ những cơ quan nào?
-28. Những người viết chung bài với Tao Gui thuộc viện/trường nào?
-29. Mình muốn biết đồng tác giả của Minlie Huang thuộc những cơ quan nào.
-30. Các cộng sự của Yuxiao Dong xuất thân từ trường/viện nào?
+25. Sriparna Saha và Rashmi Gupta có mối liên hệ gián tiếp nào qua mạng đồng tác giả?
+26. Top tác giả có nhiều đồng tác giả nhất là ai?
+
+=== 5. CÂU HỎI TIẾP NỐI (HỎI LIỀN NHAU TRONG CÙNG HỘI THOẠI) ===
+27. Yaswanth Narsupalli đã công bố bài nào trong corpus?
+28. Nội dung bài báo đó là gì? Có dataset, task và method nào được ghi nhận?
+29. Bài “Cost-Optimal Grouped-Query Attention for Long-Context Modeling” là gì?
+30. Ý là bài báo đó về vấn đề gì?

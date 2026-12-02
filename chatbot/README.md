@@ -16,10 +16,14 @@ bash scripts/smoke_fake.sh
 bash scripts/dev.sh
 ```
 
-Open `http://127.0.0.1:5173`. The UI includes local conversation history, cancel, evidence, query trace, dark
+Open `http://127.0.0.1:5173`. The UI includes local conversation history, cancel, evidence, dark
 mode, mobile layout, ambiguity candidates, and POST SSE with non-stream fallback. Switch to **Atlas** for the
 real offline SNA snapshot: an interactive Cytoscape co-authorship projection plus PageRank, Louvain, k-core,
 fragmentation, and small-world evidence. Atlas fails explicitly when its tracked analysis artifacts are missing.
+The paper explorer shows every sampled paper, including papers without in-corpus citation edges; the year
+counts and isolate count explain the sparse citation view. Node positions are computed from graph edges.
+Paper content questions retrieve the source abstract; explicit method, dataset, and task requests can be
+answered in the same follow-up when those enrichment facts exist.
 
 ## Quality gates
 

@@ -91,6 +91,11 @@ class FakeLLMProvider:
             return {**base, "route": "out_of_scope", "intent": "unknown", "entities": [], "unsupported": True}
 
         intent = self._detect_intent(normalized)
+        if intent == "unknown" and "là gì" in normalized and any(
+            label == "Paper" and name.casefold() in normalized
+            for name, label, _ in self._known_entities()
+        ):
+            intent = "paper_summary"
         years = [int(year) for year in re.findall(r"\b(20\d{2})\b", question)]
         base["filters"] = {
             **base["filters"],
@@ -192,6 +197,7 @@ class FakeLLMProvider:
             "người này",
             "bài đó",
             "bài báo đó",
+            "bài bào đó",
             "that author",
             "the author",
         )
@@ -210,6 +216,10 @@ class FakeLLMProvider:
     @staticmethod
     def _detect_intent(question: str) -> str:
         rules = [
+            (
+                ("nội dung", "tóm tắt", "về vấn đề gì", "bài đó là gì", "bài báo đó là gì", "paper about"),
+                "paper_summary",
+            ),
             (("phương pháp phổ biến", "phương pháp nào được dùng nhiều", "top method"), "method_trends"),
             (("bài nào sử dụng phương pháp", "bài báo nào sử dụng", "papers use method"), "method_papers"),
             (("sử dụng phương pháp nào", "dùng phương pháp nào", "methods does"), "paper_methods"),

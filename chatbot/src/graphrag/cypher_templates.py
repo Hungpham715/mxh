@@ -120,6 +120,18 @@ TEMPLATES: dict[QueryAction, CypherTemplate] = {
         """,
         "paper_id",
     ),
+    QueryAction.PAPER_SUMMARY: _template(
+        QueryAction.PAPER_SUMMARY,
+        """
+        MATCH (p:Paper {id: $paper_id})
+        WHERE p.scope_id = $scope AND p.abstract IS NOT NULL AND trim(p.abstract) <> ''
+        RETURN p.id AS subject_id, 'PAPER_ABSTRACT' AS predicate, null AS object_id,
+          {abstract: p.abstract, sources: [{paper_id: p.id, title: p.title, url: p.source_url}]} AS value,
+          [p.id] AS paper_ids, p.source_url AS source_url, p.year AS year, p.title AS title
+        LIMIT $limit
+        """,
+        "paper_id",
+    ),
     QueryAction.TOPIC_PAPERS: _template(
         QueryAction.TOPIC_PAPERS,
         """

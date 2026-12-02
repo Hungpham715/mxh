@@ -15,7 +15,7 @@ from graphrag.answer import GroundedAnswer, GroundedAnswerGenerator
 from graphrag.entity_linking import INTENT_REQUIRED_MENTIONS, EntityLinker, is_pronoun_reference
 from graphrag.evidence import EvidenceNormalizer, build_citations
 from graphrag.graph.base import GraphRepository
-from graphrag.intent_parser import IntentParser, mentions_graph_vocabulary
+from graphrag.intent_parser import IntentParser, grounding_form, mentions_graph_vocabulary
 from graphrag.models import (
     CandidateEntity,
     ChatRequest,
@@ -102,6 +102,28 @@ class GraphRAGWorkflow:
         # give the LLM one focused verification turn. Intent selection remains with the model;
         # code only constrains accepted entities to trusted catalog spans.
         catalog_mentions = await self.linker.catalog_mentions(request.question)
+        # Resolve an explicit "that paper" content follow-up only when history has one
+        # unambiguous title verified against the live catalog.
+        normalized_question = grounding_form(request.question)
+        asks_paper_content = any(marker in normalized_question for marker in (
+            "noi dung", "tom tat", "ve van de gi", "ve gi", "la gi", "dong gop",
+        ))
+        if (
+            not catalog_mentions
+            and is_pronoun_reference(request.question)
+            and asks_paper_content
+            and intent.intent == IntentName.UNKNOWN
+        ):
+            history_paper = await self.linker.rescue_mentions("paper_summary", request.question, history)
+            if len(history_paper) == 1:
+                intent = intent.model_copy(update={
+                    "route": RouteName.GRAPH_QA,
+                    "intent": IntentName.PAPER_SUMMARY,
+                    "entities": history_paper,
+                    "missing_fields": [],
+                    "unsupported": False,
+                })
+                state.entity_rescue = "history_paper_reference"
         # Without any catalog backing, an entity-bearing graph parse may be a fabricated typed
         # span copied verbatim from the question (observed: "AI cho y tế" typed as Topic in a
         # general medical-AI question). Give the route one verification turn before linking;
@@ -225,6 +247,24 @@ class GraphRAGWorkflow:
                     if repaired is not None:
                         intent = repaired
                         state.entity_rescue = "catalog_verified_llm"
+                    reconciled = self.parser.reconcile_catalog_relation_cues(
+                        request.question, intent, rescued
+                    )
+                    if reconciled != intent:
+                        intent = reconciled
+                        state.entity_rescue = "catalog_relation_cues"
+
+        if intent.intent == IntentName.PAPER_SUMMARY:
+            normalized_question = grounding_form(request.question)
+            requested_fields = list(intent.requested_fields)
+            for field, markers in (
+                ("methods", ("phuong phap", "method", "ky thuat")),
+                ("datasets", ("bo du lieu", "dataset")),
+                ("tasks", ("bai toan", "task")),
+            ):
+                if any(marker in normalized_question for marker in markers):
+                    requested_fields.append(field)
+            intent = intent.model_copy(update={"requested_fields": list(dict.fromkeys(requested_fields))})
 
         # An entity-bearing intent whose question names nobody is a clarification, not a lookup
         # failure: `not_found` must mean a concrete name was given but is absent from the catalog.

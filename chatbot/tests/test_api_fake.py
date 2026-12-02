@@ -35,6 +35,9 @@ async def test_atlas_serves_real_snapshot_even_when_chat_profile_is_fake(client)
     assert payload["counts"]["nodes"]["Paper"] == 1091
     assert payload["graph"]["nodes"] and payload["graph"]["edges"]
     assert payload["paper_graph"]["stats"]["citation_edges"] == 26
+    assert payload["paper_graph"]["stats"]["papers_by_year"] == {"2023": 363, "2024": 364, "2025": 364}
+    assert len(payload["paper_graph"]["nodes"]) == 1091
+    assert not payload["paper_graph"]["bounded"]
     assert payload["paper_graph"]["nodes"] and payload["paper_graph"]["edges"]
     maosong = next(node for node in payload["graph"]["nodes"] if node["id"] == "oa:A5046448314")
     assert len(maosong["papers"]) == 9

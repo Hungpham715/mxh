@@ -22,6 +22,68 @@ async def test_one_hop_stops_after_one_query(dependencies) -> None:
 
 
 @pytest.mark.asyncio
+async def test_paper_content_and_followup_use_verified_abstract(dependencies) -> None:
+    _, _, workflow = dependencies
+    question = "Bài Graph Evidence for NLP là gì?"
+    direct = await workflow.run(ChatRequest(question=question, debug=True))
+    assert direct.status == "answered"
+    assert direct.parsed_intent == "paper_summary"
+    assert "grounded question answering" in direct.answer
+    assert direct.sources[0].paper_id == "paper:rag"
+
+    from graphrag.models import HistoryMessage
+
+    followup = await workflow.run(ChatRequest(
+        question="Nội dung bài báo đó? dataset, task, method của bài báo thì sao?",
+        history=[
+            HistoryMessage(role="user", content=question),
+            HistoryMessage(role="assistant", content=direct.answer),
+        ],
+        debug=True,
+    ))
+    assert followup.status == "answered"
+    assert [step.action for step in followup.trace] == [
+        "paper_summary", "paper_methods", "paper_datasets", "paper_tasks"
+    ]
+    assert "GraphRAG" in followup.answer
+    assert "NLPGraph Bench" in followup.answer
+    assert "Question Answering" in followup.answer
+
+
+@pytest.mark.asyncio
+async def test_paper_content_followup_recovers_when_model_returns_unknown(dependencies) -> None:
+    from graphrag.models import HistoryMessage, IntentName, QueryIntent, RouteName
+
+    _, _, workflow = dependencies
+
+    async def unknown_parse(question, history):
+        return QueryIntent(route=RouteName.CLARIFY, intent=IntentName.UNKNOWN), 1
+
+    workflow.parser.parse = unknown_parse
+    response = await workflow.run(ChatRequest(
+        question="Ý là bài báo đó về vấn đề gì?",
+        history=[HistoryMessage(role="user", content="Bài Graph Evidence for NLP là gì?")],
+        debug=True,
+    ))
+    assert response.status == "answered"
+    assert response.parsed_intent == "paper_summary"
+    assert response.entity_rescue in {"history_paper_reference", "catalog_verified_llm"}
+    assert "grounded question answering" in response.answer
+
+
+@pytest.mark.asyncio
+async def test_citation_answer_count_comes_from_graph(dependencies) -> None:
+    _, _, workflow = dependencies
+    response = await workflow.run(ChatRequest(
+        question="Bài Graph Evidence for NLP được trích dẫn bởi bài nào trong corpus?",
+        debug=True,
+    ))
+    assert response.status == "answered"
+    assert "1 bài" in response.answer
+    assert "Safe Language Models" in response.answer
+
+
+@pytest.mark.asyncio
 async def test_overview_uses_two_bounded_iterations(dependencies) -> None:
     _, _, workflow = dependencies
     response = await workflow.run(ChatRequest(question="Tổng quan về An Nguyen", debug=True))
@@ -82,6 +144,7 @@ async def test_all_catalog_actions_execute_on_fake_graph() -> None:
         QueryAction.AUTHOR_AFFILIATIONS: {"author_id": "author:an"},
         QueryAction.COAUTHOR_AFFILIATIONS: {"author_id": "author:an"},
         QueryAction.PAPER_AUTHORS: {"paper_id": "paper:rag"},
+        QueryAction.PAPER_SUMMARY: {"paper_id": "paper:rag"},
         QueryAction.TOPIC_PAPERS: {"topic_id": "topic:retrieval", "year_from": None, "year_to": None},
         QueryAction.PAPER_VENUE: {"paper_id": "paper:rag"},
         QueryAction.PAPER_CITATIONS: {"paper_id": "paper:rag", "direction": "both"},

@@ -23,6 +23,10 @@ class FakeGraphRepository:
                 "title": "Graph Evidence for NLP",
                 "year": 2024,
                 "url": "https://example.org/papers/rag",
+                "abstract": (
+                    "This paper studies grounded question answering over a research graph "
+                    "and evaluates GraphRAG on NLPGraph Bench."
+                ),
             },
             "paper:safety": {
                 "title": "Safe Language Models",
@@ -124,6 +128,7 @@ class FakeGraphRepository:
             QueryAction.AUTHOR_AFFILIATIONS: self._author_affiliations,
             QueryAction.COAUTHOR_AFFILIATIONS: self._coauthor_affiliations,
             QueryAction.PAPER_AUTHORS: self._paper_authors,
+            QueryAction.PAPER_SUMMARY: self._paper_summary,
             QueryAction.TOPIC_PAPERS: self._topic_papers,
             QueryAction.PAPER_VENUE: self._paper_venue,
             QueryAction.PAPER_CITATIONS: self._paper_citations,
@@ -338,6 +343,18 @@ class FakeGraphRepository:
                 )
             )
         return rows
+
+    def _paper_summary(self, params: dict[str, Any]) -> list[dict[str, Any]]:
+        paper_id = params["paper_id"]
+        paper = self.papers[paper_id]
+        abstract = paper.get("abstract")
+        if not abstract:
+            return []
+        return [self._record(
+            paper_id, "PAPER_ABSTRACT", None,
+            {"abstract": abstract, "sources": [self._source(paper_id)]},
+            [paper_id], year=paper["year"], title=paper["title"],
+        )]
 
     def _topic_papers(self, params: dict[str, Any]) -> list[dict[str, Any]]:
         rows = []

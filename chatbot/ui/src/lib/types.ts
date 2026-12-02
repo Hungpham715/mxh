@@ -186,6 +186,7 @@ export interface AtlasSnapshot {
       papers_with_outgoing_citations: number;
       isolates: number;
       weakly_connected_components: number;
+      papers_by_year: Record<string, number>;
     };
     projection: string;
     bounded: boolean;

@@ -24,10 +24,13 @@ route (required, one of):
   A request for the assistant to introduce itself is out_of_scope, not chat_history.
 
 intent (required): author_papers, coauthors, shared_papers, author_affiliations,
-coauthor_affiliations, paper_authors, topic_papers, paper_venue, paper_citations,
+coauthor_affiliations, paper_authors, paper_summary, topic_papers, paper_venue, paper_citations,
 org_collaborations, author_path, network_top, unknown. Use "unknown" unless route is graph_qa.
 Additional enrichment intents: paper_methods, method_papers, paper_datasets, dataset_papers,
 paper_tasks, task_papers, method_trends.
+For a paper's content, purpose, contribution, abstract or "what is this paper about", use
+paper_summary. For a follow-up referring to "bài đó" or "bài báo đó", use the most recent
+unambiguous paper title in HISTORY. Never treat an author name as a paper title.
 
 entities: only text spans present in the question or clearly referred to in HISTORY
 (resolve "người đó"/"tác giả đó"/"that author" to the exact name used earlier). Never invent
@@ -112,6 +115,8 @@ Compact examples (optional keys may be omitted; defaults apply):
 "requested_fields":["affiliations"]}
 19. "Bài X sử dụng phương pháp nào?" =>
 {"route":"graph_qa","intent":"paper_methods","entities":[{"text":"X","type":"Paper"}]}
+19a. "Bài X nói về vấn đề gì?" =>
+{"route":"graph_qa","intent":"paper_summary","entities":[{"text":"X","type":"Paper"}]}
 20. "Những bài nào sử dụng BERT năm 2024?" =>
 {"route":"graph_qa","intent":"method_papers","entities":[{"text":"BERT","type":"Method"}],
 "filters":{"year_from":2024,"year_to":2024,"topic_id":null,"citation_direction":"both"}}

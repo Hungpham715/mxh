@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import json
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -140,15 +141,9 @@ def load_atlas_snapshot(
         for edge in raw_paper_edges
         if isinstance(edge, dict)
     ]
-    connected_paper_ids = {
-        paper_id for pair in paper_edge_pairs for paper_id in pair if paper_id in paper_metrics_by_id
-    }
-    top_paper_ids = {
-        str(row.get("paper_id"))
-        for row in paper_network.get("top10_pagerank", [])
-        if isinstance(row, dict) and str(row.get("paper_id")) in paper_metrics_by_id
-    }
-    selected_paper_ids = connected_paper_ids | top_paper_ids
+    # Every paper belongs to the corpus even when it has no in-corpus CITES edge.
+    # A citation-only selection made 1,049 isolates disappear from the explorer.
+    selected_paper_ids = set(paper_metrics_by_id)
     selected_paper_ids = set(
         sorted(
             selected_paper_ids,
@@ -211,7 +206,10 @@ def load_atlas_snapshot(
         "paper_graph": {
             "nodes": paper_nodes,
             "edges": paper_edges,
-            "stats": paper_network.get("stats", {}),
+            "stats": {
+                **paper_network.get("stats", {}),
+                "papers_by_year": dict(sorted(Counter(row["year"] for row in paper_metric_rows).items())),
+            },
             "projection": paper_network.get("projection"),
             "bounded": len(selected_paper_ids) < len(paper_metric_rows),
             "max_nodes": max_paper_nodes,

@@ -25,6 +25,7 @@ INTENT_REQUIRED_MENTIONS: dict[str, tuple[str, int] | None] = {
     "shared_papers": ("Author", 2),
     "author_path": ("Author", 2),
     "paper_authors": ("Paper", 1),
+    "paper_summary": ("Paper", 1),
     "paper_venue": ("Paper", 1),
     "paper_citations": ("Paper", 1),
     "topic_papers": ("Topic", 1),
@@ -49,6 +50,7 @@ PRONOUN_MARKERS = (
     "bà ấy",
     "bài đó",
     "bài báo đó",
+    "bài bào đó",
     "bài này",
     "của họ",
     "that author",
@@ -261,11 +263,16 @@ class EntityLinker:
         found: list[EntityMention] = []
         seen: set[str] = set()
         for message in reversed(history):
-            if message.get("role") != "user":
+            if message.get("role") not in {"user", "assistant"}:
                 continue
             content_norm = normalize_name(str(message.get("content", "")))
-            for name_norm, record in by_name.items():
-                if name_norm in content_norm and name_norm not in seen:
+            matching = [(name_norm, record) for name_norm, record in by_name.items()
+                        if name_norm in content_norm and name_norm not in seen]
+            if len(matching) > count and count == 1:
+                # "That paper" after a list of papers has no unique antecedent.
+                return []
+            for name_norm, record in matching:
+                if name_norm not in seen:
                     seen.add(name_norm)
                     found.append(EntityMention(text=record.name, type=record.label))
                     if len(found) >= count:

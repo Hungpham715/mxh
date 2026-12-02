@@ -50,6 +50,7 @@ class Planner:
             params.update(author_id=authors[0].id, other_author_id=authors[1].id)
         elif action in {
             QueryAction.PAPER_AUTHORS,
+            QueryAction.PAPER_SUMMARY,
             QueryAction.PAPER_VENUE,
             QueryAction.PAPER_CITATIONS,
             QueryAction.PAPER_METHODS,
@@ -85,6 +86,14 @@ class Planner:
             steps.append(
                 self._step(QueryAction.AUTHOR_AFFILIATIONS, {"author_id": params["author_id"]}, page_size)
             )
+        if intent.intent == IntentName.PAPER_SUMMARY:
+            for field, extra_action in (
+                ("methods", QueryAction.PAPER_METHODS),
+                ("datasets", QueryAction.PAPER_DATASETS),
+                ("tasks", QueryAction.PAPER_TASKS),
+            ):
+                if field in intent.requested_fields:
+                    steps.append(self._step(extra_action, {"paper_id": params["paper_id"]}, page_size))
         return steps
 
     def _step(self, action: QueryAction, params: dict[str, object], limit: int) -> QueryStep:

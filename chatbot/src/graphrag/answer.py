@@ -140,6 +140,10 @@ class GroundedAnswerGenerator:
         values: list[str],
     ) -> str | None:
         """Few-shot LLM composition, accepted only when every value is copied verbatim."""
+        # Copying the cited title does not verify a model-generated cardinality (observed:
+        # "two papers" with one actual citation). Use the exact server composer here.
+        if {fact.predicate for fact in facts} <= {"CITES_IN_CORPUS", "CITED_BY_IN_CORPUS"}:
+            return None
         value_chars = sum(len(value) for value in values)
         if len(values) > LLM_PATH_MAX_VALUES or value_chars > LLM_PATH_MAX_VALUE_CHARS:
             return None
@@ -178,6 +182,9 @@ class GroundedAnswerGenerator:
     def _fact_values(fact: GraphFact) -> list[str]:
         """Answer values carried by one normalized fact, without model invention."""
         if isinstance(fact.value, dict):
+            if fact.predicate == "PAPER_ABSTRACT":
+                abstract = fact.value.get("abstract")
+                return [str(abstract)] if abstract else []
             if fact.predicate == "COAUTHOR_PATH":
                 names = fact.value.get("author_names")
                 if isinstance(names, list) and names:
@@ -249,7 +256,18 @@ class GroundedAnswerGenerator:
         rendered = cls._render_values(values)
         count = len(values)
 
-        if "COAUTHOR_PATH" in predicates:
+        if "PAPER_ABSTRACT" in predicates:
+            abstract = grouped["PAPER_ABSTRACT"][0]
+            title = next((fact.title for fact in facts if fact.predicate == "PAPER_ABSTRACT"), None)
+            body = f"theo tóm tắt gốc của bài “{title or 'bài báo bạn hỏi'}”: {abstract}"
+            for predicate, label in (
+                ("USES_METHOD", "Phương pháp được trích xuất"),
+                ("EVALUATED_ON", "Bộ dữ liệu được trích xuất"),
+                ("ADDRESSES_TASK", "Bài toán được trích xuất"),
+            ):
+                if grouped.get(predicate):
+                    body += f"\n\n{label}:" + cls._render_values(grouped[predicate])
+        elif "COAUTHOR_PATH" in predicates:
             paths = grouped["COAUTHOR_PATH"]
             body = (
                 "hai tác giả này có liên hệ gián tiếp với nhau ạ — chuỗi đồng tác giả ngắn nhất là "
