@@ -1,0 +1,41 @@
+{
+  "schema_version": "real-demo-trace-v1",
+  "captured_at": "2026-12-09T16:56:15.955403+00:00",
+  "provenance": {
+    "chat_mode": "real",
+    "graph_provider": "neo4j",
+    "llm_provider": "empiriolabs",
+    "model": "qwen3-5-4b",
+    "scope_id": "nlpgraph-v1",
+    "enrichment_scope_id": "nlpgraph-enrich-empirio4b-20261209",
+    "credential_values_recorded": false
+  },
+  "cases": 8,
+  "contract_pass": true,
+  "contract_errors": {},
+  "statuses": {
+    "direct_1hop": "answered",
+    "author_path_2hop": "answered",
+    "multi_query_profile": "answered",
+    "coauthor_affiliations": "answered",
+    "missing_entity_refusal": "not_found",
+    "enrichment_paper_methods": "answered",
+    "enrichment_method_papers": "answered",
+    "enrichment_method_trends": "partial"
+  },
+  "latency_ms": {
+    "p50": 4392,
+    "p95": 8380,
+    "samples": [
+      6363,
+      4699,
+      5325,
+      8380,
+      2722,
+      4392,
+      3673,
+      2562
+    ]
+  },
+  "trace_file": "real_trace.jsonl"
+}
