@@ -1,0 +1,11 @@
+{
+  "scope_id": "nlpgraph-vec-v1",
+  "chunker_version": "sentence-window-v1",
+  "model": "bge-m3",
+  "dimensions": 1024,
+  "papers": 1091,
+  "chunks": 3676,
+  "embedded_now": 3676,
+  "seconds": 70.1,
+  "finished_at_utc": "2026-12-09T15:39:30Z"
+}
