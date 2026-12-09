@@ -89,7 +89,7 @@ if any of our ids exists without our scope_id; no DELETE/DROP anywhere in the co
 - `output/analysis/` graph counts, author network (PageRank, Louvain, k-core), citation-network PageRank,
   `knowledge_graph_small_world.json`, PNG figures
 - `output/neo4j/` import plans and reports (base, enrichment, vectors), example queries, preflight/idempotency checks
-- `evaluation/graph_metrics_summary.json` curated graph metrics
+- `output/analysis/graph_quality_summary.json` curated source-grounded quality checks
 
 Raw crawl cache, extractor working output, LLM caches, and generated reports are regenerable and ignored by Git.
 
