@@ -16,7 +16,7 @@ from graphrag.corpus_overview import (
     AuthorCommunity,
 )
 from graphrag.entity_linking import EntityLinker
-from graphrag.evidence import EvidenceNormalizer, build_citations
+from graphrag.evidence import EvidenceNormalizer, build_answer_graph, build_citations
 from graphrag.graph.base import GraphRepository
 from graphrag.hybrid import (
     HybridRetriever,
@@ -208,6 +208,7 @@ class GraphRAGWorkflow(
             stop_reason=state.stop_reason or "unknown",
             sources=state.sources,
             facts_count=len(state.facts),
+            answer_graph=build_answer_graph(state.facts, state.linked_entities, state.sources),
             truncated=state.truncated,
             route=intent.route if intent is not None else None,
             parsed_intent=parsed_intent,

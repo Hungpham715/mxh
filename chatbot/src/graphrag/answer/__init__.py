@@ -19,7 +19,6 @@ from dataclasses import dataclass, field
 
 from graphrag.answer.base import (
     COUNT_NOUNS,
-    LIST_CLOSING,
     LIST_INLINE_LIMIT,
     LLM_PATH_MAX_VALUE_CHARS,
     LLM_PATH_MAX_VALUES,
@@ -47,7 +46,6 @@ __all__ = [
     'GroundedAnswer',
     'GroundedAnswerGenerator',
     'HISTORY_SYSTEM',
-    'LIST_CLOSING',
     'LIST_INLINE_LIMIT',
     'LLMProvider',
     'LLM_PATH_MAX_VALUES',

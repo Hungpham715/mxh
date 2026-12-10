@@ -118,7 +118,6 @@ class _RespondingMixin:
             else:
                 display = value or fact.get("object_id")
             statements.append(f"{subject} — {predicate}: {display}")
-        answer = "Theo corpus NLP 2023–2025 được lấy mẫu:\n- " + "\n- ".join(statements)
-        if truncated:
-            answer += "\n(Lưu ý: kết quả bị giới hạn, vẫn còn dữ liệu chưa hiển thị.)"
+        intro = "Các kết quả đã tìm được (chưa đầy đủ):" if truncated else "Các kết quả đã tìm được:"
+        answer = intro + "\n- " + "\n- ".join(statements)
         return answer

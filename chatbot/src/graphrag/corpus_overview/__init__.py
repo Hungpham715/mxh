@@ -202,13 +202,10 @@ def compose_overview_answer(overview: CorpusOverview, focus: GlobalFocus) -> tup
     if overview.paper_count == 0:
         return "Không đọc được bài báo nào trong corpus nên không thể tổng hợp toàn cục.", []
 
-    header = f"Tổng quan toàn corpus: {overview.paper_count} bài"
+    header = f"Trong {overview.paper_count} bài báo"
     if overview.years:
         header += f" ({_year_span(overview.years[0], overview.years[-1])})"
-    header += (
-        f", {overview.task_labelled_papers} bài có nhãn Task. Câu hỏi toàn cục được trả lời bằng cách "
-        "tổng hợp mọi bài và mọi cộng đồng, không chỉ vài bài gần nhất."
-    )
+    header += f", {overview.task_labelled_papers} bài có nhãn bài toán."
 
     sections = {
         "themes": _themes_section(overview),
@@ -223,11 +220,6 @@ def compose_overview_answer(overview: CorpusOverview, focus: GlobalFocus) -> tup
     blocks = [header]
     for name in order:
         blocks.append("\n".join(sections[name]))
-    blocks.append(
-        "Lưu ý: nhãn Task/Method được trích tự động từ abstract; bài không có nhãn không được đếm, "
-        "và thiếu nhãn không có nghĩa bài không thuộc chủ đề đó. Kết quả chỉ trong corpus mẫu, "
-        "không phải toàn bộ ngành NLP."
-    )
     values = [theme.name for theme in overview.themes]
     return "\n\n".join(blocks), values
 

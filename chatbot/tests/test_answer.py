@@ -62,14 +62,14 @@ def _authored_fact(fact_id: str, title: str) -> GraphFact:
 @pytest.mark.asyncio
 async def test_natural_answer_embeds_every_value_and_subject() -> None:
     facts = [_authored_fact("p1", "Paper One"), _authored_fact("p2", "Paper Two")]
-    provider = ScriptedProvider("Dạ, An Nguyen có 2 bài: Paper One; Paper Two.")
+    provider = ScriptedProvider("An Nguyen có 2 bài: Paper One và Paper Two.")
     generator = GroundedAnswerGenerator(provider)
     answer = await generator.generate(
         "An Nguyen có những bài báo nào?", facts, "answered", subject_name="An Nguyen"
     )
     assert answer.values == ["Paper One", "Paper Two"]
     assert "Paper One" in answer.text and "Paper Two" in answer.text
-    assert answer.text.startswith("Dạ,")
+    assert answer.text.startswith("An Nguyen")
 
 
 @pytest.mark.asyncio
@@ -138,7 +138,7 @@ async def test_truncated_answer_states_limit_naturally() -> None:
     answer = await generator.generate(
         "An Nguyen có những bài báo nào?", facts, "partial", truncated=True, subject_name="An Nguyen"
     )
-    assert "giới hạn" in answer.text
+    assert "ít nhất 1 bài báo" in answer.text
     assert "Paper One" in answer.text
 
 
@@ -164,7 +164,7 @@ def test_path_orientation_is_canonicalized_both_ways() -> None:
     assert other_bridge.values != forward.values
 
 
-def test_long_list_renders_numbered_lines_with_natural_closing() -> None:
+def test_long_list_renders_numbered_lines_without_boilerplate_closing() -> None:
     from graphrag.answer import compose_grounded_answer
 
     facts = [_authored_fact(f"p{i}", f"Paper Title Number {i}") for i in range(12)]
@@ -172,8 +172,8 @@ def test_long_list_renders_numbered_lines_with_natural_closing() -> None:
     assert len(answer.values) == 12
     assert "1. Paper Title Number 0" in answer.text
     assert "12. Paper Title Number 11" in answer.text
-    assert answer.text.startswith("Dạ, em xin trả lời câu này:")
-    assert "cứ hỏi em nhé" in answer.text
+    assert answer.text.startswith("Trong giai đoạn 2023–2025")
+    assert "cứ hỏi em nhé" not in answer.text
     for fact in facts:
         assert fact.value["name"] in answer.text
 
@@ -184,7 +184,7 @@ def test_short_list_stays_one_natural_sentence() -> None:
     facts = [_authored_fact("p1", "Paper One"), _authored_fact("p2", "Paper Two")]
     answer = compose_grounded_answer(facts, subject_name="An Nguyen")
     assert "\n" not in answer.text
-    assert "Paper One; Paper Two" in answer.text
+    assert "Paper One và Paper Two" in answer.text
     assert answer.text.endswith(".")
 
 
@@ -205,5 +205,5 @@ def test_profile_long_papers_short_institutions_stays_readable() -> None:
     answer = compose_grounded_answer(facts, subject_name="An Nguyen")
     assert "10. Paper Title Number 9" in answer.text
     assert "HUST." in answer.text
-    assert answer.text.endswith("cứ hỏi em nhé.")
+    assert "cứ hỏi em nhé" not in answer.text
     assert "HUST.Mình" not in answer.text

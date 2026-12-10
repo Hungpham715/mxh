@@ -227,13 +227,15 @@ async def test_chain_questions_are_answered_from_the_graph(dependencies, questio
 
 
 @pytest.mark.asyncio
-async def test_answer_shows_the_path_and_an_evidence_trail(dependencies) -> None:
+async def test_answer_is_direct_while_evidence_stays_in_response(dependencies) -> None:
     _, _, workflow = dependencies
     question = "Tác giả của những bài dùng phương pháp GraphRAG thuộc những cơ quan nào?"
     response = await workflow.run(ChatRequest(question=question))
 
-    assert "phương pháp «GraphRAG» → 1 bài báo → 2 tác giả → 2 cơ quan" in response.answer
-    assert f"{HUST} — qua: Graph Evidence for NLP → An Nguyen" in response.answer
+    assert "Có 2 cơ quan" in response.answer
+    assert HUST in response.answer
+    assert "Em đã đi theo chuỗi" not in response.answer
+    assert "— qua:" not in response.answer
     assert [source.paper_id for source in response.sources] == ["paper:rag"]
 
 
@@ -274,7 +276,7 @@ async def test_empty_intersection_is_not_found(dependencies) -> None:
 
 
 @pytest.mark.asyncio
-async def test_broken_chain_says_where_it_stopped(dependencies) -> None:
+async def test_broken_chain_answers_without_exposing_walk_steps(dependencies) -> None:
     _, _, workflow = dependencies
     # Solo Parsing Study's only author has no affiliation recorded on that paper.
     question = "Tác giả của bài Solo Parsing Study thuộc cơ quan nào?"
@@ -282,7 +284,8 @@ async def test_broken_chain_says_where_it_stopped(dependencies) -> None:
 
     assert response.status == "not_found"
     assert response.stop_reason == "multi_hop_broken_chain"
-    assert "bước 2" in response.answer
+    assert "Không tìm thấy cơ quan" in response.answer
+    assert "bước 2" not in response.answer
 
 
 @pytest.mark.asyncio

@@ -14,8 +14,8 @@ What it does
    question), the asked-for node type ("cơ quan nào", "bộ dữ liệu nào", ...) and the other type
    words the question mentions. Then pick the shortest schema path that passes through them.
 2. `walk_path`: run one reviewed read-only hop template per step over the whole frontier.
-3. `compose_outcome`: build a deterministic answer that shows the path taken and, for every
-   result, one evidence trail back to the anchor. Only edges on those trails become facts.
+3. `compose_outcome`: answer directly from the final results. Only edges on the paths to
+   displayed results become evidence facts and stay available through the API.
 
 Pattern classification: deterministic, code-owned routing over trusted catalog names is a
 project convention here (see `reconcile_catalog_relation_cues` and concept linking). Planning a
@@ -31,17 +31,13 @@ from graphrag.models import GraphFact
 # larger than the page of displayed answers: totals ("Có N cơ quan") must be exact even when
 # only the first page is listed. The whole graph has ~6,100 authorship and ~4,300 affiliation
 from graphrag.multi_hop.compose_helpers import (
-    _level_counts,
     _names_by_id,
-    _node_noun,
-    _notes,
     _numbered,
     _one_id_per_name,
     _prune_levels,
     _prune_to_results,
     _sorted_by_name,
     _status,
-    _trail_ids,
 )
 from graphrag.multi_hop.execution import shared_ids
 from graphrag.multi_hop.plan import MultiHopOutcome, MultiHopPlan, Walk
@@ -62,19 +58,12 @@ def compose_outcome(plan: MultiHopPlan, walks: list[Walk], max_listed: int = 100
 def _compose_chain(plan: MultiHopPlan, walk: Walk, max_listed: int) -> MultiHopOutcome:
     assert walk.anchor is not None
     names = _names_by_id([walk])
-    anchor_text = f"{LABEL_NOUNS[walk.anchor.label]} «{walk.anchor.name}»"
-    path_text = " → ".join([anchor_text, *_level_counts(walk, names)])
     hop_truncated = any(level.truncated for level in walk.levels)
 
     if not walk.completed:
-        broken_index = len(walk.levels)
-        broken_edge = walk.path[broken_index - 1]
         answer = (
-            f"Em đã đi theo chuỗi quan hệ trong graph: {path_text}.\n"
-            f"Chuỗi bị đứt ở bước {broken_index} "
-            f"({LABEL_NOUNS[broken_edge.from_label]} → {_node_noun(broken_edge)}): "
-            "graph không có kết nối nào ở bước này, nên em không có kết quả để trả lời."
-            + _notes(plan, hop_truncated)
+            f"Không tìm thấy {LABEL_NOUNS[plan.target_kind]} nào phù hợp với câu hỏi "
+            f"về {walk.anchor.name}."
         )
         return MultiHopOutcome("not_found", "multi_hop_broken_chain", answer, [], [], hop_truncated)
 
@@ -82,25 +71,36 @@ def _compose_chain(plan: MultiHopPlan, walk: Walk, max_listed: int) -> MultiHopO
     kept_levels = _prune_to_results(walk, set(results))
     shown_ids = _sorted_by_name(results, names)[:max_listed]
 
-    lines: list[str] = []
-    for node_id in shown_ids:
-        # The anchor starts every trail; show only the nodes in between.
-        trail = [names.get(trail_id, trail_id) for trail_id in _trail_ids(kept_levels, node_id)[1:]]
-        line = names[node_id]
-        if trail:
-            line += " — qua: " + " → ".join(trail)
-        lines.append(line)
-
-    target_noun = LABEL_NOUNS[plan.target_kind]
-    answer = (
-        f"Em đã đi theo chuỗi quan hệ trong graph: {path_text}.\n\n"
-        f"Có {len(results)} {target_noun}:\n{_numbered(lines, len(results))}"
-        + _notes(plan, hop_truncated)
-    )
+    lines = [names[node_id] for node_id in shown_ids]
+    answer = _render_results(_chain_intro(plan, walk, len(results), hop_truncated), lines, len(results))
     facts = _facts_for_shown(kept_levels, set(shown_ids))
     status = _status(hop_truncated, len(results), max_listed)
     values = [names[node_id] for node_id in shown_ids]
     return MultiHopOutcome(status, "multi_hop_chain", answer, values, facts, status == "partial")
+
+
+def _chain_intro(plan: MultiHopPlan, walk: Walk, count: int, truncated: bool) -> str:
+    assert walk.anchor is not None
+    anchor = walk.anchor.name
+    amount = f"ít nhất {count}" if truncated else str(count)
+    kinds = [edge.covers for edge in walk.path]
+    if walk.anchor.label == "Institution" and plan.target_kind == "Method":
+        return f"Trong công bố của các tác giả thuộc {anchor}, có {amount} phương pháp"
+    if walk.anchor.label == "Paper" and "Coauthor" in kinds and plan.target_kind == "Institution":
+        return f"Cộng sự của các tác giả bài {anchor} được ghi nhận tại {amount} cơ quan"
+    if walk.anchor.label == "Topic" and plan.target_kind == "Institution":
+        return f"Tác giả viết về chủ đề {anchor} được ghi nhận tại {amount} cơ quan"
+    if walk.anchor.label == "Author" and "Coauthor" in kinds and plan.target_kind == "Dataset":
+        return f"Cộng sự của {anchor} đã dùng {amount} bộ dữ liệu"
+    if walk.anchor.label == "Task" and "Coauthor" in kinds and plan.target_kind == "Institution":
+        return f"Đồng tác giả của những người nghiên cứu {anchor} được ghi nhận tại {amount} cơ quan"
+    return f"Có {amount} {LABEL_NOUNS[plan.target_kind]} liên quan đến {anchor}"
+
+
+def _render_results(intro: str, lines: list[str], total: int) -> str:
+    if total == 1 and len(lines) == 1:
+        return f"{intro}: {lines[0]}."
+    return f"{intro}:\n\n{_numbered(lines, total)}"
 
 
 def _facts_for_shown(kept_levels: list[list[GraphFact]], shown_ids: set[str]) -> list[GraphFact]:
@@ -115,50 +115,27 @@ def _compose_intersection(plan: MultiHopPlan, walks: list[Walk], max_listed: int
     names = _names_by_id(walks)
 
     join_noun = LABEL_NOUNS[plan.join_kind]
-    sides: list[str] = []
-    for walk in anchor_walks:
-        assert walk.anchor is not None
-        sides.append(
-            f"các {join_noun} nối với {LABEL_NOUNS[walk.anchor.label]} «{walk.anchor.name}» "
-            f"({len(set(walk.final_ids))})"
-        )
-    sides_text = " và ".join(sides)
     join_ids = shared_ids(anchor_walks)
 
     if not join_ids:
-        answer = (
-            f"Em đã lấy phần chung của {sides_text}, nhưng không có {join_noun} nào "
-            "thoả tất cả điều kiện." + _notes(plan, hop_truncated)
-        )
+        answer = f"Không tìm thấy {join_noun} nào thỏa đồng thời các điều kiện bạn hỏi."
         return MultiHopOutcome("not_found", "multi_hop_empty_intersection", answer, [], [], hop_truncated)
 
     if not plan.tail:
         return _compose_shared_answer(
-            plan, anchor_walks, join_ids, names, sides_text, hop_truncated, max_listed
+            plan, anchor_walks, join_ids, names, hop_truncated, max_listed
         )
 
     assert tail_walk is not None
-    tail_text = " → ".join([f"{len(join_ids)} {join_noun}", *_level_counts(tail_walk, names)])
     target_noun = LABEL_NOUNS[plan.target_kind]
     if not tail_walk.completed:
-        answer = (
-            f"Em đã lấy phần chung của {sides_text}: có {len(join_ids)} {join_noun} thoả tất cả "
-            f"điều kiện. Đi tiếp ({tail_text}) thì graph không có {target_noun} nào nối với chúng."
-            + _notes(plan, hop_truncated)
-        )
+        answer = f"Không tìm thấy {target_noun} nào thỏa đồng thời các điều kiện bạn hỏi."
         return MultiHopOutcome("not_found", "multi_hop_broken_chain", answer, [], [], hop_truncated)
 
     results = _one_id_per_name(tail_walk.final_ids, names)
     kept_tail = _prune_to_results(tail_walk, set(results))
     shown_ids = _sorted_by_name(results, names)[:max_listed]
-    lines: list[str] = []
-    for node_id in shown_ids:
-        # Tail trails start at the shared node (the paper that satisfies every condition).
-        trail = [names.get(trail_id, trail_id) for trail_id in _trail_ids(kept_tail, node_id)]
-        line = names[node_id]
-        if trail:
-            line += " — qua: " + " → ".join(trail)
-        lines.append(line)
+    lines = [names[node_id] for node_id in shown_ids]
 
     tail_facts = _prune_levels(kept_tail, set(shown_ids))
     used_join_ids = {fact.subject_id for fact in tail_facts[0]} if tail_facts else set()
@@ -167,11 +144,9 @@ def _compose_intersection(plan: MultiHopPlan, walks: list[Walk], max_listed: int
         for level in _prune_to_results(walk, used_join_ids):
             facts.extend(level)
 
-    answer = (
-        f"Em đã lấy phần chung của {sides_text}: có {len(join_ids)} {join_noun} thoả tất cả "
-        f"điều kiện, rồi đi tiếp {tail_text}.\n\n"
-        f"Có {len(results)} {target_noun}:\n{_numbered(lines, len(results))}"
-        + _notes(plan, hop_truncated)
+    amount = f"ít nhất {len(results)}" if hop_truncated else str(len(results))
+    answer = _render_results(
+        f"Có {amount} {target_noun} thỏa đồng thời các điều kiện bạn hỏi", lines, len(results)
     )
     status = _status(hop_truncated, len(results), max_listed)
     values = [names[node_id] for node_id in shown_ids]
@@ -183,12 +158,10 @@ def _compose_shared_answer(
     anchor_walks: list[Walk],
     join_ids: set[str],
     names: dict[str, str],
-    sides_text: str,
     hop_truncated: bool,
     max_listed: int,
 ) -> MultiHopOutcome:
     """The shared nodes are the answer ("bài nào vừa dùng M vừa đánh giá trên D")."""
-    target_noun = LABEL_NOUNS[plan.target_kind]
     join_ids = set(_one_id_per_name(join_ids, names))
     shown_ids = _sorted_by_name(join_ids, names)[:max_listed]
     facts: list[GraphFact] = []
@@ -196,10 +169,30 @@ def _compose_shared_answer(
         for level in _prune_to_results(walk, set(shown_ids)):
             facts.extend(level)
     lines = [names[node_id] for node_id in shown_ids]
-    answer = (
-        f"Em đã lấy phần chung của {sides_text}.\n\n"
-        f"Có {len(join_ids)} {target_noun} thoả tất cả điều kiện:\n"
-        f"{_numbered(lines, len(join_ids))}" + _notes(plan, hop_truncated)
+    answer = _render_results(
+        _shared_intro(plan, len(join_ids), hop_truncated), lines, len(join_ids)
     )
     status = _status(hop_truncated, len(join_ids), max_listed)
     return MultiHopOutcome(status, "multi_hop_intersection", answer, lines, facts, status == "partial")
+
+
+def _shared_intro(plan: MultiHopPlan, count: int, truncated: bool) -> str:
+    amount = f"ít nhất {count}" if truncated else str(count)
+    anchors = {anchor.type: anchor.text for anchor in plan.anchors}
+    if plan.target_kind == "Method" and all(anchor.type == "Paper" for anchor in plan.anchors):
+        return f"Hai bài này cùng dùng {amount} phương pháp"
+    if plan.target_kind == "Institution" and all(anchor.type == "Author" for anchor in plan.anchors):
+        return f"Hai tác giả này cùng được ghi nhận tại {amount} cơ quan"
+    if plan.target_kind == "Paper" and {"Author", "Method", "Dataset"} <= anchors.keys():
+        return (
+            f"Có {amount} bài báo của {anchors['Author']} dùng {anchors['Method']} "
+            f"và được đánh giá trên {anchors['Dataset']}"
+        )
+    if plan.target_kind == "Paper" and {"Author", "Method"} <= anchors.keys():
+        return f"Có {amount} bài báo của {anchors['Author']} dùng {anchors['Method']}"
+    if plan.target_kind == "Paper" and {"Institution", "Method"} <= anchors.keys():
+        return (
+            f"Có {amount} bài báo của tác giả thuộc {anchors['Institution']} "
+            f"dùng {anchors['Method']}"
+        )
+    return f"Có {amount} {LABEL_NOUNS[plan.target_kind]} thỏa đồng thời các điều kiện bạn hỏi"

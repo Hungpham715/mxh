@@ -14,7 +14,7 @@ factual content on these values, independent of the natural-language wrapper.
 
 from __future__ import annotations
 
-from graphrag.answer.base import LIST_CLOSING, LIST_INLINE_LIMIT
+from graphrag.answer.base import LIST_INLINE_LIMIT
 from graphrag.models import GraphFact
 
 
@@ -89,110 +89,93 @@ class CompositionMixin:
     ) -> str:
         """Deterministic natural-Vietnamese composition; every value is embedded verbatim.
 
-        Short value sets are woven into one sentence; long lists become numbered lines after
-        a natural intro, followed by a conversational closing instead of a dry fact dump.
+        Short value sets stay in one sentence; longer sets become a readable numbered list.
         """
         grouped = cls._values_by_predicate(facts)
         predicates = set(grouped)
         subject = subject_name or "tác giả bạn hỏi"
         rendered = cls._render_values(values)
         count = len(values)
+        amount = f"ít nhất {count}" if truncated or status == "partial" else str(count)
 
         if "PAPER_ABSTRACT" in predicates:
             abstract = grouped["PAPER_ABSTRACT"][0]
             title = next((fact.title for fact in facts if fact.predicate == "PAPER_ABSTRACT"), None)
-            body = f"theo tóm tắt gốc của bài “{title or 'bài báo bạn hỏi'}”: {abstract}"
+            body = f"Tóm tắt bài “{title or 'bài báo bạn hỏi'}”: {abstract}"
             for predicate, label in (
-                ("USES_METHOD", "Phương pháp được trích xuất"),
-                ("EVALUATED_ON", "Bộ dữ liệu được trích xuất"),
-                ("ADDRESSES_TASK", "Bài toán được trích xuất"),
+                ("USES_METHOD", "Phương pháp"),
+                ("EVALUATED_ON", "Bộ dữ liệu"),
+                ("ADDRESSES_TASK", "Bài toán"),
             ):
                 if grouped.get(predicate):
                     body += f"\n\n{label}:" + cls._render_values(grouped[predicate])
         elif "COAUTHOR_PATH" in predicates:
             paths = grouped["COAUTHOR_PATH"]
-            body = (
-                "hai tác giả này có liên hệ gián tiếp với nhau ạ — chuỗi đồng tác giả ngắn nhất là "
-                + "; ".join(paths)
-            )
+            body = "Chuỗi đồng tác giả ngắn nhất giữa hai người là " + "; ".join(paths)
         elif predicates == {"AUTHORED"}:
-            body = f"trong khoảng 2023–2025, {subject} có {count} bài báo được ghi nhận ạ:{rendered}"
+            body = f"Trong giai đoạn 2023–2025, {subject} có {amount} bài báo:{rendered}"
         elif "AUTHORED" in predicates and "AFFILIATED_WITH_ON_PAPER" in predicates:
             papers = grouped["AUTHORED"]
             institutions = grouped["AFFILIATED_WITH_ON_PAPER"]
-            separator = "" if len(papers) > LIST_INLINE_LIMIT else ". "
+            paper_text = cls._render_values(papers).rstrip()
+            institution_text = cls._render_values(institutions).rstrip()
             body = (
-                f"trong khoảng 2023–2025, {subject} có {len(papers)} bài báo được ghi nhận ạ:"
-                + cls._render_values(papers)
-                + separator + "Về cơ quan, những bài này ghi nhận " + subject + " thuộc:"
-                + cls._render_values(institutions)
+                f"**Bài báo của {subject} ({len(papers)}):**{paper_text}"
+                f"\n\n**Cơ quan được ghi nhận:**{institution_text}"
             )
+            if len(institutions) <= LIST_INLINE_LIMIT:
+                body += "."
         elif predicates == {"AFFILIATED_WITH_ON_PAPER"}:
-            body = f"theo các bài báo, cơ quan của {subject} được ghi nhận gồm ạ:{rendered}"
+            body = f"Các cơ quan được ghi nhận cùng {subject} trên bài báo:{rendered}"
         elif "COAUTHOR_AFFILIATION_ON_SHARED_PAPER" in predicates:
-            body = (
-                f"các cộng sự từng viết bài cùng {subject} thuộc những cơ quan sau ạ "
-                f"(ghi nhận trên chính bài viết chung):{rendered}"
-            )
+            body = f"Các cộng sự của {subject} được ghi nhận ở những cơ quan sau:{rendered}"
         elif predicates == {"COAUTHORED_WITH"}:
-            body = f"{subject} từng viết bài cùng {count} tác giả ạ:{rendered}"
+            body = f"{subject} từng viết bài cùng {amount} tác giả:{rendered}"
         elif predicates == {"SHARED_PAPER_WITH"}:
-            body = f"hai tác giả bạn hỏi có {count} bài viết chung ạ:{rendered}"
+            body = f"Hai tác giả có {amount} bài viết chung:{rendered}"
         elif predicates <= {"FIRST_AUTHOR_OF", "OTHER_AUTHOR_OF"}:
-            body = f"bài báo bạn hỏi do {count} tác giả viết ạ:{rendered}"
+            body = f"Bài báo có {amount} tác giả:{rendered}"
         elif predicates == {"APPEARS_IN"}:
-            body = "bài báo bạn hỏi xuất hiện ở venue là" + rendered
+            body = "Bài báo được công bố tại" + rendered
         elif predicates <= {"CITES_IN_CORPUS", "CITED_BY_IN_CORPUS"}:
-            body = f"các bài báo có liên quan trích dẫn với bài bạn hỏi gồm {count} bài ạ:{rendered}"
+            body = f"Có {amount} bài báo liên quan qua trích dẫn:{rendered}"
         elif predicates == {"HAS_LABELLED_PAPER"}:
-            body = f"chủ đề bạn hỏi có {count} bài báo được ghi nhận ạ:{rendered}"
+            body = f"Chủ đề này có {amount} bài báo:{rendered}"
         elif predicates == {"USES_METHOD"}:
-            body = f"bài báo bạn hỏi nhắc đến {count} phương pháp ạ (trích xuất từ tóm tắt):{rendered}"
+            body = f"Bài báo nhắc đến {amount} phương pháp:{rendered}"
         elif predicates == {"EVALUATED_ON"}:
-            body = (
-                f"bài báo bạn hỏi được đánh giá trên {count} bộ dữ liệu ạ "
-                f"(trích xuất từ tóm tắt):{rendered}"
-            )
+            body = f"Bài báo được đánh giá trên {amount} bộ dữ liệu:{rendered}"
         elif predicates == {"ADDRESSES_TASK"}:
-            body = f"bài báo bạn hỏi giải quyết {count} bài toán ạ (trích xuất từ tóm tắt):{rendered}"
+            body = f"Bài báo giải quyết {amount} bài toán:{rendered}"
         elif predicates == {"METHOD_USED_BY_PAPER"}:
-            body = f"có {count} bài báo sử dụng phương pháp bạn hỏi ạ:{rendered}"
+            body = f"Có {amount} bài báo sử dụng phương pháp này:{rendered}"
         elif predicates == {"DATASET_USED_BY_PAPER"}:
-            body = f"có {count} bài báo được đánh giá trên bộ dữ liệu bạn hỏi ạ:{rendered}"
+            body = f"Có {amount} bài báo được đánh giá trên bộ dữ liệu này:{rendered}"
         elif predicates == {"TASK_ADDRESSED_BY_PAPER"}:
-            body = f"có {count} bài báo giải quyết bài toán bạn hỏi ạ:{rendered}"
+            body = f"Có {amount} bài báo giải quyết bài toán này:{rendered}"
         elif predicates <= {"RANKED_BY_COAUTHOR_COUNT", "RANKED_METHOD_BY_PAPER_COUNT"}:
-            body = f"xếp hạng ghi nhận được như sau ạ:{rendered}"
+            body = f"Xếp hạng theo dữ liệu hiện có:{rendered}"
         elif predicates == {"ORG_COAUTHORED_WITH"}:
-            body = f"tổ chức bạn hỏi hợp tác với {count} tổ chức khác ạ:{rendered}"
+            body = f"Tổ chức này hợp tác với {amount} tổ chức khác:{rendered}"
         else:
-            body = f"kết quả ghi nhận được gồm ạ:{rendered}"
+            body = f"Tìm thấy {amount} kết quả:{rendered}"
 
-        text = "Dạ, em xin trả lời câu này: " + body
-        if cls._has_long_list(grouped):
-            # A long list may be followed by a short inline sentence (profile institutions);
-            # close that sentence before the conversational closing paragraph.
-            if text.endswith("\n\n"):
-                text += LIST_CLOSING
-            else:
-                text += ".\n\n" + LIST_CLOSING
-        else:
+        text = body.strip()
+        if not cls._has_long_list(grouped) and not text.endswith((".", "!", "?")):
             text += "."
-        if truncated:
-            text += " Lưu ý: kết quả bị giới hạn, vẫn còn dữ liệu chưa được hiển thị hết."
-        elif status == "partial":
-            text += " Lưu ý: kết quả có thể chưa đầy đủ."
         return text
 
     @staticmethod
     def _render_values(values: list[str]) -> str:
-        """Inline semicolons for short sets; a Markdown numbered list for long ones.
+        """Natural inline joining for short sets; a Markdown numbered list for long ones.
 
         The blank lines around the list keep Markdown renderers (the UI uses ReactMarkdown)
         from absorbing surrounding sentences into the list items.
         """
         if len(values) <= LIST_INLINE_LIMIT:
-            return " " + "; ".join(values)
+            if len(values) <= 1:
+                return " " + "".join(values)
+            return " " + ", ".join(values[:-1]) + " và " + values[-1]
         lines = [f"{index}. {value}" for index, value in enumerate(values, start=1)]
         return "\n\n" + "\n".join(lines) + "\n\n"
 

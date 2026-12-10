@@ -92,22 +92,14 @@ def hits_to_records(hits: list[HybridHit]) -> list[dict[str, Any]]:
 def compose_hybrid_answer(hits: list[HybridHit], concepts: list[ExpandedConcept] | None = None) -> str:
     """Ghép câu trả lời tiếng Việt theo mẫu cố định; tiêu đề và đoạn văn chép nguyên văn từ Neo4j.
 
-    Tổng quan: câu mở đầu -> danh sách đánh số từng bài (tiêu đề, năm, venue, tác giả,
-    đoạn văn liên quan) -> câu lưu ý. Không gọi LLM, nên không có nội dung bịa.
+    Show the closest matching papers and their verified passages without a boilerplate footer.
     """
     # Câu mở đầu, có số lượng bài tìm được, rồi một dòng trống.
     lines = [
-        "Dạ, graph không có nhãn khớp trực tiếp với câu hỏi này, nên em tìm trong nội dung tóm tắt "
-        f"các bài báo (kết hợp tìm theo nghĩa và theo từ khóa) và thấy {len(hits)} bài liên quan "
-        "nhất ạ:",
+        f"Có {len(hits)} bài báo có nội dung gần với câu hỏi:",
         "",
     ]
     lines.extend(_hit_lines(hits, concepts))
-    # Câu lưu ý cuối: đây là kết quả gần nghĩa, không phải danh sách đầy đủ.
-    lines.append(
-        "Lưu ý: đây là các bài có nội dung gần với câu hỏi nhất, xếp theo độ liên quan; "
-        "không phải danh sách đầy đủ hay nhãn chủ đề chính thức của graph."
-    )
     # Nối các dòng thành một chuỗi.
     return "\n".join(lines)
 
@@ -115,18 +107,13 @@ def compose_hybrid_answer(hits: list[HybridHit], concepts: list[ExpandedConcept]
 def compose_hybrid_supplement(hits: list[HybridHit], concepts: list[ExpandedConcept] | None = None) -> str:
     """Khối "tài liệu liên quan" nối sau câu trả lời từ catalog (HYBRID_SUPPLEMENT).
 
-    Tổng quan: tiêu đề khối -> cùng danh sách bài như compose_hybrid_answer -> câu lưu ý rằng
-    khối này là ngữ cảnh bổ sung, không thay đổi câu trả lời phía trên. Không gọi LLM.
+    The section is labelled as related reading, separate from the direct answer.
     """
     lines = [
-        f"Tài liệu liên quan (tìm theo nội dung tóm tắt, kết hợp nghĩa và từ khóa) — {len(hits)} bài:",
+        f"Bài đọc thêm có nội dung liên quan ({len(hits)}):",
         "",
     ]
     lines.extend(_hit_lines(hits, concepts))
-    lines.append(
-        "Lưu ý: phần này là ngữ cảnh bổ sung xếp theo độ liên quan nội dung; "
-        "câu trả lời phía trên chỉ dựa trên truy vấn graph."
-    )
     return "\n".join(lines)
 
 

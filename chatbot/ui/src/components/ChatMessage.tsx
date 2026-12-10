@@ -1,11 +1,9 @@
-import { Bot, Copy, UserRound } from "lucide-react";
+import { Bot, Copy, Network, UserRound } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import rehypeSanitize from "rehype-sanitize";
 import type { Message } from "../lib/types";
-import { ClaimEvidence } from "./ClaimEvidence";
-import { EvidencePanel } from "./EvidencePanel";
 
-export function ChatMessage({ message }: { message: Message }) {
+export function ChatMessage({ message, onShowGraph, graphSelected }: { message: Message; onShowGraph?: () => void; graphSelected?: boolean }) {
   const isAssistant = message.role === "assistant";
   const response = message.response;
 
@@ -45,8 +43,11 @@ export function ChatMessage({ message }: { message: Message }) {
             ))}
           </div>
         )}
-        {response && <ClaimEvidence sources={response.sources} />}
-        {response && <EvidencePanel sources={response.sources} />}
+        {response && onShowGraph && (
+          <button className={`show-graph-button${graphSelected ? " show-graph-button--active" : ""}`} onClick={onShowGraph} aria-pressed={graphSelected}>
+            <Network aria-hidden="true" /> Xem graph câu trả lời
+          </button>
+        )}
         {isAssistant && !message.pending && (
           <button className="copy-button" onClick={copyAnswer} aria-label="Sao chép câu trả lời">
             <Copy aria-hidden="true" /> Sao chép

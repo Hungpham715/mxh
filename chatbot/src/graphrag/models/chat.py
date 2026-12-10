@@ -40,6 +40,26 @@ class MemoryInfo(BaseModel):
     facts_saved: int = Field(default=0, ge=0)
 
 
+class AnswerGraphNode(BaseModel):
+    id: str
+    name: str
+    label: str
+
+
+class AnswerGraphEdge(BaseModel):
+    id: str
+    source: str
+    target: str
+    predicate: str
+    paper_ids: list[str] = Field(default_factory=list)
+
+
+class AnswerGraph(BaseModel):
+    nodes: list[AnswerGraphNode] = Field(default_factory=list)
+    edges: list[AnswerGraphEdge] = Field(default_factory=list)
+    truncated: bool = False
+
+
 class ChatResponse(BaseModel):
     answer: str
     # Server-owned canonical answer values embedded verbatim in `answer`. Evaluation scores
@@ -51,6 +71,7 @@ class ChatResponse(BaseModel):
     stop_reason: str
     sources: list[Citation] = Field(default_factory=list)
     facts_count: int = Field(ge=0)
+    answer_graph: AnswerGraph = Field(default_factory=AnswerGraph)
     truncated: bool = False
     route: RouteName | None = None
     parsed_intent: str | None = None

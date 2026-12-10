@@ -14,8 +14,8 @@ What it does
    question), the asked-for node type ("cơ quan nào", "bộ dữ liệu nào", ...) and the other type
    words the question mentions. Then pick the shortest schema path that passes through them.
 2. `walk_path`: run one reviewed read-only hop template per step over the whole frontier.
-3. `compose_outcome`: build a deterministic answer that shows the path taken and, for every
-   result, one evidence trail back to the anchor. Only edges on those trails become facts.
+3. `compose_outcome`: answer directly from the final results. Only edges on the paths to
+   displayed results become evidence facts and stay available through the API.
 
 Pattern classification: deterministic, code-owned routing over trusted catalog names is a
 project convention here (see `reconcile_catalog_relation_cues` and concept linking). Planning a
@@ -33,9 +33,9 @@ from graphrag.models import GraphFact
 # larger than the page of displayed answers: totals ("Có N cơ quan") must be exact even when
 # only the first page is listed. The whole graph has ~6,100 authorship and ~4,300 affiliation
 from graphrag.multi_hop.execution import _unique_object_ids
-from graphrag.multi_hop.plan import MultiHopPlan, Walk
+from graphrag.multi_hop.plan import Walk
 from graphrag.multi_hop.schema import HopEdge
-from graphrag.multi_hop.vocabulary import LABEL_NOUNS, TEXT_MINED_LABELS
+from graphrag.multi_hop.vocabulary import LABEL_NOUNS
 
 # --- 3. Answer composition ---------------------------------------------------------------
 
@@ -103,30 +103,6 @@ def _level_counts(walk: Walk, names: dict[str, str]) -> list[str]:
     return counts
 
 
-def _plan_edges(plan: MultiHopPlan) -> list[HopEdge]:
-    edges = [edge for path in plan.paths for edge in path]
-    edges.extend(plan.tail)
-    return edges
-
-
-def _notes(plan: MultiHopPlan, truncated: bool) -> str:
-    notes: list[str] = []
-    labels: set[str] = set()
-    for edge in _plan_edges(plan):
-        labels.add(edge.from_label)
-        labels.add(edge.to_label)
-    if labels & TEXT_MINED_LABELS:
-        notes.append(
-            "Quan hệ phương pháp / bộ dữ liệu / bài toán được trích tự động từ abstract, "
-            "nên có thể thiếu."
-        )
-    if truncated:
-        notes.append("Có bước trả về quá nhiều dòng nên đã bị cắt; kết quả có thể chưa đầy đủ.")
-    if not notes:
-        return ""
-    return "\n\nLưu ý: " + " ".join(notes)
-
-
 def _one_id_per_name(node_ids: set[str] | list[str], names: dict[str, str]) -> list[str]:
     """Results are listed and counted by display name.
 
@@ -150,7 +126,7 @@ def _numbered(lines: list[str], total: int) -> str:
     body = "\n".join(f"{index}. {line}" for index, line in enumerate(lines, start=1))
     hidden = total - len(lines)
     if hidden > 0:
-        body += f"\n(... và {hidden} kết quả khác — danh sách chỉ hiện {len(lines)}/{total} theo thứ tự tên)"
+        body += f"\n\nĐang hiển thị {len(lines)}/{total} kết quả."
     return body
 
 

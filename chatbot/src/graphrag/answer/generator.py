@@ -46,22 +46,20 @@ class GroundedAnswerGenerator(CompositionMixin):
         if not facts:
             if status == "out_of_scope":
                 return GroundedAnswer(
-                    "Dạ, câu hỏi này nằm ngoài phạm vi mạng tác giả, bài báo, tổ chức, chủ đề, "
-                    "venue, trích dẫn và dữ liệu làm giàu NLP mà em có thể tra cứu. Em có thể giúp "
-                    "mình tra cứu tác giả, bài báo, đồng tác giả, tổ chức, chủ đề, phương pháp, "
-                    "bộ dữ liệu và bài toán trong giai đoạn 2023–2025 ạ."
+                    "Câu hỏi này nằm ngoài phạm vi dữ liệu nghiên cứu NLP hiện có. "
+                    "Bạn có thể hỏi về tác giả, bài báo, tổ chức, chủ đề, phương pháp hoặc bộ dữ liệu."
                 )
             return GroundedAnswer(
-                "Dạ, em không tìm thấy dữ liệu phù hợp với câu hỏi này trong mạng nghiên cứu "
-                "NLP được lấy mẫu. Mình thử lại với tên tác giả hoặc tiêu đề bài báo đầy đủ nhé."
+                "Tôi chưa tìm thấy kết quả phù hợp. Bạn có thể thử tên tác giả hoặc tiêu đề bài báo đầy đủ."
             )
 
         values = self.canonical_values(facts)
         if requested_fields and "count" in requested_fields:
             noun = self._count_noun(facts)
             count = len(values)
+            amount = f"ít nhất {count}" if truncated or status == "partial" else str(count)
             return GroundedAnswer(
-                f"Dạ, em xin trả lời câu này: có tất cả {count} {noun}.",
+                f"Có {amount} {noun}.",
                 values=[str(count)],
             )
 
@@ -99,6 +97,8 @@ class GroundedAnswerGenerator(CompositionMixin):
         values: list[str],
     ) -> str | None:
         """Few-shot LLM composition, accepted only when every value is copied verbatim."""
+        if truncated or status == "partial":
+            return None
         # Copying the cited title does not verify a model-generated cardinality (observed:
         # "two papers" with one actual citation). Use the exact server composer here.
         if {fact.predicate for fact in facts} <= {"CITES_IN_CORPUS", "CITED_BY_IN_CORPUS"}:
@@ -123,6 +123,14 @@ class GroundedAnswerGenerator(CompositionMixin):
         )
         text = response.content.strip()
         if not text or len(text) > value_chars + LLM_PATH_WRAPPER_BUDGET:
+            return None
+        if re.search(
+            r"lưu ý|trích tự động từ abstract|có thể thiếu|dạ, em xin trả lời câu này"
+            r"|mình cần em nói rõ thêm|nguồn bằng chứng",
+            text.casefold(),
+        ):
+            return None
+        if len(values) > 3 and not re.search(r"(?m)^\s*1[.)]\s", text):
             return None
         normalized_text = _normalize_for_check(text)
         for value in values:

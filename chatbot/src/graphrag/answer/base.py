@@ -26,8 +26,7 @@ LLM_PATH_MAX_VALUE_CHARS = 700
 # Extra characters allowed around the copied values (greeting, subject phrase, punctuation).
 LLM_PATH_WRAPPER_BUDGET = 300
 # Value sets up to this size stay inline in one sentence; larger ones become numbered lines.
-LIST_INLINE_LIMIT = 8
-LIST_CLOSING = "Mình cần em nói rõ thêm về mục nào thì cứ hỏi em nhé."
+LIST_INLINE_LIMIT = 3
 
 COUNT_NOUNS = {
     "AUTHORED": "bài báo",

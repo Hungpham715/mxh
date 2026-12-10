@@ -375,7 +375,7 @@ async def test_catalog_answer_gets_hybrid_supplement_without_changing_catalog_re
     assert response.trace is not None
     assert [step.action for step in response.trace] == ["paper_methods", "hybrid_supplement"]
     assert response.trace[-1].status == "ok"
-    assert "Tài liệu liên quan" in response.answer
+    assert "Bài đọc thêm" in response.answer
     assert "grounded question answering over a research graph" in response.answer
     # The passage is cited like any other graph fact.
     citation = next(source for source in response.sources if source.paper_id == "paper:rag")
@@ -389,7 +389,7 @@ async def test_hybrid_supplement_without_hits_leaves_answer_unchanged() -> None:
     assert response.status == "answered"
     assert response.trace is not None and response.trace[-1].action == "hybrid_supplement"
     assert response.trace[-1].status == "empty"
-    assert "Tài liệu liên quan" not in response.answer
+    assert "Bài đọc thêm" not in response.answer
 
 
 @pytest.mark.asyncio
@@ -398,7 +398,7 @@ async def test_hybrid_supplement_can_be_disabled() -> None:
     response = await workflow.run(ChatRequest(question=METHOD_QUESTION, debug=True))
     assert response.trace is not None
     assert [step.action for step in response.trace] == ["paper_methods"]
-    assert "Tài liệu liên quan" not in response.answer
+    assert "Bài đọc thêm" not in response.answer
 
 
 @pytest.mark.asyncio
@@ -419,7 +419,7 @@ async def test_hybrid_supplement_failure_keeps_catalog_answer_and_is_explicit() 
     assert response.trace[-1].action == "hybrid_supplement"
     assert response.trace[-1].status == "error"
     assert response.trace[-1].detail == "hybrid_unavailable:RuntimeError"
-    assert "Tài liệu liên quan" not in response.answer
+    assert "Bài đọc thêm" not in response.answer
 
 
 @pytest.mark.asyncio

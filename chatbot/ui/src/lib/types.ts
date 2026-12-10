@@ -57,6 +57,12 @@ export interface MemoryInfo {
   facts_saved: number;
 }
 
+export interface AnswerGraph {
+  nodes: Array<{ id: string; name: string; label: string }>;
+  edges: Array<{ id: string; source: string; target: string; predicate: string; paper_ids: string[] }>;
+  truncated: boolean;
+}
+
 export interface ChatResponse {
   answer: string;
   status: ChatStatus;
@@ -65,6 +71,7 @@ export interface ChatResponse {
   stop_reason: string;
   sources: Citation[];
   facts_count: number;
+  answer_graph?: AnswerGraph;
   truncated?: boolean;
   route?: RouteName | null;
   parsed_intent?: string | null;

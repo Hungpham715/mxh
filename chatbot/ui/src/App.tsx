@@ -19,6 +19,9 @@ const THEME_KEY = "mxh-graphrag-theme";
 const AtlasDashboard = lazy(() =>
   import("./components/AtlasDashboard").then((module) => ({ default: module.AtlasDashboard })),
 );
+const AnswerGraphPanel = lazy(() =>
+  import("./components/AnswerGraphPanel").then((module) => ({ default: module.AnswerGraphPanel })),
+);
 const DEFAULT_CONFIG: PublicConfig = {
   mode: "fake",
   graph_provider: "fake",
@@ -46,6 +49,8 @@ export default function App() {
   const [config, setConfig] = useState<PublicConfig>(DEFAULT_CONFIG);
   const [health, setHealth] = useState<HealthStatus | null>(null);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [graphOpen, setGraphOpen] = useState(true);
+  const [selectedMessageId, setSelectedMessageId] = useState<string | null>(null);
   const [theme, setTheme] = useState<"light" | "dark">(() => {
     const stored = localStorage.getItem(THEME_KEY);
     if (stored === "light" || stored === "dark") return stored;
@@ -64,6 +69,8 @@ export default function App() {
     () => conversations.find((conversation) => conversation.id === activeId) ?? conversations[0],
     [activeId, conversations],
   );
+  const selectedAnswer = (selectedMessageId && active.messages.find((message) => message.id === selectedMessageId))
+    || [...active.messages].reverse().find((message) => message.response);
 
   useEffect(() => {
     saveConversations(conversations);
@@ -101,6 +108,7 @@ export default function App() {
     const created = newConversation();
     setConversations((current) => [created, ...current]);
     setActiveId(created.id);
+    setSelectedMessageId(null);
     setError(null);
     setView("chat");
   }
@@ -124,11 +132,13 @@ export default function App() {
       if (remaining.length > 0) {
         if (activeId === id) {
           setActiveId(remaining[0].id);
+          setSelectedMessageId(null);
         }
         return remaining;
       }
       const replacement = newConversation();
       setActiveId(replacement.id);
+      setSelectedMessageId(null);
       return [replacement];
     });
   }
@@ -151,6 +161,8 @@ export default function App() {
     const userMessage: Message = { id: crypto.randomUUID(), role: "user", content: question };
     const pendingId = crypto.randomUUID();
     const pendingMessage: Message = { id: pendingId, role: "assistant", content: "", pending: true };
+    setSelectedMessageId(pendingId);
+    setGraphOpen(true);
     updateConversation(requestConversationId, (conversation) => ({
       ...conversation,
       title: conversation.messages.length === 0 ? question.slice(0, 52) : conversation.title,
@@ -227,7 +239,7 @@ export default function App() {
         mode={config.mode}
         onToggle={() => setSidebarCollapsed((value) => !value)}
         onNew={addConversation}
-        onSelect={(id) => { setActiveId(id); setView("chat"); }}
+        onSelect={(id) => { setActiveId(id); setSelectedMessageId(null); setView("chat"); }}
         onRename={renameConversation}
         onDelete={deleteConversation}
       />
@@ -255,7 +267,7 @@ export default function App() {
         {view === "chat" && degraded && <div className="service-alert" role="alert"><strong>Chế độ real chưa sẵn sàng.</strong><span>{health?.llm.detail} · {health?.graph.detail}</span></div>}
         {error && <div className="error-alert" role="alert" tabIndex={-1}>{error}</div>}
 
-        {view === "atlas" ? <Suspense fallback={<section className="atlas-loading">Đang tải Atlas…</section>}><AtlasDashboard onAsk={(question) => { setView("chat"); void ask(question); }} /></Suspense> : <section className="message-stage" aria-label="Nội dung hội thoại">
+        {view === "atlas" ? <Suspense fallback={<section className="atlas-loading">Đang tải Atlas…</section>}><AtlasDashboard onAsk={(question) => { setView("chat"); void ask(question); }} /></Suspense> : <div className={`chat-workspace${graphOpen && active.messages.length > 0 ? " chat-workspace--with-graph" : ""}`}><section className="message-stage" aria-label="Nội dung hội thoại">
           {active.messages.length === 0 ? (
             <div className="empty-state">
               <div className="empty-state__mark"><Network aria-hidden="true" /></div>
@@ -269,14 +281,14 @@ export default function App() {
             </div>
           ) : (
             <div className="messages">
-              {active.messages.map((message) => <ChatMessage key={message.id} message={message} />)}
+              {active.messages.map((message) => <ChatMessage key={message.id} message={message} graphSelected={graphOpen && selectedAnswer?.id === message.id} onShowGraph={() => { setSelectedMessageId(message.id); setGraphOpen(true); }} />)}
               {busy && pendingEvent && (
                 <div className="live-status" role="status" aria-live="polite">{pendingEvent}</div>
               )}
               <div ref={endRef} />
             </div>
           )}
-        </section>}
+        </section>{graphOpen && active.messages.length > 0 && <Suspense fallback={null}><AnswerGraphPanel response={selectedAnswer?.response ?? null} onClose={() => setGraphOpen(false)} /></Suspense>}</div>}
         {view === "chat" && <Composer busy={busy} disabled={Boolean(degraded)} onSend={ask} onStop={stop} />}
       </main>
     </div>
