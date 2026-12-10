@@ -63,7 +63,7 @@ Graph quality is measured with three deterministic, source-grounded checks: stru
 over all 30,971 base edges (0 invalid), a stratified 20-edges-per-type sample re-verified against
 the cached raw ACL/arXiv/OpenAlex records (200/200 correct), and verbatim evidence grounding for
 all 7,235 enrichment edges (9,270/9,270 evidence sentences found in their source abstracts).
-Curated numbers: `output/analysis/graph_quality_summary.json`; method:
+Curated numbers stay local under `output/analysis/` (regenerable workpapers); method:
 `../docs/enrichment_and_evaluation.md`. Evaluation workpapers (samples, per-row audits, scoring
 runs) are regenerable and stay local; the evaluation CLI above reads them from `evaluation/`.
 
@@ -86,10 +86,11 @@ if any of our ids exists without our scope_id; no DELETE/DROP anywhere in the co
 - `data/processed/` canonical snapshot with SHA-256 manifest; `data/derived/` the 10 edge types
 - `data/enriched_empirio_4b_import/` enrichment import payload
 - `data/vectors/chunks.jsonl` + `manifest.json` chunk source and embedding manifest (embeddings themselves are regenerable, ignored)
-- `output/analysis/` graph counts, author network (PageRank, Louvain, k-core), citation-network PageRank,
-  `knowledge_graph_small_world.json`, PNG figures
-- `output/neo4j/` import plans and reports (base, enrichment, vectors), example queries, preflight/idempotency checks
-- `output/analysis/graph_quality_summary.json` curated source-grounded quality checks
+- `../chatbot/data/atlas/` packaged Atlas snapshot: graph counts, author network (PageRank, Louvain,
+  k-core), `knowledge_graph_small_world.json`, author papers and projection edges
+
+`output/` (analysis workpapers, PNG figures, import plans and reports, quality summaries) is
+regenerable by the pipeline and stays local, not packaged in the repository.
 
 Raw crawl cache, extractor working output, LLM caches, and generated reports are regenerable and ignored by Git.
 

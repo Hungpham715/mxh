@@ -21,7 +21,6 @@ from typing import Any
 from src.common import EVAL
 from src.evaluation.kg_accuracy import WILSON, proportion_ci
 
-
 TYPES = ("AFFILIATED_WITH", "ORG_COAUTHORED_WITH", "ACTIVE_IN")
 LABELS = ("correct", "incorrect", "unverifiable")
 ERROR_TYPES = ("wrong_org", "wrong_author", "entity_merge_error", "evidence_mismatch", "other")

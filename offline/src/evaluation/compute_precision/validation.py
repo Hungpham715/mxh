@@ -18,10 +18,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
-from src.evaluation.kg_accuracy import WILSON, proportion_ci  # noqa: E402
-
 from src.evaluation.compute_precision.config import ERROR_TYPES, LABELS, TYPES
-
+from src.evaluation.kg_accuracy import WILSON, proportion_ci  # noqa: E402
 
 
 # ------------------------------------------------------------------------------------------------ io

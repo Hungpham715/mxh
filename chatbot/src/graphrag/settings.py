@@ -89,7 +89,7 @@ class Settings(BaseModel):
     empiriolabs_model: str = "qwen3-5-4b"
     dataset_root: Path = Path("data")
     eval_output_dir: Path = Path("reports/eval")
-    atlas_data_dir: Path = Path(__file__).resolve().parents[3] / "offline" / "output" / "analysis"
+    atlas_data_dir: Path = Path(__file__).resolve().parents[2] / "data" / "atlas"
 
     @field_validator("semantic_memory_path", mode="before")
     @classmethod

@@ -48,6 +48,7 @@ offline/data/**/enrichment_stats.json
 offline/logs/
 offline/reports/
 offline/evaluation/*
+offline/output/
 offline/output/analysis/small_world*
 
 # Local-only reports and analysis views.

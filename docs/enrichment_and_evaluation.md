@@ -4,11 +4,11 @@
 
 Qwen3.5-4B đọc abstract của 1.091 bài trong snapshot, trích xuất thực thể Method, Dataset, Task và quan hệ giữa chúng với Paper, kèm câu bằng chứng cho từng quan hệ. Mã kiểm tra định dạng, nút đích và dấu vết nguồn trước khi nạp vào scope riêng `nlpgraph-enrich-empirio4b-20261209`, giữ nguyên scope base `nlpgraph-v1`.
 
-Kết quả import: 4.958 nút (2.427 Method, 804 Dataset, 1.727 Task) và 7.235 quan hệ (USES_METHOD, ADDRESSES_TASK, EVALUATED_ON, METHOD_EVALUATED_ON), không cạnh nào bị loại khi nạp. Nguồn: `offline/output/neo4j/import_enrichment_report_nlpgraph_enrich_empirio4b_20261209_latest.json`.
+Kết quả import: 4.958 nút (2.427 Method, 804 Dataset, 1.727 Task) và 7.235 quan hệ (USES_METHOD, ADDRESSES_TASK, EVALUATED_ON, METHOD_EVALUATED_ON), không cạnh nào bị loại khi nạp. Nguồn: workpaper import cục bộ `offline/output/neo4j/` (sinh lại bằng pipeline).
 
 ## Đánh giá chất lượng đồ thị
 
-Ba lớp kiểm tra deterministic, chạy lại được từ cache của pipeline (mã tại `offline/src/evaluation/` và `offline/src/enrichment/audit.py`); số liệu tổng hợp ở `offline/output/analysis/graph_quality_summary.json`.
+Ba lớp kiểm tra deterministic, chạy lại được từ cache của pipeline (mã tại `offline/src/evaluation/` và `offline/src/enrichment/audit.py`); số liệu tổng hợp giữ cục bộ trong `offline/output/analysis/` (workpaper sinh lại được).
 
 | Lớp kiểm tra | Phạm vi | Kết quả |
 |---|---|---:|
