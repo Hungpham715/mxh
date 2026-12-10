@@ -166,9 +166,20 @@ export function AtlasDashboard({ onAsk }: AtlasDashboardProps) {
           },
         },
       ],
-      layout: isLargeGraph
-        ? ({ name: "fcose", quality: "draft", animate: false, randomize: true, nodeSeparation: 45 } as fcose.FcoseLayoutOptions)
-        : { name: "cose", animate: false, randomize: true, nodeRepulsion: () => 5200, idealEdgeLength: () => 86 },
+      layout: graphKind === "papers"
+        ? { name: "grid", animate: false, avoidOverlap: true, nodeDimensionsIncludeLabels: false, spacingFactor: 1.5, condense: false }
+        : isLargeGraph
+          ? ({
+              name: "fcose",
+              quality: "draft",
+              animate: false,
+              randomize: true,
+              nodeSeparation: 110,
+              nodeRepulsion: () => 9000,
+              idealEdgeLength: () => 120,
+              gravity: 0.16,
+            } as fcose.FcoseLayoutOptions)
+          : { name: "cose", animate: false, randomize: true, nodeRepulsion: () => 14000, idealEdgeLength: () => 130 },
       textureOnViewport: isLargeGraph,
       hideEdgesOnViewport: isLargeGraph,
       pixelRatio: isLargeGraph ? 1 : undefined,
