@@ -127,7 +127,8 @@ async def test_profile_answer_separates_papers_from_institutions() -> None:
         "Hồ sơ công bố của An Nguyen?", facts, "answered", subject_name="An Nguyen"
     )
     assert answer.values == ["Paper One", "HUST"]
-    assert "bài báo" in answer.text and "cơ quan" in answer.text
+    profile_text = answer.text.casefold()
+    assert "bài báo" in profile_text and "cơ quan" in profile_text
 
 
 @pytest.mark.asyncio

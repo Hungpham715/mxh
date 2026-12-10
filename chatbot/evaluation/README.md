@@ -27,3 +27,20 @@ Grounding guard: for short answers (≤ 8 values) the runtime may accept LLM-com
 every canonical value appears verbatim within a small wrapper budget; long lists always use the
 deterministic composer (natural intro, numbered values, conversational closing). Citations are
 server-derived from graph records in all cases.
+
+## Benchmark 600 câu (local / global)
+
+`evaluation/benchmarks/local_global_600.jsonl` — 200 câu local (một thực thể), 200 câu multi-hop
+(bridge/intersection theo kiểu HotPotQA) và 200 câu global (tổng hợp toàn corpus, theo năm, theo mảng).
+Câu hỏi sinh theo mẫu từ graph với seed cố định; mọi đáp án tham chiếu ("gold") lấy từ một truy vấn
+Cypher read-only trực tiếp trên cùng scope, không lấy từ chatbot. Bộ held-out 56 câu
+(`local_global_heldout_56.jsonl`) diễn đạt tự nhiên, viết trước khi chạy, dùng để đo khả năng khái quát.
+
+Chạy thật (cần API thật đang chạy):
+
+    uv run uvicorn graphrag.api:app --port 8000
+    uv run python -m evaluation.run_benchmark600
+    uv run python -m evaluation.run_benchmark600 --questions benchmarks/local_global_heldout_56.jsonl --output-dir reports/eval/heldout_56
+
+Runner ghi từng đáp án ngay khi nhận (resume được), chấm full-match và xuất `metrics.json`:
+`accuracy_all` / `accuracy_local` / `accuracy_global`, `precision`, `recall`, `f1`.

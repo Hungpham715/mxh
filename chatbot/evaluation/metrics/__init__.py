@@ -11,11 +11,13 @@ Package layout (pure code motion from the original single module):
 
 - ``scoring``: NOT_MEASURED, GOLD_LEVELS, and the pure scoring primitives
 - ``rows``: per-row classification helpers and hop-group micro scores
+- ``benchmark``: strict case accuracy (all/local/global) + micro answer-value P/R/F1
 - ``summary``: the summarize() aggregation
 """
 
 from __future__ import annotations
 
+from evaluation.metrics.benchmark import benchmark_metrics
 from evaluation.metrics.rows import (
     _add_hop_metrics,
     _entity_set,
@@ -44,6 +46,7 @@ __all__ = [
     "_first_integer",
     "_micro_answer_scores",
     "_route_match",
+    "benchmark_metrics",
     "canonical_answer_text",
     "factual_set_score",
     "factual_value_set",
