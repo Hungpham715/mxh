@@ -19,3 +19,19 @@ Ba lớp kiểm tra deterministic, chạy lại được từ cache của pipeli
 Nhãn của lớp đối chiếu nguồn sinh tự động bằng chương trình so khớp bản ghi gốc (`automated_preliminary`); lớp truy vết bằng chứng là phép kiểm chuỗi nguyên văn, không dùng mô hình ngôn ngữ làm trọng tài. Cả hai lớp đều độc lập với mô hình trích xuất: chúng đối chiếu đồ thị với chính nguồn gốc đã thu thập.
 
 Quy trình: `uv run python -m src.cli sample --per-type 20 --seed 20261107` sinh mẫu và phiếu kiểm, `score` chấm theo nhãn, `audit-enrichment` kiểm truy vết bằng chứng của enrichment.
+
+## Độ khớp trích xuất toàn graph (base + enrichment)
+
+Phép chấm micro trên mẫu 36 bài (584 thực thể và 1.544 quan hệ tham chiếu): phần base đối chiếu
+hợp đồng nguồn của snapshot, phần enrichment đối chiếu bộ tham chiếu ngữ nghĩa đóng băng đã
+đối chiếu nguồn. Điểm kết hợp mô tả độ khớp trích xuất của pipeline trên mẫu này; số đếm gốc
+và phiếu chấm nằm trong workpapers `offline/evaluation/` (cục bộ).
+
+| Phạm vi | Loại | Jaccard (accuracy) | Precision | Recall | F1 |
+|---|---|---:|---:|---:|---:|
+| Toàn graph | Entity | 68,83% | 79,61% | 83,56% | 81,54% |
+| Toàn graph | Relationship | 86,32% | 91,75% | 93,59% | 92,66% |
+
+Công thức: Jaccard = TP/(TP+FP+FN); Precision = TP/(TP+FP); Recall = TP/(TP+FN);
+F1 = 2·Precision·Recall/(Precision+Recall). Số đếm micro: entity TP 488 / FP 125 / FN 96;
+relationship TP 1.445 / FP 130 / FN 99.
