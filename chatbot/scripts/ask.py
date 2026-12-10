@@ -24,7 +24,12 @@ from graphrag.settings import Settings
 def load_test_questions(count: int, path: Path) -> list[str]:
     """Pull a few answered held-out questions so the demo uses real graph entities."""
     rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
-    answered = [row["question"] for row in rows if row.get("expected_status") == "answered"]
+    answered = [
+        row["question"]
+        for row in rows
+        if row.get("expected_status") == "answered"
+        or ("expected_status" not in row and row.get("gold"))
+    ]
     return answered[:count]
 
 
@@ -69,7 +74,7 @@ def main() -> None:
     parser.add_argument(
         "--from-test", type=int, default=0, help="pull N answered questions from the test split"
     )
-    parser.add_argument("--test-path", type=Path, default=Path("data/splits/test.jsonl"))
+    parser.add_argument("--test-path", type=Path, default=Path("evaluation/benchmarks/local_global_600.jsonl"))
     args = parser.parse_args()
 
     questions = list(args.questions)
