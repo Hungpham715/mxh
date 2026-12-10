@@ -10,8 +10,9 @@ from __future__ import annotations
 from collections.abc import AsyncIterator
 from typing import Any
 
+from graphrag.comparison import detect_comparison
 from graphrag.corpus_overview import (
-    detect_global_question,
+    detect_global_scope,
 )
 from graphrag.entity_linking import is_pronoun_reference
 from graphrag.models import (
@@ -26,6 +27,7 @@ from graphrag.multi_hop import (
     catalog_id_mentions,
     detect_multi_hop,
 )
+from graphrag.question_prefix import strip_conversational_prefix
 from graphrag.workflow.markers import (
     HYBRID_FALLBACK_ENTITY_TYPES,
     asks_open_paper_search,
@@ -50,8 +52,12 @@ class GraphEventsMixin:
             },
         )
 
+        # Code-owned routing reads the question without a "Quick question:" / "Cho mình hỏi:"
+        # lead-in: its words can match catalog names and hide a global question.
+        routing_question = strip_conversational_prefix(request.question)
+
         # Exact live-catalog names found verbatim in the question (trusted entity spans).
-        catalog_mentions = await self.linker.catalog_mentions(request.question)
+        catalog_mentions = await self.linker.catalog_mentions(routing_question)
 
         # --- Multi-hop chain (code-owned, runs before the LLM parse) ----------------------
         # A question that needs several graph steps (Method -> Paper -> Author -> Institution)
@@ -62,20 +68,30 @@ class GraphEventsMixin:
         # questions with a dedicated template (author_path, coauthor_affiliations,
         # shared_papers, citations) and every one-step question to the normal flow.
         # Catalog ids are accepted too: after an ambiguous name the user re-asks with an id.
-        id_mentions = catalog_id_mentions(request.question, await self.repository.entity_catalog())
+        id_mentions = catalog_id_mentions(routing_question, await self.repository.entity_catalog())
 
         # --- Global / corpus-level question (code-owned, runs before the LLM parse) ---------
         # "Các chủ đề chính của toàn bộ corpus?" names no entity, so every entity route would
         # ask for a name, and top-k fallbacks only see a few papers. Summarise the whole corpus
         # instead (communities -> per-community reports -> corpus-wide themes and trends).
-        global_focus = detect_global_question(request.question, [*id_mentions, *catalog_mentions])
-        if global_focus is not None:
-            async for event in self._answer_global(request, state, global_focus):
+        global_question = detect_global_scope(routing_question, [*id_mentions, *catalog_mentions])
+        if global_question is not None:
+            async for event in self._answer_global(request, state, global_question):
                 yield event
             return
 
+        # --- Comparison of two named papers / authors (code-owned) ---------------------------
+        # "Bài nào sớm hơn: X hay Y?", "Ai nhiều bài hơn: A hay B?", "A và B có viết chung không?"
+        comparison_plan = detect_comparison(routing_question, [*id_mentions, *catalog_mentions])
+        if comparison_plan is not None:
+            linked_pair = await self._link_comparison_anchors(comparison_plan)
+            if linked_pair is not None:
+                async for event in self._answer_comparison(request, state, comparison_plan, linked_pair):
+                    yield event
+                return
+
         multi_hop_plan = detect_multi_hop(
-            request.question, [*id_mentions, *catalog_mentions], state.max_iterations
+            routing_question, [*id_mentions, *catalog_mentions], state.max_iterations
         )
         if multi_hop_plan is not None:
             linked_anchors, ambiguous_anchor = await self._link_multi_hop_anchors(multi_hop_plan)

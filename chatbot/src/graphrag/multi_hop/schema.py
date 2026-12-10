@@ -84,5 +84,9 @@ HOP_EDGES: tuple[HopEdge, ...] = (
     HopEdge("venue_to_paper", "Venue", "Paper", "Paper"),
 )
 
+# Not used by path search: it replaces `paper_to_author` when the question asks for the first
+# author only (see `_use_first_author`).
+FIRST_AUTHOR_EDGE = HopEdge("paper_to_first_author", "Paper", "Author", "Author")
+
 # A chain that equals an existing dedicated template is left to that template.
 NATIVE_CHAINS = {("author_to_coauthor", "author_to_institution")}

@@ -124,7 +124,9 @@ class QueryState(BaseModel):
     truncated: bool = False
     stop_reason: str | None = None
     entity_rescue: str | None = None
-    retrieval_mode: Literal["graph", "graph_concept", "graph_multi_hop", "graph_global", "hybrid"] = "graph"
+    retrieval_mode: Literal[
+        "graph", "graph_concept", "graph_multi_hop", "graph_global", "graph_compare", "hybrid"
+    ] = "graph"
     # Disclosure prepended to the answer when concept linking chose the graph node.
     concept_note: str | None = None
     status: Literal[

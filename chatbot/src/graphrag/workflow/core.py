@@ -38,6 +38,7 @@ from graphrag.models import (
 from graphrag.next_step import NextStepDecider
 from graphrag.planner import Planner
 from graphrag.settings import Settings
+from graphrag.workflow.comparison_flow import ComparisonMixin
 from graphrag.workflow.global_flow import GlobalConceptMixin
 from graphrag.workflow.graph_events import GraphEventsMixin
 from graphrag.workflow.hybrid_flow import HybridMixin
@@ -52,6 +53,7 @@ class GraphRAGWorkflow(
     GraphEventsMixin,
     MultiHopMixin,
     GlobalConceptMixin,
+    ComparisonMixin,
     HybridMixin,
 ):
     def __init__(
@@ -199,6 +201,9 @@ class GraphRAGWorkflow(
         if state.retrieval_mode == "graph_global":
             parsed_intent = "corpus_overview"
             parse_source = "global_rules"
+        if state.retrieval_mode == "graph_compare":
+            parsed_intent = "comparison"
+            parse_source = "comparison_rules"
         return ChatResponse(
             answer=state.answer,
             answer_values=state.answer_values,

@@ -81,7 +81,9 @@ class ChatResponse(BaseModel):
     entity_rescue: str | None = None
     # "hybrid" when the answer came from vector + keyword search over abstract chunks;
     # "graph_concept" when the graph answered after concept linking chose the node.
-    retrieval_mode: Literal["graph", "graph_concept", "graph_multi_hop", "graph_global", "hybrid"] = "graph"
+    retrieval_mode: Literal[
+        "graph", "graph_concept", "graph_multi_hop", "graph_global", "graph_compare", "hybrid"
+    ] = "graph"
     llm_calls: int = Field(default=0, ge=0)
     model: str | None = None
     trace: list[TraceStep] | None = None

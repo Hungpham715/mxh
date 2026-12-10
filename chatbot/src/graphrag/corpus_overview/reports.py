@@ -1,39 +1,18 @@
 """Global (corpus-level) questions: community-based summary of the whole corpus.
 
-Why this module exists
-----------------------
-Questions such as "Các chủ đề nghiên cứu chính trong toàn bộ corpus là gì?" or "What are the
-main themes across these papers?" name no entity. Every other route answers from ONE linked
-node, and the fallbacks (concept linking, hybrid search) are top-k: they read the few papers
-closest to the question. The answer to a global question is spread over the whole corpus, so
-top-k retrieval finds nothing useful and the chatbot used to refuse or ask for a name.
-
-What it does (the idea of Microsoft GraphRAG "global search", done deterministically)
--------------------------------------------------------------------------------------
-1. `detect_global_question` (pure code, no LLM): decide whether the question is corpus-level
-   and which part the user cares about most (themes, communities, or trends).
-2. The repository reads every paper once with its Task/Method/Topic labels and author ids
-   (one reviewed read-only Cypher template, `corpus_papers`).
-3. `build_overview`:
-   - assigns each paper to a Louvain co-authorship community (the community most of its
-     authors belong to; communities come from the offline SNA snapshot also used by Atlas);
-   - "map": builds a short report per large community (size, years, main tasks/methods,
-     central authors, representative papers);
-   - "reduce": ranks themes over the whole corpus by paper count AND by how many large
-     communities work on them, and computes year-over-year trends.
-4. `compose_overview_answer` writes the Vietnamese answer from those numbers only.
-
-Pattern classification: community detection + per-community summaries + a reduce step is the
-published GraphRAG approach (industry/research pattern). Doing the map/reduce with counting
-code instead of LLM calls is a custom choice for this project: the local 0.6B model cannot
-summarise hundreds of communities reliably, and every number here stays verifiable.
+See the package facade for the full design note. Deterministic map/reduce counting;
+every number in the answer stays verifiable against the graph.
 """
 
 from __future__ import annotations
 
 from collections import Counter
 
-from graphrag.corpus_overview.limits import MIN_COMMUNITY_LABEL_PAPERS
+from graphrag.corpus_overview.detection import GlobalFocus
+from graphrag.corpus_overview.limits import (
+    MIN_COMMUNITY_LABEL_PAPERS,
+    MIN_TREND_PAPERS,
+)
 from graphrag.corpus_overview.model import (
     AuthorCommunity,
     CommunityReport,
@@ -124,6 +103,7 @@ def _trend_stats(papers: list[CorpusPaper], theme_names: list[str], years: list[
         )
     return stats
 
+
 # --- Answer ------------------------------------------------------------------------------
 
 
@@ -140,7 +120,7 @@ def _names_with_counts(items: list[tuple[str, int]]) -> str:
     return ", ".join(parts) if parts else "chưa có nhãn"
 
 
-def _themes_section(overview: CorpusOverview) -> list[str]:
+def _themes_section(overview: CorpusOverview, year: int | None = None) -> list[str]:
     lines = [
         "Chủ đề chính (theo nhãn Task, đếm số bài; độ phủ = số cộng đồng lớn có làm chủ đề này):"
     ]
@@ -149,6 +129,8 @@ def _themes_section(overview: CorpusOverview) -> list[str]:
         return lines
     for index, theme in enumerate(overview.themes, start=1):
         line = f"{index}. {theme.name}: {theme.paper_count} bài"
+        if year is not None:
+            line = f"{index}. {theme.name} (năm {year}: {theme.paper_count} bài)"
         if overview.large_community_count:
             line += f", có mặt ở {theme.community_count}/{overview.large_community_count} cộng đồng lớn"
         lines.append(line)
@@ -189,3 +171,89 @@ def _trend_line(stat: TrendStat) -> str:
     by_year = ", ".join(f"{year}: {count}" for year, count in sorted(stat.counts_by_year.items()))
     sign = "+" if stat.share_change > 0 else ""
     return f"- {stat.name} ({by_year}; {sign}{stat.share_change} điểm %)"
+
+
+def _trends_section(overview: CorpusOverview) -> list[str]:
+    if len(overview.years) < 2:
+        return ["Xu hướng theo năm: corpus chỉ có một năm nên không so sánh được."]
+    first_year = overview.years[0]
+    last_year = overview.years[-1]
+    per_year = ", ".join(f"{year}: {count} bài" for year, count in overview.papers_by_year.items())
+    lines = [
+        f"Xu hướng theo năm ({per_year}). So sánh tỉ lệ bài có chủ đề giữa {first_year} và {last_year}, "
+        f"chỉ xét chủ đề có từ {MIN_TREND_PAPERS} bài:"
+    ]
+    if overview.rising:
+        lines.append("Tăng mạnh nhất:")
+        lines.extend(_trend_line(stat) for stat in overview.rising)
+    if overview.falling:
+        lines.append("Giảm mạnh nhất:")
+        lines.extend(_trend_line(stat) for stat in overview.falling)
+    if not overview.rising and not overview.falling:
+        lines.append("- Không có chủ đề đủ lớn thay đổi rõ rệt.")
+    return lines
+
+
+def _scope_name(year: int | None, domain: str | None) -> str:
+    """"toàn corpus", "năm 2024", "mảng «RAG»", "mảng «RAG» năm 2024"."""
+    parts: list[str] = []
+    if domain is not None:
+        parts.append(f"mảng «{domain}»")
+    if year is not None:
+        parts.append(f"năm {year}")
+    if not parts:
+        return "toàn corpus"
+    return " ".join(parts)
+
+
+def compose_overview_answer(
+    overview: CorpusOverview,
+    focus: GlobalFocus,
+    year: int | None = None,
+    domain: str | None = None,
+) -> tuple[str, list[str]]:
+    """Deterministic Vietnamese answer; the section the user asked about comes first.
+
+    With a year or a sub-field, every number is computed on that subset only.
+    """
+    scope = _scope_name(year, domain)
+    if overview.paper_count == 0:
+        if year is None and domain is None:
+            return "Không đọc được bài báo nào trong corpus nên không thể tổng hợp toàn cục.", []
+        return f"Không có bài nào thuộc {scope} trong corpus nên không thể tổng hợp.", []
+
+    header = f"Tổng quan {scope}: {overview.paper_count} bài"
+    if overview.years and year is None:
+        header += f" ({_year_span(overview.years[0], overview.years[-1])})"
+    header += f", {overview.task_labelled_papers} bài có nhãn Task. "
+    if year is None and domain is None:
+        header += (
+            "Câu hỏi toàn cục được trả lời bằng cách tổng hợp mọi bài và mọi cộng đồng, "
+            "không chỉ vài bài gần nhất."
+        )
+    else:
+        header += f"Mọi con số dưới đây chỉ tính trên các bài thuộc {scope}."
+
+    sections = {
+        "themes": _themes_section(overview, year),
+        "communities": _communities_section(overview),
+        "trends": _trends_section(overview),
+    }
+    order: list[GlobalFocus] = [focus]
+    for name in ("themes", "communities", "trends"):
+        if name != focus:
+            order.append(name)  # type: ignore[arg-type]
+    # One year has no trend to compare.
+    if year is not None and focus != "trends":
+        order.remove("trends")
+
+    blocks = [header]
+    for name in order:
+        blocks.append("\n".join(sections[name]))
+    blocks.append(
+        "Lưu ý: nhãn Task/Method được trích tự động từ abstract; bài không có nhãn không được đếm, "
+        "và thiếu nhãn không có nghĩa bài không thuộc chủ đề đó. Kết quả chỉ trong corpus mẫu, "
+        "không phải toàn bộ ngành NLP."
+    )
+    values = [theme.name for theme in overview.themes]
+    return "\n\n".join(blocks), values

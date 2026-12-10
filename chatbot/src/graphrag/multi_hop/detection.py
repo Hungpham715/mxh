@@ -36,13 +36,20 @@ from graphrag.models import EntityMention
 from graphrag.multi_hop.execution import shortest_path
 from graphrag.multi_hop.plan import MultiHopPlan, asked_kinds, find_type_words
 from graphrag.multi_hop.schema import (
+    FIRST_AUTHOR_EDGE,
     MAX_INTERSECTION_PATH_STEPS,
     MAX_TAIL_STEPS,
     NATIVE_CHAINS,
     UNSUPPORTED_RELATION_WORDS,
     HopEdge,
 )
-from graphrag.multi_hop.vocabulary import ANCHOR_PLACEHOLDER, CORPUS_PHRASE, DETOUR_KINDS, TEXT_MINED_KINDS
+from graphrag.multi_hop.vocabulary import (
+    ANCHOR_PLACEHOLDER,
+    CORPUS_PHRASE,
+    DETOUR_KINDS,
+    FIRST_AUTHOR_PATTERN,
+    TEXT_MINED_KINDS,
+)
 
 
 def _blank_anchor_names(question_norm: str, anchors: list[EntityMention]) -> str:
@@ -157,8 +164,33 @@ def detect_multi_hop(
     required = mentioned - {target_kind} - anchor_labels
 
     if len(anchors) == 1:
-        return _chain_plan(anchors[0], target_kind, target_label, required, max_steps)
-    return _intersection_plan(anchors, target_kind, target_label, mentioned, max_steps)
+        plan = _chain_plan(anchors[0], target_kind, target_label, required, max_steps)
+    else:
+        plan = _intersection_plan(anchors, target_kind, target_label, mentioned, max_steps)
+    if plan is not None and FIRST_AUTHOR_PATTERN.search(text):
+        plan = _use_first_author(plan)
+    return plan
+
+
+def _use_first_author(plan: MultiHopPlan) -> MultiHopPlan:
+    """Swap the first Paper -> Author step of a chain for the first-author-only step.
+
+    "Tác giả đầu tiên của bài X thuộc cơ quan nào?" must follow FIRST_AUTHOR_OF, not every author.
+    Intersections are left unchanged: no question type asks for that combination.
+    """
+    if plan.mode != "chain":
+        return plan
+    path = list(plan.paths[0])
+    for index, edge in enumerate(path):
+        if edge.name == "paper_to_author":
+            path[index] = FIRST_AUTHOR_EDGE
+            return MultiHopPlan(
+                mode=plan.mode,
+                anchors=plan.anchors,
+                target_kind=plan.target_kind,
+                paths=(tuple(path),),
+            )
+    return plan
 
 
 def _chain_plan(

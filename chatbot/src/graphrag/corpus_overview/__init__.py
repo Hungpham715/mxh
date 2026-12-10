@@ -2,40 +2,26 @@
 
 Why this module exists
 ----------------------
-Questions such as "Các chủ đề nghiên cứu chính trong toàn bộ corpus là gì?" or "What are the
-main themes across these papers?" name no entity. Every other route answers from ONE linked
-node, and the fallbacks (concept linking, hybrid search) are top-k: they read the few papers
-closest to the question. The answer to a global question is spread over the whole corpus, so
-top-k retrieval finds nothing useful and the chatbot used to refuse or ask for a name.
+Questions such as "Các chủ đề nghiên cứu chính trong toàn bộ corpus là gì?" name no entity.
+Every other route answers from ONE linked node, and the fallbacks are top-k. The answer to a
+global question is spread over the whole corpus, so the graph reads every paper once and
+summarises deterministically (Microsoft GraphRAG "global search", done with counting code).
 
-What it does (the idea of Microsoft GraphRAG "global search", done deterministically)
--------------------------------------------------------------------------------------
-1. `detect_global_question` (pure code, no LLM): decide whether the question is corpus-level
-   and which part the user cares about most (themes, communities, or trends).
-2. The repository reads every paper once with its Task/Method/Topic labels and author ids
-   (one reviewed read-only Cypher template, `corpus_papers`).
-3. `build_overview`:
-   - assigns each paper to a Louvain co-authorship community (the community most of its
-     authors belong to; communities come from the offline SNA snapshot also used by Atlas);
-   - "map": builds a short report per large community (size, years, main tasks/methods,
-     central authors, representative papers);
-   - "reduce": ranks themes over the whole corpus by paper count AND by how many large
-     communities work on them, and computes year-over-year trends.
-4. `compose_overview_answer` writes the Vietnamese answer from those numbers only.
+A year or a sub-field in the question ("xu hướng năm 2024", "các bài về RAG") restricts every
+count to that subset of papers before the map/reduce runs.
 
-Pattern classification: community detection + per-community summaries + a reduce step is the
-published GraphRAG approach (industry/research pattern). Doing the map/reduce with counting
-code instead of LLM calls is a custom choice for this project: the local 0.6B model cannot
-summarise hundreds of communities reliably, and every number here stays verifiable.
+Package layout:
+- ``detection``: markers, patterns and the GlobalQuestion value object
+- ``scope_detection``: detect_global_question / detect_global_scope (pure code, no LLM)
+- ``model``: CorpusPaper / CorpusOverview dataclasses, papers_from_rows, Louvain loader
+- ``limits``: map/reduce constants
+- ``reports``: community map helpers, answer sections, compose_overview_answer
+- ``facts``: overview_facts evidence rows
 """
 
 from __future__ import annotations
 
-import csv
 from collections import Counter
-from dataclasses import dataclass, field
-from pathlib import Path
-from typing import Any, Literal
 
 from graphrag.corpus_overview.detection import (
     COMMUNITY_MARKERS,
@@ -45,15 +31,11 @@ from graphrag.corpus_overview.detection import (
     THEME_MARKERS,
     TREND_MARKERS,
     GlobalFocus,
+    GlobalQuestion,
     _contains_any,
     _contains_word_phrase,
-    detect_global_question,
 )
-from graphrag.corpus_overview.facts import (
-    _source,
-    _sources_for,
-    overview_facts,
-)
+from graphrag.corpus_overview.facts import _source, _sources_for, overview_facts
 from graphrag.corpus_overview.limits import (
     LARGE_COMMUNITIES,
     MIN_COMMUNITY_LABEL_PAPERS,
@@ -83,10 +65,43 @@ from graphrag.corpus_overview.reports import (
     _trend_stats,
     _year_span,
     assign_paper_community,
+    compose_overview_answer,
 )
-from graphrag.evidence import EvidenceNormalizer
+from graphrag.corpus_overview.scope_detection import (
+    detect_global_question,
+    detect_global_scope,
+)
 from graphrag.intent_parser import grounding_form
-from graphrag.models import EntityMention, GraphFact
+
+
+def _label_matches_domain(label: str, domain_form: str) -> bool:
+    """A label belongs to a sub-field when it contains it as whole words, or spells its acronym.
+
+    "Abstractive Summarization" is in "Summarization"; "Retrieval-Augmented Generation" is "RAG".
+    """
+    label_form = grounding_form(label)
+    if f" {domain_form} " in f" {label_form} ":
+        return True
+    is_acronym = " " not in domain_form and 2 <= len(domain_form) <= 6
+    if is_acronym:
+        initials = "".join(word[0] for word in label_form.split())
+        return initials == domain_form
+    return False
+
+
+def scope_papers(papers: list[CorpusPaper], year: int | None, domain: str | None) -> list[CorpusPaper]:
+    """Papers of one year and/or one sub-field (any of its Task/Method/Topic labels matches)."""
+    domain_form = grounding_form(domain) if domain else None
+    kept: list[CorpusPaper] = []
+    for paper in papers:
+        if year is not None and paper.year != year:
+            continue
+        if domain_form is not None:
+            labels = [*paper.tasks, *paper.methods, *paper.topics]
+            if not any(_label_matches_domain(label, domain_form) for label in labels):
+                continue
+        kept.append(paper)
+    return kept
 
 
 def build_overview(
@@ -176,84 +191,19 @@ def build_overview(
         papers_by_id={paper.paper_id: paper for paper in papers},
     )
 
-def _trends_section(overview: CorpusOverview) -> list[str]:
-    if len(overview.years) < 2:
-        return ["Xu hướng theo năm: corpus chỉ có một năm nên không so sánh được."]
-    first_year = overview.years[0]
-    last_year = overview.years[-1]
-    per_year = ", ".join(f"{year}: {count} bài" for year, count in overview.papers_by_year.items())
-    lines = [
-        f"Xu hướng theo năm ({per_year}). So sánh tỉ lệ bài có chủ đề giữa {first_year} và {last_year}, "
-        f"chỉ xét chủ đề có từ {MIN_TREND_PAPERS} bài:"
-    ]
-    if overview.rising:
-        lines.append("Tăng mạnh nhất:")
-        lines.extend(_trend_line(stat) for stat in overview.rising)
-    if overview.falling:
-        lines.append("Giảm mạnh nhất:")
-        lines.extend(_trend_line(stat) for stat in overview.falling)
-    if not overview.rising and not overview.falling:
-        lines.append("- Không có chủ đề đủ lớn thay đổi rõ rệt.")
-    return lines
-
-
-def compose_overview_answer(overview: CorpusOverview, focus: GlobalFocus) -> tuple[str, list[str]]:
-    """Deterministic Vietnamese answer; the section the user asked about comes first."""
-    if overview.paper_count == 0:
-        return "Không đọc được bài báo nào trong corpus nên không thể tổng hợp toàn cục.", []
-
-    header = f"Trong {overview.paper_count} bài báo"
-    if overview.years:
-        header += f" ({_year_span(overview.years[0], overview.years[-1])})"
-    header += f", {overview.task_labelled_papers} bài có nhãn bài toán."
-
-    sections = {
-        "themes": _themes_section(overview),
-        "communities": _communities_section(overview),
-        "trends": _trends_section(overview),
-    }
-    order: list[GlobalFocus] = [focus]
-    for name in ("themes", "communities", "trends"):
-        if name != focus:
-            order.append(name)  # type: ignore[arg-type]
-
-    blocks = [header]
-    for name in order:
-        blocks.append("\n".join(sections[name]))
-    values = [theme.name for theme in overview.themes]
-    return "\n\n".join(blocks), values
 
 __all__ = [
-    '_build_community_report',
-    '_communities_section',
-    '_community_sort_key',
-    '_contains_any',
-    '_contains_word_phrase',
-    '_names_with_counts',
-    '_source',
-    '_sources_for',
-    '_themes_section',
-    '_top_counts',
-    '_trend_line',
-    '_trend_stats',
-    '_year_span',
-    'Any',
     'AuthorCommunity',
     'COMMUNITY_MARKERS',
     'CommunityReport',
     'CorpusOverview',
     'CorpusPaper',
-    'Counter',
-    'EntityMention',
-    'EvidenceNormalizer',
     'GENERIC_MENTION_WORDS',
     'GlobalFocus',
-    'GraphFact',
+    'GlobalQuestion',
     'LARGE_COMMUNITIES',
-    'Literal',
     'MIN_COMMUNITY_LABEL_PAPERS',
     'MIN_TREND_PAPERS',
-    'Path',
     'SCOPE_MARKERS',
     'STRONG_GLOBAL_PHRASES',
     'THEME_MARKERS',
@@ -263,16 +213,27 @@ __all__ = [
     'TREND_MARKERS',
     'ThemeStat',
     'TrendStat',
-    'annotations',
+    '_build_community_report',
+    '_communities_section',
+    '_community_sort_key',
+    '_contains_any',
+    '_contains_word_phrase',
+    '_label_matches_domain',
+    '_names_with_counts',
+    '_source',
+    '_sources_for',
+    '_themes_section',
+    '_top_counts',
+    '_trend_line',
+    '_trend_stats',
+    '_year_span',
     'assign_paper_community',
     'build_overview',
     'compose_overview_answer',
-    'csv',
-    'dataclass',
     'detect_global_question',
-    'field',
-    'grounding_form',
+    'detect_global_scope',
     'load_author_communities',
     'overview_facts',
     'papers_from_rows',
+    'scope_papers',
 ]

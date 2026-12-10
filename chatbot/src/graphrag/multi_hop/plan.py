@@ -39,6 +39,7 @@ from graphrag.multi_hop.vocabulary import (
     ASKED_BEFORE,
     INSTITUTION_WHERE_PATTERN,
     TYPE_WORDS,
+    VENUE_WHERE_LATER_PATTERN,
     VENUE_WHERE_PATTERN,
     VI_ASKED_AFTER,
     WHO_PATTERN,
@@ -131,7 +132,7 @@ def asked_kinds(text: str, type_words: list[tuple[int, int, str]]) -> set[str]:
         return kinds
     if WHO_PATTERN.search(text):
         kinds.add("Author")
-    elif VENUE_WHERE_PATTERN.search(text):
+    elif VENUE_WHERE_PATTERN.search(text) or VENUE_WHERE_LATER_PATTERN.search(text):
         kinds.add("Venue")
     elif INSTITUTION_WHERE_PATTERN.search(text):
         kinds.add("Institution")

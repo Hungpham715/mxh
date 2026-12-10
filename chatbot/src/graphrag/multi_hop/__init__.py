@@ -63,6 +63,7 @@ from graphrag.multi_hop.detection import (
     _drop_common_word_anchors,
     _intersection_plan,
     _mentions_unsupported_relation,
+    _use_first_author,
     detect_multi_hop,
 )
 from graphrag.multi_hop.execution import (
@@ -87,6 +88,7 @@ from graphrag.multi_hop.plan import (
 # larger than the page of displayed answers: totals ("Có N cơ quan") must be exact even when
 # only the first page is listed. The whole graph has ~6,100 authorship and ~4,300 affiliation
 from graphrag.multi_hop.schema import (
+    FIRST_AUTHOR_EDGE,
     HOP_EDGES,
     HOP_ROW_LIMIT,
     MAX_INTERSECTION_PATH_STEPS,
@@ -101,11 +103,13 @@ from graphrag.multi_hop.vocabulary import (
     ASKED_BEFORE,
     CORPUS_PHRASE,
     DETOUR_KINDS,
+    FIRST_AUTHOR_PATTERN,
     INSTITUTION_WHERE_PATTERN,
     LABEL_NOUNS,
     TEXT_MINED_KINDS,
     TEXT_MINED_LABELS,
     TYPE_WORDS,
+    VENUE_WHERE_LATER_PATTERN,
     VENUE_WHERE_PATTERN,
     VI_ASKED_AFTER,
     WHO_PATTERN,
@@ -136,6 +140,7 @@ __all__ = [
     '_status',
     '_trail_ids',
     '_unique_object_ids',
+    '_use_first_author',
     'ANCHOR_PLACEHOLDER',
     'ASKED_BEFORE',
     'CORPUS_PHRASE',
@@ -143,6 +148,8 @@ __all__ = [
     'EntityMention',
     'EntityRecord',
     'EvidenceNormalizer',
+    'FIRST_AUTHOR_EDGE',
+    'FIRST_AUTHOR_PATTERN',
     'GraphFact',
     'GraphRepository',
     'HOP_EDGES',
@@ -164,6 +171,7 @@ __all__ = [
     'TYPE_WORDS',
     'UNSUPPORTED_RELATION_WORDS',
     'VENUE_WHERE_PATTERN',
+    'VENUE_WHERE_LATER_PATTERN',
     'VI_ASKED_AFTER',
     'WHO_PATTERN',
     'Walk',

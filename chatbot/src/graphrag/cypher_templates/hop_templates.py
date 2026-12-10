@@ -144,3 +144,17 @@ _paper_link_hops("EVALUATED_ON", "Dataset", "enrichment_scope", "DATASET")
 _paper_link_hops("ADDRESSES_TASK", "Task", "enrichment_scope", "TASK")
 _paper_link_hops("HAS_TOPIC", "Topic", "scope", "TOPIC")
 _paper_link_hops("APPEARS_IN", "Venue", "scope", "VENUE")
+
+# "Tác giả đầu tiên của bài X ...": only the FIRST_AUTHOR_OF edge.
+HOP_TEMPLATES["paper_to_first_author"] = _hop_template(
+    "paper_to_first_author",
+    f"""
+    UNWIND $from_ids AS from_id
+    MATCH (a:Author)-[r:FIRST_AUTHOR_OF]->(p:Paper {{id: from_id}})
+    WHERE a.scope_id = $scope AND r.scope_id = $scope AND p.scope_id = $scope
+    RETURN from_id AS subject_id, 'HOP_PAPER_FIRST_AUTHOR' AS predicate, a.id AS object_id,
+      {{name: a.name, sources: [{{paper_id: p.id, title: p.title, url: p.source_url}}]}} AS value,
+      [p.id] AS paper_ids, {_HOP_FACT_TAIL}
+    ORDER BY object_id, subject_id LIMIT $limit
+    """,
+)

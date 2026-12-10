@@ -13,11 +13,12 @@ from typing import Any
 
 from graphrag.concept_linking import CONCEPT_INTENTS, concept_note
 from graphrag.corpus_overview import (
-    GlobalFocus,
+    GlobalQuestion,
     build_overview,
     compose_overview_answer,
     overview_facts,
     papers_from_rows,
+    scope_papers,
 )
 from graphrag.models import (
     ChatRequest,
@@ -38,9 +39,13 @@ class GlobalConceptMixin:
         self,
         request: ChatRequest,
         state: QueryState,
-        focus: GlobalFocus,
+        global_question: GlobalQuestion,
     ) -> AsyncIterator[tuple[str, dict[str, Any]]]:
-        """Answer a corpus-level question from one read of every paper (one iteration)."""
+        """Answer a corpus-level question from one read of every paper (one iteration).
+
+        A year or sub-field in the question restricts every count to that subset of papers.
+        """
+        focus = global_question.focus
         # No LLM parse ran. This internal intent only carries the route; `_response` reports
         # parsed_intent "corpus_overview" and parse_source "global_rules".
         intent = QueryIntent(
@@ -57,7 +62,11 @@ class GlobalConceptMixin:
                 "parse_source": "global_rules",
                 "entities": [],
                 "missing_fields": [],
-                "global": {"focus": focus},
+                "global": {
+                    "focus": focus,
+                    "year": global_question.year,
+                    "domain": global_question.domain,
+                },
             },
         )
         yield "query_start", {"iteration": 1, "action": "corpus_overview"}
@@ -82,9 +91,13 @@ class GlobalConceptMixin:
                 yield event
             return
 
-        papers = papers_from_rows(result.records)
+        papers = scope_papers(
+            papers_from_rows(result.records), global_question.year, global_question.domain
+        )
         overview = build_overview(papers, self.author_communities)
-        answer, values = compose_overview_answer(overview, focus)
+        answer, values = compose_overview_answer(
+            overview, focus, year=global_question.year, domain=global_question.domain
+        )
         facts = overview_facts(overview)
 
         state.iteration += 1

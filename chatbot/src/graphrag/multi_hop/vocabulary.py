@@ -105,7 +105,7 @@ VI_ASKED_AFTER = re.compile(r"^\s+(?:\S+\s+)?(?:nào|gì)(?!\w)")
 ASKED_BEFORE = re.compile(
     r"(?<!\w)(?:danh sách|liệt kê|kể tên|tìm(?: giúp)?(?: mình| tôi| em)?|cho (?:mình|tôi|em) xem"
     r"|which|what|list|show me|give me|find)"
-    r"\s+(?:(?:các|những|tất cả|the|all)\s+)?$"
+    r"\s+(?:(?:các|những|tất cả|the|all)\s+)?(?:other\s+)?$"
 )
 # "đăng ở đâu" / "published where" asks for a venue; any other "ở đâu / từ đâu / where" asks
 # where people work, i.e. an institution.
@@ -113,6 +113,12 @@ VENUE_WHERE_PATTERN = re.compile(
     r"(?<!\w)(?:đăng|công bố|xuất bản|published|appear(?:ed)?)"
     r"\s+(?:\S+\s+)?(?:ở|tại|in)?\s*(?:đâu|where)(?!\w)"
 )
+# English puts the verb after the subject: "where was the paper X published?".
+VENUE_WHERE_LATER_PATTERN = re.compile(
+    r"(?<!\w)where\s+(?:was|were|is|are|has|have)(?!\w).*(?<!\w)(?:published|appeared|presented)(?!\w)"
+)
+# "tác giả đầu tiên" / "first author" restricts Paper -> Author to the FIRST_AUTHOR_OF edge.
+FIRST_AUTHOR_PATTERN = re.compile(r"(?<!\w)(?:tác giả đầu tiên|tác giả chính|first author|lead author)(?!\w)")
 INSTITUTION_WHERE_PATTERN = re.compile(r"(?<!\w)(?:ở đâu|từ đâu|where)(?!\w)")
 # "ai"/"who" is only trusted in these phrases. A bare "ai" is often the English word "AI",
 # and "who" inside a sentence is usually a relative pronoun ("authors who wrote ...").

@@ -16,11 +16,14 @@ from graphrag.concept_linking import CONCEPT_INTENTS, ConceptLinker, concept_not
 from graphrag.corpus_overview import (
     AuthorCommunity,
     GlobalFocus,
+    GlobalQuestion,
     build_overview,
     compose_overview_answer,
     detect_global_question,
+    detect_global_scope,
     overview_facts,
     papers_from_rows,
+    scope_papers,
 )
 from graphrag.entity_linking import INTENT_REQUIRED_MENTIONS, EntityLinker, is_pronoun_reference
 from graphrag.evidence import EvidenceNormalizer, build_citations
@@ -111,6 +114,7 @@ __all__ = [
     'GRAPH_RELATION_MARKERS',
     'GlobalConceptMixin',
     'GlobalFocus',
+    'GlobalQuestion',
     'GraphEventsMixin',
     'GraphRAGWorkflow',
     'GraphRepository',
@@ -154,6 +158,7 @@ __all__ = [
     'compose_overview_answer',
     'concept_note',
     'detect_global_question',
+    'detect_global_scope',
     'detect_multi_hop',
     'grounding_form',
     'hard_stop_reason',
@@ -162,6 +167,7 @@ __all__ = [
     'mentions_graph_vocabulary',
     'overview_facts',
     'papers_from_rows',
+    'scope_papers',
     'run_plan',
     'time',
 ]

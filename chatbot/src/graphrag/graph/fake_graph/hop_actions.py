@@ -45,6 +45,13 @@ class HopActionsMixin:
                 return [(to_id, from_id, paper_id) for from_id, to_id, paper_id in forward]
             return forward
 
+        if hop_name == "paper_to_first_author":
+            return [
+                (paper_id, author_ids[0], paper_id)
+                for paper_id, author_ids in self.paper_authors.items()
+                if author_ids
+            ]
+
         if hop_name == "author_to_coauthor":
             for paper_id, author_ids in self.paper_authors.items():
                 for author_id in author_ids:

@@ -111,7 +111,8 @@ def _paper_filter(
     """
     if previous_edge is None:
         return None
-    if edge.name == "author_to_institution" and previous_edge.name == "paper_to_author":
+    follows_paper_authors = previous_edge.name in {"paper_to_author", "paper_to_first_author"}
+    if edge.name == "author_to_institution" and follows_paper_authors:
         return sorted(set(previous_input_ids))
     if edge.name == "author_to_paper" and previous_edge.name == "institution_to_author":
         evidence_paper_ids: set[str] = set()
