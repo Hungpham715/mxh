@@ -198,7 +198,7 @@ def load_atlas_snapshot(
         "source_kind": "real_offline_snapshot",
         "scope_id": "nlpgraph-v1",
         "provenance": {
-            "directory": "offline/output/analysis",
+            "directory": "chatbot/data/atlas",
             "artifacts": [path.name for path in required.values()]
             + ([sensitivity_path.name] if sensitivity else [])
             + (
